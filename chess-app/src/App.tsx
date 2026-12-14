@@ -104,7 +104,7 @@ function MainApp({ children }: { children: ReactNode }) {
               />
             </svg>
             <span className="app-title">
-              Qwen's 3.6 — Chess!
+              Chess Tempo
             </span>
           </button>
           <div className="app-user-actions">

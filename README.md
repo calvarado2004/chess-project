@@ -1,4 +1,4 @@
-# Qwen's 3.6 — Chess!
+# Chess Tempo
 
 A full-featured chess application with online multiplayer, Stockfish engine integration, rated game history, and user accounts.
 
@@ -298,13 +298,13 @@ xcodebuild \
   -scheme App \
   -configuration Release \
   -destination generic/platform=iOS \
-  -archivePath "$PWD/ios/output/QwenChess.xcarchive" \
+  -archivePath "$PWD/ios/output/ChessTempo.xcarchive" \
   DEVELOPMENT_TEAM=<apple-team-id> \
   CODE_SIGN_STYLE=Automatic \
   archive
 
 xcodebuild -exportArchive \
-  -archivePath "$PWD/ios/output/QwenChess.xcarchive" \
+  -archivePath "$PWD/ios/output/ChessTempo.xcarchive" \
   -exportPath "$PWD/ios/output/export" \
   -exportOptionsPlist "$PWD/ios/export-options.plist"
 ```

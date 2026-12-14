@@ -1,6 +1,6 @@
 # Chess Frontend
 
-React + TypeScript frontend for Qwen's 3.6 Chess. It provides local chess, Stockfish play, online multiplayer, PGN study, user profile, and rated game history.
+React + TypeScript frontend for Chess Tempo. It provides local chess, Stockfish play, online multiplayer, PGN study, user profile, and rated game history.
 
 ## Architecture
 
@@ -112,7 +112,7 @@ The Vite dev server runs the frontend locally. In the full app, Docker Compose s
 Capacitor is configured for Android and iOS in `capacitor.config.ts`.
 
 - App id: `io.levelg.chess`
-- App name: `Qwen Chess`
+- App name: `Chess Tempo`
 - Bundled app assets: `dist`
 - Remote API/WebSocket endpoint: `https://chess-chess-project.apps.ocp-think.levelg.io`
 - Android: uses Android System WebView / Chrome-backed WebView.
@@ -309,13 +309,13 @@ xcodebuild \
   -scheme App \
   -configuration Release \
   -destination generic/platform=iOS \
-  -archivePath "$PWD/ios/output/QwenChess.xcarchive" \
+  -archivePath "$PWD/ios/output/ChessTempo.xcarchive" \
   DEVELOPMENT_TEAM=<apple-team-id> \
   CODE_SIGN_STYLE=Automatic \
   archive
 
 xcodebuild -exportArchive \
-  -archivePath "$PWD/ios/output/QwenChess.xcarchive" \
+  -archivePath "$PWD/ios/output/ChessTempo.xcarchive" \
   -exportPath "$PWD/ios/output/export" \
   -exportOptionsPlist "$PWD/ios/export-options.plist"
 ```

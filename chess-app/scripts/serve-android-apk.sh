@@ -50,7 +50,7 @@ cat > "$APK_DIR/index.html" <<HTML
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Qwen Chess — Android</title>
+    <title>Chess Tempo — Android</title>
     <style>
       body { font-family: system-ui, sans-serif; background:#1e1e2e; color:#cdd6f4; text-align:center; padding:48px 16px; }
       a.btn { display:inline-block; margin-top:24px; padding:16px 28px; background:#89b4fa; color:#1e1e2e; font-weight:700; font-size:18px; text-decoration:none; border-radius:10px; }
@@ -58,9 +58,9 @@ cat > "$APK_DIR/index.html" <<HTML
     </style>
   </head>
   <body>
-    <h1>♟ Qwen Chess</h1>
+    <h1>♟ Chess Tempo</h1>
     <p>Tap to download, then open the file to install.</p>
-    <a class="btn" href="./app-release.apk">Download Qwen Chess (Android)</a>
+    <a class="btn" href="./app-release.apk">Download Chess Tempo (Android)</a>
     <p class="note">You may need to allow "install unknown apps" for your browser.</p>
   </body>
 </html>

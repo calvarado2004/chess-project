@@ -79,7 +79,7 @@ export default function Home() {
           color: '#89b4fa', fontSize: '36px', fontWeight: 700, margin: 0,
           letterSpacing: '-0.5px',
         }}>
-          Qwen's 3.6 — Chess!
+          Chess Tempo
         </h1>
       </div>
       <p style={{

@@ -57,7 +57,7 @@ export default function Login({ onSwitchToRegister, onContinueOffline }: LoginPr
           color: '#89b4fa', fontSize: '24px', fontWeight: 700, margin: 0,
           letterSpacing: '-0.5px',
         }}>
-          Qwen's 3.6 — Chess!
+          Chess Tempo
         </h1>
       </div>
       <h2 style={{ textAlign: 'center', marginBottom: '24px', color: '#a6adc8', fontSize: '18px' }}>Login</h2>

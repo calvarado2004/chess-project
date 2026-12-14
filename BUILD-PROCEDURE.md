@@ -9,7 +9,7 @@ The important rule is: after any frontend change in `src/`, `public/`, `index.ht
 | Item | Value |
 | --- | --- |
 | Capacitor app id | `io.levelg.chess` |
-| App name | `Qwen Chess` |
+| App name | `Chess Tempo` |
 | Web output | `chess-app/dist` |
 | Android package | `io.levelg.chess` |
 | Android min/target/compile SDK | `24` / `36` / `36` |
@@ -147,7 +147,7 @@ xcodebuild \
   -scheme App \
   -configuration Release \
   -destination 'generic/platform=iOS' \
-  -archivePath "$PWD/ios/output/QwenChess.xcarchive" \
+  -archivePath "$PWD/ios/output/ChessTempo.xcarchive" \
   archive
 ```
 
@@ -159,7 +159,7 @@ xcodebuild \
   -scheme App \
   -configuration Release \
   -destination 'generic/platform=iOS' \
-  -archivePath "$PWD/ios/output/QwenChess.xcarchive" \
+  -archivePath "$PWD/ios/output/ChessTempo.xcarchive" \
   DEVELOPMENT_TEAM=<apple-team-id> \
   CODE_SIGN_STYLE=Automatic \
   archive
@@ -208,7 +208,7 @@ Export an IPA from the archive:
 
 ```bash
 xcodebuild -exportArchive \
-  -archivePath "$PWD/ios/output/QwenChess.xcarchive" \
+  -archivePath "$PWD/ios/output/ChessTempo.xcarchive" \
   -exportPath "$PWD/ios/output/export" \
   -exportOptionsPlist "$PWD/ios/export-options.plist"
 ```
