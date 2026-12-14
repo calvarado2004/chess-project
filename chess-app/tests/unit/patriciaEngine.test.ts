@@ -38,7 +38,7 @@ describe('PatriciaMainThreadEngine', () => {
     await vi.runAllTimersAsync();
 
     expect(factory).toHaveBeenCalledWith(expect.objectContaining({
-      mainScriptUrlOrBlob: '/engines/patricia/5.1-single/worker.js',
+      mainScriptUrlOrBlob: '/engines/patricia/5.1-single-3/worker.js',
     }));
     expect(module._ua_init).toHaveBeenCalledTimes(1);
     expect(module.ccall).toHaveBeenCalledWith('ua_command', 'void', ['string'], ['uci']);

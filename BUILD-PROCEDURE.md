@@ -297,7 +297,7 @@ oc exec -n chess-project deploy/backend -- wget -qO- http://localhost:3000/healt
 
 - Native routing is already handled in `src/App.tsx`: native protocols use `HashRouter`, web uses `BrowserRouter`.
 - Native API/WebSocket traffic is already routed to `VITE_REMOTE_APP_ORIGIN` or the default `https://chess-chess-project.apps.ocp-think.levelg.io` in `src/lib/auth.ts`.
-- Stockfish 19 Lite and Patricia 5.1 live under `public/engines/`; because they are in `public/`, `npm run build` and `npx cap sync` must run before native builds. Patricia is a custom single-threaded WASM build under `public/engines/patricia/5.1-single/`; the pthread release and reused URLs fail in WKWebView. See `docs/ENGINE-OPTIONS.md` for the build recipe, versioned-path rule, and failure table.
+- Stockfish 19 Lite and Patricia 5.1 live under `public/engines/`; because they are in `public/`, `npm run build` and `npx cap sync` must run before native builds. Patricia is a custom single-threaded WASM build under `public/engines/patricia/5.1-single-3/`; the pthread release and reused URLs fail in WKWebView. Build it with a 16 MB stack and 128 MB initial memory; the default stack aborts with “memory access out of bounds”. See `docs/ENGINE-OPTIONS.md` for the build recipe, versioned-path rule, and failure table.
 - Chess piece SVGs are also loaded from `public/staunty` and `public/avatars`; missing public assets can break native rendering even when native compilation succeeds.
 
 ## Verified On This Worktree

@@ -115,7 +115,7 @@ export const ENGINE_NAMES: Record<EngineId, string> = {
 
 export const ENGINE_URLS: Record<EngineId, string> = {
   stockfish: '/engines/stockfish/stockfish-19-lite-single.js',
-  patricia: '/engines/patricia/5.1-single/worker.js',
+  patricia: '/engines/patricia/5.1-single-3/worker.js',
 };
 
 // Analysis always uses Stockfish, even when Patricia is the play engine, so

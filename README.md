@@ -62,7 +62,7 @@ A full-featured chess application with online multiplayer, Stockfish engine inte
 - **API client**: `chess-app/src/lib/api.ts` wraps REST calls, attaches access tokens, refreshes expired tokens, records Stockfish games, and fetches Elo/history data.
 - **WebSocket client**: `chess-app/src/context/GameWebSocketContext.tsx` maintains the online game session, lobby state, lobby chat messages, draw offers, move sync, and game-over events.
 - **Local engine hook**: `chess-app/src/hooks/useChessGame.ts` is the source of truth for local board behavior, Stockfish turns, legal move guards, SAN generation, clocks, sounds, and local Stockfish result recording.
-- **Chess engines**: `chess-app/public/engines/stockfish/` contains Stockfish 19 Lite single-threaded (`stockfish-19-lite-single.js` + `.wasm`), used on web and iOS. `chess-app/public/engines/patricia/5.1-single/` contains Patricia 5.1 as a custom single-threaded WASM build (`engine.js` + `patricia-single.wasm`), selectable on web and iOS. Stockfish 19 is the default.
+- **Chess engines**: `chess-app/public/engines/stockfish/` contains Stockfish 19 Lite single-threaded (`stockfish-19-lite-single.js` + `.wasm`), used on web and iOS. `chess-app/public/engines/patricia/5.1-single-3/` contains Patricia 5.1 as a custom single-threaded WASM build (`engine.js` + `patricia-single.wasm`), selectable on web and iOS. Stockfish 19 is the default.
 - **Board UI**: `Board.tsx` and `Square.tsx` render selected squares, legal targets, last move, check/checkmate clues, flipped orientation, coordinates, and text-rendered chess symbols for mobile compatibility.
 - **Study mode**: `PGNLoader.tsx` and `engine/pgn.ts` parse PGN, replay moves through legal source-square resolution, and expose move-by-move navigation.
 - **Theory School**: `src/data/theory/lessons/*.json` holds 68 bundled lessons (1,320 positions); `src/data/index.ts` auto-discovers and sorts them. `Learn.tsx`, `LessonsList.tsx`, `TheoryLesson.tsx`, and `ExerciseBoard.tsx` render the dashboard, lesson board, scored exercises, hints, and solution arrows.
@@ -633,6 +633,7 @@ The focused engine/browser tests include:
 - `tests/official-games.spec.ts`: six-move London System (human White) and six-move Caro-Kann (human Black) against both engines, with deterministic legal replies when a check makes the book move illegal.
 - `tests/engine-colors.spec.ts`: both engines as White and Black, including engine switching.
 - `tests/engine-selector.spec.ts` and `tests/patricia-play.spec.ts`: selector, engine identity, and three-move reply checks for both engines.
+- `tests/patricia-lifecycle.spec.ts`: repeated New Game sessions and engine switching under Patricia, guarding the WASM memory lifecycle.
 - `tests/offline-routes.spec.ts`: offline-capable routes, protected online routes, authenticated lobby rendering, and deep-link refresh behavior.
 
 ```bash

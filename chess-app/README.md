@@ -22,7 +22,7 @@ React + TypeScript frontend for Chess Tempo. It provides local chess, Stockfish 
 ### Chess Engine Layer
 
 - `src/engine/types.ts` defines piece ids, coordinates, move types, game status, Stockfish strength levels from 500 to 2400 Elo, and text chess symbols.
-- `public/engines/stockfish/` contains Stockfish 19 Lite single-threaded as a `.js` + `.wasm` pair. `public/engines/patricia/5.1-single/` contains Patricia 5.1 as a custom single-threaded WASM build (`engine.js` + `patricia-single.wasm`); both engines are selectable on web and iOS.
+- `public/engines/stockfish/` contains Stockfish 19 Lite single-threaded as a `.js` + `.wasm` pair. `public/engines/patricia/5.1-single-3/` contains Patricia 5.1 as a custom single-threaded WASM build (`engine.js` + `patricia-single.wasm`); both engines are selectable on web and iOS.
 - `src/lib/patriciaEngine.ts` loads Patricia on the document thread and defers each UCI command so its print callbacks cannot re-enter the engine. Stockfish 19 remains the default.
 - `src/engine/logic.ts` contains reusable board logic: move generation, legal move filtering, attack detection, check/checkmate/stalemate, castling, en passant, and promotion.
 - `src/engine/notation.ts` handles FEN, PGN, and UCI helpers.
@@ -79,8 +79,9 @@ Lesson JSON schema, authoring steps, validation scripts, exercise semantics, and
 Patricia runtime requirements (do not skip these when changing the engine):
 
 - The published pthread WASM does not work in WKWebView. The app ships a **custom single-threaded build** with `std::thread` removed and embedded NNUE nets.
+- Build it with a **16 MB WASM stack** and **128 MB initial memory** (`-sSTACK_SIZE=16777216 -sINITIAL_MEMORY=134217728`). The default 64 KiB stack aborted with “memory access out of bounds” in longer games.
 - Load it on the **document thread**, not in a Web Worker. Defer each command so `print` callbacks cannot re-enter `ua_command`.
-- Keep the versioned path `public/engines/patricia/5.1-single/` and bump it whenever the binary changes; WKWebView caches `engine.js`/`.wasm` by URL.
+- Keep the versioned path `public/engines/patricia/5.1-single-3/` and bump it whenever the binary changes; WKWebView caches `engine.js`/`.wasm` by URL.
 - Ship `engine.js` plus the exact wasm filename it requests, usually `patricia-single.wasm`.
 - The full requirement list and failure-mode table are in `../docs/ENGINE-OPTIONS.md`.
 
@@ -384,6 +385,7 @@ Focused test files:
 - `tests/stockfish.spec.ts` validates the bundled Stockfish 19 worker UCI flow, bestmove behavior, low-Elo random legal move configuration, and Patricia 5.1 readiness.
 - `tests/official-games.spec.ts` is the official engine-play check: six-move London System as human White and six-move Caro-Kann as human Black against both engines. It uses `chess.js` to answer checks/captures with a deterministic legal move and asserts the engine’s `id name`.
 - `tests/engine-colors.spec.ts`, `tests/engine-selector.spec.ts`, and `tests/patricia-play.spec.ts` cover both colors, engine switching, identity, and three consecutive replies.
+- `tests/patricia-lifecycle.spec.ts` plays eight consecutive New Game sessions and several engine switches to exercise the Patricia WASM memory lifecycle.
 
 Official engine-play command:
 

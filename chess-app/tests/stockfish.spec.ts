@@ -116,7 +116,7 @@ test('Patricia 5.1 worker speaks UCI under cross-origin isolation', async ({ pag
 
   const result = await page.evaluate(async () => {
     return await new Promise<{ isolated: boolean; bestmove: string; errors: string[] }>((resolve) => {
-      const worker = new Worker('/engines/patricia/5.1-single/worker.js', { type: 'classic' });
+      const worker = new Worker('/engines/patricia/5.1-single-3/worker.js', { type: 'classic' });
       const errors: string[] = [];
       let bestmove = '';
       let ready = false;

@@ -9,7 +9,7 @@ Checked against live releases and package registries on **2026-12-13**.
 | **Stockfish 19 Lite single-threaded** | `stockfish-19-lite-single.js` + `.wasm` | Web and iOS |
 | **Patricia 5.1 single-threaded** | Custom WASM build: `engine.js` + `patricia-single.wasm` | Web and iOS |
 
-- Assets live in `chess-app/public/engines/stockfish/` and `chess-app/public/engines/patricia/5.1-single/`.
+- Assets live in `chess-app/public/engines/stockfish/` and `chess-app/public/engines/patricia/5.1-single-3/`.
 - Stockfish is loaded as a classic Worker from `useChessGame.ts` and `OnlineGame.tsx`.
 - Patricia is loaded on the document thread by `src/lib/patriciaEngine.ts`; its `ua_init`/`ua_command` bridge processes one UCI command at a time. Commands are deferred to a new task because Patricia’s `print` callbacks run inside `ua_command`, and re-entering the engine deadlocks its search.
 - Both engines are selectable on web and iOS. Stockfish 19 is the default.
@@ -25,11 +25,11 @@ Patricia works on web and iOS only when **all** of these hold:
 4. **Deferred commands.** Send every command with `setTimeout(..., 0)` rather than from inside Patricia’s `print` callback. Re-entering `ua_command` during a `print` callback deadlocks the search.
 5. **Matching files and paths.**
    ```
-   public/engines/patricia/5.1-single/engine.js
-   public/engines/patricia/5.1-single/patricia-single.wasm
+   public/engines/patricia/5.1-single-3/engine.js
+   public/engines/patricia/5.1-single-3/patricia-single.wasm
    ```
    Emscripten derives the wasm filename from the JS output name; `locateFile` must resolve it inside the same versioned directory. A 404 on the wasm appears as “Engine worker failed to start”.
-6. **Versioned asset path.** WKWebView caches engine `.js` and `.wasm` by URL. Whenever the Patricia binary or loader changes, publish it under a new directory such as `5.1-single` (or a new version segment). Reusing `/engines/patricia/engine.js` can keep the old pthread loader cached and break the next move.
+6. **Versioned asset path.** WKWebView caches engine `.js` and `.wasm` by URL. Whenever the Patricia binary or loader changes, publish it under a new directory such as `5.1-single-3` (or a new version segment). Reusing `/engines/patricia/engine.js` can keep the old pthread loader cached and break the next move.
 7. **Same-origin static serving.** `.wasm` must be served as `application/wasm`; `npm run build` and `npx cap sync` must copy the whole versioned directory into both `dist/` and the native `public/` bundle. No CSP may block the engine script or wasm fetch.
 8. **Ladder contract.** Patricia exposes `Skill_Level` 1–21, not `UCI_Elo`. The app maps 500–2400 to `Skill_Level` 1–16 and caps depth/movetime at the low end. The evaluation bar stays blank for Patricia; do not request Stockfish analysis from the Patricia instance.
 9. **Main-thread cost.** Search runs synchronously on the document thread. Keep movetimes short; a very long Patricia search blocks the UI and can trigger the iOS watchdog.
@@ -40,6 +40,7 @@ Patricia works on web and iOS only when **all** of these hold:
 | Symptom | Likely cause |
 | --- | --- |
 | “Engine worker failed to start” | `engine.js` or `patricia-single.wasm` 404, wrong filename, or stale cached loader |
+| “memory access out of bounds” / `RuntimeError ... func(...cArgs)` | WASM stack or linear memory exhausted during search. Rebuild with `-sSTACK_SIZE=16777216`, `-sINITIAL_MEMORY=134217728`, and `-sMAXIMUM_MEMORY=1073741824`; the old 64 KiB-stack build aborted in longer games. |
 | `uciok`/`readyok` then no `bestmove` | pthread/nested-worker build, or commands sent reentrantly from `print` |
 | First move works, second fails | cached old Patricia loader at the old URL, or the human’s scripted move was illegal after a check |
 | Engine reports Stockfish while Settings says Patricia | stale bundle; rebuild, version the assets, uninstall/reinstall |
@@ -73,6 +74,9 @@ docker run --rm -v "$PWD/patricia:/src" -w /src/engine \
   src/wasm_bridge.cpp src/fathom/src/tbprobe.c \
   -O2 -std=c++20 -I src \
   -sALLOW_MEMORY_GROWTH=1 \
+  -sINITIAL_MEMORY=134217728 \
+  -sMAXIMUM_MEMORY=1073741824 \
+  -sSTACK_SIZE=16777216 \
   -sMODULARIZE=1 -sEXPORT_NAME=EngineFactory \
   -sEXPORTED_FUNCTIONS='_ua_init,_ua_command' \
   -sEXPORTED_RUNTIME_METHODS='ccall,cwrap' \
@@ -83,9 +87,9 @@ docker run --rm -v "$PWD/patricia:/src" -w /src/engine \
 Emscripten names the wasm after the JS output, so the build produces `patricia-single.js` and `patricia-single.wasm`. Install them under the versioned path, renaming only the JS entry point:
 
 ```bash
-mkdir -p chess-app/public/engines/patricia/5.1-single
-cp patricia-single.js   chess-app/public/engines/patricia/5.1-single/engine.js
-cp patricia-single.wasm chess-app/public/engines/patricia/5.1-single/patricia-single.wasm
+mkdir -p chess-app/public/engines/patricia/5.1-single-3
+cp patricia-single.js   chess-app/public/engines/patricia/5.1-single-3/engine.js
+cp patricia-single.wasm chess-app/public/engines/patricia/5.1-single-3/patricia-single.wasm
 ```
 
 `engine.js` still requests `patricia-single.wasm`; `locateFile` maps that filename inside the same versioned directory. Do not rename the wasm without rebuilding the JS or patching its wasm filename.

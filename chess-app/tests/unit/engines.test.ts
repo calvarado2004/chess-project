@@ -13,7 +13,7 @@ describe('engine catalogue', () => {
   it('exposes both playable engines and their worker URLs', () => {
     expect(Object.keys(ENGINE_NAMES).sort()).toEqual(['patricia', 'stockfish']);
     expect(ENGINE_URLS.stockfish).toMatch(/stockfish-19-lite-single\.js$/);
-    expect(ENGINE_URLS.patricia).toMatch(/patricia\/5\.1-single\/worker\.js$/);
+    expect(ENGINE_URLS.patricia).toMatch(/patricia\/5\.1-single-3\/worker\.js$/);
   });
 
   it('keeps the 500-2400 ladder for both engines', () => {
