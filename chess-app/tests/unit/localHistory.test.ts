@@ -116,7 +116,7 @@ describe('localGameToHistoryEntry', () => {
     const entry = localGameToHistoryEntry(game);
 
     expect(entry.id).toBe('local-test-id');
-    expect(entry.opponent).toBe('Stockfish (on device)');
+    expect(entry.opponent).toBe('Stockfish 19 (on device)');
     expect(entry.opponent_elo).toBe(800);
     expect(entry.player_color).toBe('w');
     expect(entry.result).toBe('win');
@@ -136,7 +136,7 @@ describe('localGameToHistoryEntry', () => {
     };
 
     const entry = localGameToHistoryEntry(game);
-    expect(entry.opponent).toBe('Stockfish (synced)');
+    expect(entry.opponent).toBe('Stockfish 19 (synced)');
   });
 });
 
@@ -171,6 +171,7 @@ describe('syncLocalStockfishGames', () => {
     await expect(syncLocalStockfishGames()).resolves.toBe(1);
     expect(recordStockfishGame).toHaveBeenCalledTimes(1);
     expect(recordStockfishGame).toHaveBeenCalledWith({
+      engine: 'stockfish',
       stockfishElo: 800,
       playerColor: 'w',
       result: 'win',

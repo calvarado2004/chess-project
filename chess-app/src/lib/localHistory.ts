@@ -1,10 +1,13 @@
 import { getAccessToken } from './auth';
 import { recordStockfishGame, type GameHistoryEntry } from './api';
+import { ENGINE_NAMES } from '../engine';
+import type { EngineId } from '../engine';
 
 const LOCAL_STOCKFISH_HISTORY_KEY = 'chess_local_stockfish_history';
 
 export interface LocalStockfishGame {
   id: string;
+  engine?: EngineId;
   stockfishElo: number;
   playerColor: 'w' | 'b';
   result: 'win' | 'loss' | 'draw';
@@ -56,6 +59,7 @@ export async function syncLocalStockfishGames(): Promise<number> {
     if (game.syncedAt) continue;
 
     await recordStockfishGame({
+      engine: game.engine ?? 'stockfish',
       stockfishElo: game.stockfishElo,
       playerColor: game.playerColor,
       result: game.result,
@@ -72,10 +76,11 @@ export async function syncLocalStockfishGames(): Promise<number> {
 }
 
 export function localGameToHistoryEntry(game: LocalStockfishGame): GameHistoryEntry {
+  const engineName = ENGINE_NAMES[game.engine ?? 'stockfish'];
   return {
     id: `local-${game.id}`,
     game_id: game.id,
-    opponent: game.syncedAt ? 'Stockfish (synced)' : 'Stockfish (on device)',
+    opponent: game.syncedAt ? `${engineName} (synced)` : `${engineName} (on device)`,
     opponent_elo: game.stockfishElo,
     player_color: game.playerColor,
     result: game.result,

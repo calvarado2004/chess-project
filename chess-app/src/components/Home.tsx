@@ -19,15 +19,15 @@ export default function Home() {
     {
       icon: '♟',
       title: 'Single Player',
-      description: 'Play White vs Stockfish',
+      description: 'Play White vs the engine',
       color: '#89b4fa',
       to: '/local',
       state: { gameMode: 'hwe' },
     },
     {
       icon: '🤖',
-      title: 'vs Stockfish',
-      description: 'Challenge the engine — pick your color',
+      title: 'vs Engine',
+      description: 'Stockfish 19 or Patricia 5.1 — pick your color',
       color: '#a6e3a1',
       action: () => setShowStockfishPicker(true),
     },

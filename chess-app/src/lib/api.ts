@@ -196,6 +196,7 @@ export async function getGameHistory(limit = 50): Promise<GameHistoryEntry[]> {
 }
 
 export async function recordStockfishGame(data: {
+  engine?: 'stockfish' | 'patricia';
   stockfishElo: number;
   playerColor: 'w' | 'b';
   result: 'win' | 'loss' | 'draw';

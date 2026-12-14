@@ -62,7 +62,7 @@ A full-featured chess application with online multiplayer, Stockfish engine inte
 - **API client**: `chess-app/src/lib/api.ts` wraps REST calls, attaches access tokens, refreshes expired tokens, records Stockfish games, and fetches Elo/history data.
 - **WebSocket client**: `chess-app/src/context/GameWebSocketContext.tsx` maintains the online game session, lobby state, lobby chat messages, draw offers, move sync, and game-over events.
 - **Local engine hook**: `chess-app/src/hooks/useChessGame.ts` is the source of truth for local board behavior, Stockfish turns, legal move guards, SAN generation, clocks, sounds, and local Stockfish result recording.
-- **Stockfish worker**: `chess-app/public/stockfish.js` contains Stockfish 18.0.7 as a single browser worker file with the WASM payload embedded, so production deployments only need to serve `/stockfish.js`.
+- **Chess engines**: `chess-app/public/engines/stockfish/` contains Stockfish 19 Lite single-threaded (`stockfish-19-lite-single.js` + `.wasm`), used on web and iOS. `chess-app/public/engines/patricia/5.1-single/` contains Patricia 5.1 as a custom single-threaded WASM build (`engine.js` + `patricia-single.wasm`), selectable on web and iOS. Stockfish 19 is the default.
 - **Board UI**: `Board.tsx` and `Square.tsx` render selected squares, legal targets, last move, check/checkmate clues, flipped orientation, coordinates, and text-rendered chess symbols for mobile compatibility.
 - **Study mode**: `PGNLoader.tsx` and `engine/pgn.ts` parse PGN, replay moves through legal source-square resolution, and expose move-by-move navigation.
 - **Theory School**: `src/data/theory/lessons/*.json` holds 68 bundled lessons (1,320 positions); `src/data/index.ts` auto-discovers and sorts them. `Learn.tsx`, `LessonsList.tsx`, `TheoryLesson.tsx`, and `ExerciseBoard.tsx` render the dashboard, lesson board, scored exercises, hints, and solution arrows.
@@ -107,7 +107,8 @@ A full-featured chess application with online multiplayer, Stockfish engine inte
 
 - **Stockfish game result**: local hook detects a completed Stockfish game, determines human result and Stockfish Elo, posts `/api/users/me/history/stockfish`, then refreshes the user profile so the top bar and profile Elo update.
 - **Stockfish retract**: human players can retract their latest move against Stockfish up to 3 times per game. Any Stockfish game where a retract is used is treated as unrated and is not posted to ELO history.
-- **Stockfish strength control**: the UI exposes 500-2400 strength levels in 100-point increments. Stockfish 18 only advertises native `UCI_Elo` support from 1320 upward, so levels below 1320 are intentionally weakened in the app with shallow searches, MultiPV candidate selection, and a tapered chance to choose any legal move. The random legal move chance starts at 45% for 500 Elo and drops to 8% by 1300 Elo, while 1400+ uses native strength without random moves.
+- **Engine strength control**: the UI exposes 500-2400 strength levels in 100-point increments for both engines. Stockfish 19 advertises native `UCI_Elo` from 1320 upward; lower levels use shallow searches, MultiPV candidate selection, and a tapered random legal move chance (45% at 500 Elo down to 8% at 1300). Patricia uses its native `Skill_Level` 1-16 ladder plus depth/movetime caps.
+- **Engine selector and identity**: both engines are selectable in Settings on web and iOS. Stockfish 19 is the default. Settings shows the engine’s own `id name` response, so the running engine is verifiable rather than inferred from the dropdown.
 - **Multiplayer move**: client sends UCI over WebSocket, backend validates the source piece and legal move, applies the move on cloned server state, persists SAN, broadcasts state, and rejects illegal moves.
 - **Multiplayer game finish**: room end states update `games`, record a rated `game_history` row for each player, broadcast `game_over`, and leave the final state available to clients.
 - **PGN replay**: the PGN loader strips headers/comments/NAGs, resolves each SAN move against legal moves from replay state, applies the move, and keeps FEN-related context such as castling and en passant current.
@@ -121,7 +122,7 @@ A full-featured chess application with online multiplayer, Stockfish engine inte
 | **Backend** | Node.js 26, Express 5, TypeScript, `ws` (WebSocket) |
 | **Database** | PostgreSQL 18 |
 | **Realtime Coordination** | Redis 8 |
-| **Chess Engine** | Stockfish.js 18.0.7 (client-side Web Worker, embedded WASM single file) |
+| **Chess Engine** | Stockfish 19 Lite single-threaded and Patricia 5.1 single-threaded WASM (web + iOS) |
 | **Containerization** | Docker, Docker Compose, Nginx (frontend proxy) |
 | **Auth** | JWT (access + refresh tokens), bcrypt |
 | **Mobile Shells** | Capacitor 9 Android WebView / iOS WKWebView with bundled offline app assets |
@@ -377,7 +378,7 @@ chess-project/
 │   │   └── App.tsx            # Main app with routing
 │   ├── public/
 │   │   ├── avatars/           # Chess piece SVG avatars
-│   │   └── stockfish.js       # Stockfish engine (Web Worker)
+│   │   └── engines/          # Stockfish 19 and Patricia 5.1 WASM assets
 │   └── Dockerfile             # Multi-stage build (node → nginx)
 │
 ├── backend/                   # Node.js backend
@@ -614,7 +615,7 @@ cd chess-app
 PATH=/opt/homebrew/bin:$PATH npm run test:unit:coverage
 ```
 
-Current suite: **195 tests across 11 files**, with **95.8% statements / 91.8% branches / 96.0% functions / 98.3% lines**.
+Current suite: **206 tests across 13 files**, with **94.6% statements / 90.9% branches / 91.9% functions / 97.3% lines**.
 
 The catalogue test (`tests/unit/theoryContent.test.ts`) re-validates every bundled lesson FEN, expected move, exercise line, and annotation square. The full lesson JSON schema and authoring workflow are in `docs/THEORY-SCHOOL.md`.
 
@@ -622,13 +623,16 @@ Backend unit tests: **165 tests** via `cd backend && npm test`. Integration test
 
 ## Frontend Browser And Engine Tests
 
-Browser tests cover offline route access, protected online route redirects, authenticated lobby rendering, the Online Multiplayer home card, deep-link/refresh behavior, chess rules, en passant, castling guards, legal castling from real game sequences, PGN parsing/replay assumptions, and the Stockfish 18 worker flow.
+Browser tests cover offline route access, protected online route redirects, authenticated lobby rendering, the Online Multiplayer home card, deep-link/refresh behavior, chess rules, en passant, castling guards, legal castling from real game sequences, PGN parsing/replay assumptions, Stockfish 19, and Patricia 5.1 engine flows.
 
 The focused engine/browser tests include:
 
 - `tests/chess-rules.spec.ts`: legal move generation, en passant, castling guards, and white/black castling from real game sequences with FEN assertions.
 - `tests/pgn-replay.spec.ts`: PGN headers, comments, NAGs, variations, legal SAN castling replay, and en passant replay.
-- `tests/stockfish.spec.ts`: Stockfish 18 worker UCI readiness and bestmove behavior across a known line.
+- `tests/stockfish.spec.ts`: Stockfish 19 worker UCI readiness and bestmove behavior across a known line, plus Patricia 5.1 readiness.
+- `tests/official-games.spec.ts`: six-move London System (human White) and six-move Caro-Kann (human Black) against both engines, with deterministic legal replies when a check makes the book move illegal.
+- `tests/engine-colors.spec.ts`: both engines as White and Black, including engine switching.
+- `tests/engine-selector.spec.ts` and `tests/patricia-play.spec.ts`: selector, engine identity, and three-move reply checks for both engines.
 - `tests/offline-routes.spec.ts`: offline-capable routes, protected online routes, authenticated lobby rendering, and deep-link refresh behavior.
 
 ```bash
@@ -724,7 +728,7 @@ The frontend bundles lesson content, so the lesson endpoints are metadata/API su
 - Draw offers notify the opponent with accept/reject actions.
 - Boards flip for the player perspective when playing Black.
 - Stockfish solo levels run from 500 ELO to 2400 ELO in 100-point increments.
-- Stockfish 18 native `UCI_Elo` limiting is used from 1320 upward; lower UI levels use shallow searches, nearby MultiPV candidates, and tapered legal random moves from 45% at 500 Elo to 8% at 1300 Elo.
+- Stockfish 19 native `UCI_Elo` limiting is used from 1320 upward; lower UI levels use shallow searches, nearby MultiPV candidates, and tapered legal random moves from 45% at 500 Elo to 8% at 1300 Elo. Patricia uses `Skill_Level` 1-16 for the same 500-2400 range.
 - PGN replay now resolves legal source squares correctly, including pawn moves such as `d4`.
 - Local and multiplayer PGN move history uses legal SAN generation with captures, castling, promotion, checks, checkmate, and disambiguation.
 - Mobile piece rendering uses text chess symbols so white and black pawns render correctly on mobile browsers.

@@ -4,9 +4,18 @@ import type { EngineEval, EngineStatus } from '../engine';
 interface EvalBarProps {
   eval: EngineEval | null;
   engineStatus: EngineStatus;
+  engineName?: string;
+  engineIdentity?: string | null;
+  errorMessage?: string | null;
 }
 
-const EvalBar: React.FC<EvalBarProps> = ({ eval: evalData, engineStatus }) => {
+const EvalBar: React.FC<EvalBarProps> = ({
+  eval: evalData,
+  engineStatus,
+  engineName = 'Engine',
+  engineIdentity = null,
+  errorMessage = null,
+}) => {
   let whitePercent = 50;
   let displayText = '—';
   // eslint-disable-next-line no-useless-assignment
@@ -46,7 +55,15 @@ const EvalBar: React.FC<EvalBarProps> = ({ eval: evalData, engineStatus }) => {
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
         <h3 style={{ marginBottom: '4px' }}>Evaluation</h3>
         <div className="eval-text">{displayText}</div>
-        <div className={`stockfish-status ${engineStatus}`}>Stockfish: {statusText}</div>
+        <div className={`stockfish-status ${engineStatus}`}>{engineName}: {statusText}</div>
+        <div className="engine-identity" style={{ color: '#6c7086', fontSize: '10px', lineHeight: 1.35, maxWidth: '180px' }}>
+          id: {engineIdentity || 'detecting…'}
+        </div>
+        {errorMessage && (
+          <div style={{ color: '#f38ba8', fontSize: '10px', lineHeight: 1.35, maxWidth: '180px', wordBreak: 'break-word' }}>
+            {errorMessage}
+          </div>
+        )}
       </div>
     </div>
   );

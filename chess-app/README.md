@@ -22,7 +22,8 @@ React + TypeScript frontend for Qwen's 3.6 Chess. It provides local chess, Stock
 ### Chess Engine Layer
 
 - `src/engine/types.ts` defines piece ids, coordinates, move types, game status, Stockfish strength levels from 500 to 2400 Elo, and text chess symbols.
-- `public/stockfish.js` is Stockfish 18.0.7 packaged as one browser worker file with the WASM payload embedded. The app intentionally keeps the single `/stockfish.js` deployment contract instead of serving a separate `.wasm` sidecar.
+- `public/engines/stockfish/` contains Stockfish 19 Lite single-threaded as a `.js` + `.wasm` pair. `public/engines/patricia/5.1-single/` contains Patricia 5.1 as a custom single-threaded WASM build (`engine.js` + `patricia-single.wasm`); both engines are selectable on web and iOS.
+- `src/lib/patriciaEngine.ts` loads Patricia on the document thread and defers each UCI command so its print callbacks cannot re-enter the engine. Stockfish 19 remains the default.
 - `src/engine/logic.ts` contains reusable board logic: move generation, legal move filtering, attack detection, check/checkmate/stalemate, castling, en passant, and promotion.
 - `src/engine/notation.ts` handles FEN, PGN, and UCI helpers.
 - `src/engine/pgn.ts` parses PGN and replays SAN through legal move resolution so ambiguous moves and pawn moves such as `d4` select the correct source square.
@@ -32,7 +33,7 @@ React + TypeScript frontend for Qwen's 3.6 Chess. It provides local chess, Stock
 - `src/hooks/useChessGame.ts` is the source of truth for local board behavior.
 - It owns board state, selected square, legal move list, captures, clocks, Stockfish worker lifecycle, sounds, SAN move history, PGN export, and game-end detection.
 - Stockfish is driven with the UCI flow used by the browser worker: `uci`, `isready`, `setoption`, `ucinewgame`, `position fen ...`, and `go ...`.
-- Stockfish 18 reports native `UCI_Elo` support only from 1320 upward. For selected UI levels below 1320, the hook disables native ELO limiting, requests shallow searches, enables MultiPV, and mixes nearby evaluated candidates with tapered random legal moves. The random legal move chance starts at 45% for 500 Elo and drops to 8% by 1300 Elo; 1400+ uses native strength without random moves.
+- Stockfish 19 reports native `UCI_Elo` support from 1320 upward. For selected UI levels below 1320, the hook disables native ELO limiting, requests shallow searches, enables MultiPV, and mixes nearby evaluated candidates with tapered random legal moves. The random legal move chance starts at 45% for 500 Elo and drops to 8% by 1300 Elo; 1400+ uses native strength without random moves. Patricia maps 500–2400 to its native `Skill_Level` 1–16 ladder and uses depth/movetime caps at the low end.
 - Stockfish games post completed results to `/api/users/me/history/stockfish` with the selected Stockfish Elo, player color, result, move count, and duration.
 - Human players can retract their latest move against Stockfish up to 3 times per game. Using any retract makes that Stockfish game unrated, so it is not posted to ELO history.
 - Human-as-black games flip the board so black pieces are at the bottom.
@@ -74,6 +75,14 @@ React + TypeScript frontend for Qwen's 3.6 Chess. It provides local chess, Stock
 - `src/context/TheoryContext.tsx` merges localStorage progress with `/api/theory/progress`.
 
 Lesson JSON schema, authoring steps, validation scripts, exercise semantics, and common pitfalls are documented in `../docs/THEORY-SCHOOL.md`. Engine upgrade paths are in `../docs/ENGINE-OPTIONS.md`.
+
+Patricia runtime requirements (do not skip these when changing the engine):
+
+- The published pthread WASM does not work in WKWebView. The app ships a **custom single-threaded build** with `std::thread` removed and embedded NNUE nets.
+- Load it on the **document thread**, not in a Web Worker. Defer each command so `print` callbacks cannot re-enter `ua_command`.
+- Keep the versioned path `public/engines/patricia/5.1-single/` and bump it whenever the binary changes; WKWebView caches `engine.js`/`.wasm` by URL.
+- Ship `engine.js` plus the exact wasm filename it requests, usually `patricia-single.wasm`.
+- The full requirement list and failure-mode table are in `../docs/ENGINE-OPTIONS.md`.
 
 ## Responsive Layout
 
@@ -334,7 +343,7 @@ For lesson/content edits, run the catalogue integrity test alone:
 PATH=/opt/homebrew/bin:$PATH npx vitest run tests/unit/theoryContent.test.ts
 ```
 
-**Test suite** (195 tests across 11 files):
+**Test suite** (206 tests across 13 files):
 
 | Test File | Tests | Coverage Area |
 |---|---|---|
@@ -348,6 +357,8 @@ PATH=/opt/homebrew/bin:$PATH npx vitest run tests/unit/theoryContent.test.ts
 | `tests/unit/theory.test.ts` | 10 | Lesson catalogue, category ordering and position counters |
 | `tests/unit/theoryBoard.test.ts` | 34 | FEN/SAN/UCI resolution, castling, en passant, promotion, progress math, board arrows |
 | `tests/unit/theoryContent.test.ts` | 11 | Every bundled lesson: legal FENs and answers, exercise lines, annotation squares |
+| `tests/unit/engines.test.ts` | 5 | Engine names/URLs, Stockfish and Patricia 500–2400 ladders, Patricia Skill_Level mapping |
+| `tests/unit/patriciaEngine.test.ts` | 6 | Main-thread Patricia factory, command queue, deferred commands, errors, termination |
 | `tests/integration/gameflow.test.ts` | 10 | Full game flows (Italian Game, Scholar's Mate, Fool's Mate), FEN round-trips, en passant, promotion, castling |
 
 **Coverage summary**:
@@ -360,16 +371,25 @@ PATH=/opt/homebrew/bin:$PATH npx vitest run tests/unit/theoryContent.test.ts
 | `engine/pgn.ts` | 91.9% | 89.2% | 100% | 97.8% |
 | `lib/auth.ts` | 100% | 95.0% | 100% | 100% |
 | `lib/localHistory.ts` | 100% | 100% | 100% | 100% |
+| `lib/patriciaEngine.ts` | 76.2% | 55.0% | 70.0% | 82.7% |
 | `lib/pgnExport.ts` | 95.7% | 100% | 71.4% | 100% |
 | `lib/theoryBoard.ts` | 94.2% | 86.7% | 97.1% | 96.3% |
-| **Total** | **95.8%** | **91.8%** | **96.0%** | **98.3%** |
+| **Total** | **94.6%** | **90.9%** | **91.9%** | **97.3%** |
 
 Focused test files:
 
 - `tests/chess-rules.spec.ts` validates legal move generation, en passant, stale castling rights guards, matching rook requirements, and white/black kingside castling from real opening sequences.
 - `tests/pgn-replay.spec.ts` validates PGN header parsing, comment/NAG/variation stripping, SAN castling replay, castling rights updates, and en passant replay context.
 - `tests/offline-routes.spec.ts` validates offline-capable local routes, protected online routes, authenticated lobby rendering, and deep-link/refresh behavior.
-- `tests/stockfish.spec.ts` validates the bundled Stockfish 18 worker UCI flow, bestmove behavior, and low-Elo random legal move configuration.
+- `tests/stockfish.spec.ts` validates the bundled Stockfish 19 worker UCI flow, bestmove behavior, low-Elo random legal move configuration, and Patricia 5.1 readiness.
+- `tests/official-games.spec.ts` is the official engine-play check: six-move London System as human White and six-move Caro-Kann as human Black against both engines. It uses `chess.js` to answer checks/captures with a deterministic legal move and asserts the engine’s `id name`.
+- `tests/engine-colors.spec.ts`, `tests/engine-selector.spec.ts`, and `tests/patricia-play.spec.ts` cover both colors, engine switching, identity, and three consecutive replies.
+
+Official engine-play command:
+
+```bash
+PATH=/opt/homebrew/bin:$PATH npx playwright test tests/official-games.spec.ts
+```
 
 Run only the rule and PGN replay coverage:
 

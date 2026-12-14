@@ -102,7 +102,25 @@ export interface EngineConfig {
   candidateMoveCount: number;
   maxCandidateLossCp: number;
   randomMoveChance: number;
+  /** Patricia uses Skill_Level 1-21 instead of UCI_Elo. */
+  patriciaSkill?: number;
 }
+
+export type EngineId = 'stockfish' | 'patricia';
+
+export const ENGINE_NAMES: Record<EngineId, string> = {
+  stockfish: 'Stockfish 19',
+  patricia: 'Patricia 5.1',
+};
+
+export const ENGINE_URLS: Record<EngineId, string> = {
+  stockfish: '/engines/stockfish/stockfish-19-lite-single.js',
+  patricia: '/engines/patricia/5.1-single/worker.js',
+};
+
+// Analysis always uses Stockfish, even when Patricia is the play engine, so
+// the evaluation bar stays calibrated.
+export const ANALYSIS_ENGINE_URL = ENGINE_URLS.stockfish;
 
 export const STOCKFISH_ELO_LEVELS = Array.from(
   { length: 20 },
@@ -128,6 +146,45 @@ export const STRENGTH_MAP: Record<string, EngineConfig> = Object.fromEntries(
     ];
   }),
 );
+
+// Patricia's own Skill_Level 1-21 maps to its internal 500-3000 ladder. The UI
+// exposes 500-2400, so levels 1-16 are enough; 21 is full strength.
+const PATRICIA_SKILL_BY_ELO: Record<number, number> = {
+  500: 1, 600: 1, 700: 1, 800: 2, 900: 2,
+  1000: 3, 1100: 3, 1200: 4, 1300: 5, 1400: 6,
+  1500: 7, 1600: 8, 1700: 9, 1800: 10, 1900: 11,
+  2000: 12, 2100: 13, 2200: 14, 2300: 15, 2400: 16,
+};
+
+export const PATRICIA_STRENGTH_MAP: Record<string, EngineConfig> = Object.fromEntries(
+  STOCKFISH_ELO_LEVELS.map((elo) => {
+    const normalized = (elo - 500) / (2400 - 500);
+    const patriciaSkill = PATRICIA_SKILL_BY_ELO[elo] ?? 16;
+    const shallow = elo <= 1000;
+    return [
+      `elo-${elo}`,
+      {
+        skill: patriciaSkill,
+        patriciaSkill,
+        elo,
+        movetime: Math.round(220 + normalized * 900),
+        searchDepth: shallow ? Math.max(1, Math.round((elo - 500) / 200) + 1) : undefined,
+        candidateMoveCount: 1,
+        maxCandidateLossCp: 0,
+        randomMoveChance: 0,
+      },
+    ];
+  }),
+);
+
+export const ENGINE_STRENGTH_MAPS: Record<EngineId, Record<string, EngineConfig>> = {
+  stockfish: STRENGTH_MAP,
+  patricia: PATRICIA_STRENGTH_MAP,
+};
+
+export function engineConfig(engine: EngineId, level: string): EngineConfig {
+  return ENGINE_STRENGTH_MAPS[engine][level] ?? ENGINE_STRENGTH_MAPS[engine]['elo-800'];
+}
 
 // ===================== Game Mode =====================
 export type GameMode = 'hvh' | 'hwe' | 'hbe' | 'online';

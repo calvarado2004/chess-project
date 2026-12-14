@@ -3,9 +3,11 @@ import {
   EMPTY, W_PAWN, W_KNIGHT, W_BISHOP, W_ROOK, W_QUEEN, W_KING,
   B_PAWN, B_KNIGHT, B_BISHOP, B_ROOK, B_QUEEN, B_KING,
   PIECE_UNICODE, PIECE_TYPE,
-  FILES, RANKS, STRENGTH_MAP,
-  EngineStatus, EngineEval, GameMode, ChessMove, Coord, GameStatus,
+  FILES, RANKS,
+  ENGINE_NAMES, ENGINE_URLS, engineConfig,
+  EngineStatus, EngineEval, EngineId, GameMode, ChessMove, Coord, GameStatus,
 } from '../engine';
+import { PatriciaMainThreadEngine } from '../lib/patriciaEngine';
 
 // ===================== Helpers =====================
 function isWhite(p: number) { return p >= W_PAWN && p <= W_KING; }
@@ -37,10 +39,13 @@ const state = {
   fullmoveNumber: 1,
   gameMode: 'hwe' as GameMode,
   strengthLevel: 'elo-800',
+  engineId: 'stockfish' as EngineId,
   whiteName: 'You',
-  blackName: 'Stockfish',
+  blackName: ENGINE_NAMES.stockfish,
   engineStatus: 'unavailable' as EngineStatus,
   engineEval: null as EngineEval | null,
+  engineError: null as string | null,
+  engineIdentity: null as string | null,
   lastEngineBestMove: null as string | null,
   retractSnapshots: [] as GameSnapshot[],
   retractCount: 0,
@@ -110,11 +115,12 @@ function resetState(timeControlMinutes: number = 10) {
 }
 
 function configurePlayerNames() {
+  const engineName = ENGINE_NAMES[state.engineId];
   if (state.gameMode === 'hwe') {
     state.whiteName = 'You';
-    state.blackName = 'Stockfish';
+    state.blackName = engineName;
   } else if (state.gameMode === 'hbe') {
-    state.whiteName = 'Stockfish';
+    state.whiteName = engineName;
     state.blackName = 'You';
   } else {
     state.whiteName = 'White';
@@ -744,7 +750,13 @@ function generatePGN(): string {
 }
 
 // ===================== Stockfish =====================
-let engine: Worker | null = null;
+type EngineLike = {
+  onmessage: ((event: { data: string }) => void) | null;
+  onerror: (() => void) | null;
+  postMessage: (command: string) => void;
+  terminate: () => void;
+};
+let engine: EngineLike | null = null;
 let engineReady = false;
 let currentEngineRequest: null | 'analysis' | 'move' = null;
 let pendingNewGame = false;
@@ -773,19 +785,50 @@ function scheduleEngineMove(bestmoveStr: string) {
   }, delay);
 }
 
-function initStockfish() {
+function initEngine() {
+  if (engine) {
+    engine.terminate();
+    engine = null;
+  }
+  engineReady = false;
+  currentEngineRequest = null;
+  pendingNewGame = false;
+  state.engineStatus = 'unavailable';
+  state.engineError = null;
+  state.engineIdentity = null;
+  engineStatusRef.current = 'unavailable';
   try {
-    engine = new Worker('/stockfish.js', { type: 'classic' });
+    engine = (state.engineId === 'patricia'
+      ? new PatriciaMainThreadEngine()
+      : new Worker(ENGINE_URLS[state.engineId], { type: 'classic' })) as unknown as EngineLike;
     engine.onmessage = (e) => handleEngineMessage(e.data);
-    engine.onerror = () => { state.engineStatus = 'error'; engineStatusRef.current = 'error'; renderTrigger.current(); };
+    engine.onerror = () => {
+      state.engineStatus = 'error';
+      if (!state.engineError) state.engineError = 'Engine worker failed to start';
+      engineStatusRef.current = 'error';
+      renderTrigger.current();
+    };
     engine.postMessage('uci');
   } catch { state.engineStatus = 'unavailable'; }
 }
 
 function handleEngineMessage(msg: string) {
+  if (msg.startsWith('id name ')) {
+    state.engineIdentity = msg.slice('id name '.length).trim();
+    renderTrigger.current();
+    return;
+  }
+  if (msg.startsWith('ERR ')) {
+    console.error('[engine]', msg);
+    state.engineError = msg.slice(4);
+    state.engineStatus = 'error';
+    engineStatusRef.current = 'error';
+    renderTrigger.current();
+    return;
+  }
   if (msg === 'uciok') { engine?.postMessage('isready'); return; }
   if (msg === 'readyok') {
-    engineReady = true; state.engineStatus = 'ready';
+    engineReady = true; state.engineStatus = 'ready'; state.engineError = null;
     configureStrength();
     // Track that we just sent ucinewgame so bestmove handler knows to request first move
     if (!pendingNewGame) pendingNewGame = true;
@@ -875,8 +918,13 @@ function handleBestMove(msg: string) {
 
 function configureStrength() {
   if (!engine || !engineReady) return;
-  const s = STRENGTH_MAP[state.strengthLevel];
+  const s = engineConfig(state.engineId, state.strengthLevel);
   if (!s) return;
+  if (state.engineId === 'patricia') {
+    engine.postMessage(`setoption name Skill_Level value ${s.patriciaSkill ?? s.skill}`);
+    engine.postMessage('setoption name MultiPV value 1');
+    return;
+  }
   engine.postMessage(`setoption name UCI_LimitStrength value ${s.uciElo ? 'true' : 'false'}`);
   if (s.uciElo) engine.postMessage(`setoption name UCI_Elo value ${s.uciElo}`);
   engine.postMessage(`setoption name Skill Level value ${s.skill}`);
@@ -885,6 +933,16 @@ function configureStrength() {
 
 function requestAnalysis() {
   if (!engine || !engineReady) return;
+  // Patricia's human ladder is not a reliable evaluation source. Keep the
+  // analysis bar on Stockfish and leave Patricia games without a bar.
+  if (state.engineId !== 'stockfish') {
+    state.engineEval = null;
+    engineEvalRef.current = null;
+    state.engineStatus = 'ready';
+    engineStatusRef.current = 'ready';
+    renderTrigger.current();
+    return;
+  }
   if (currentEngineRequest) engine.postMessage('stop');
   currentEngineRequest = 'analysis';
   state.engineStatus = 'analyzing';
@@ -898,7 +956,7 @@ function requestEngineMove() {
   if (!engine || !engineReady) return;
   clearPendingEngineMoveDelay();
   if (currentEngineRequest) engine.postMessage('stop');
-  const s = STRENGTH_MAP[state.strengthLevel];
+  const s = engineConfig(state.engineId, state.strengthLevel);
   const movetime = s ? s.movetime : 500;
   engineMoveCandidates = new Map();
   currentEngineRequest = 'move';
@@ -954,7 +1012,7 @@ function chooseRandomLegalEngineMove(): ChessMove | null {
 }
 
 function chooseWeakenedEngineMove(bestmoveStr: string): ChessMove | null {
-  const config = STRENGTH_MAP[state.strengthLevel];
+  const config = engineConfig(state.engineId, state.strengthLevel);
   if (!config || config.candidateMoveCount <= 1) {
     return resolveUCIMove(bestmoveStr);
   }
@@ -999,9 +1057,12 @@ export interface UseChessGameReturn {
   castlingRights: { wK: boolean; wQ: boolean; bK: boolean; bQ: boolean };
   gameMode: GameMode;
   strengthLevel: string;
+  engineId: EngineId;
   clock: ClockState;
   engineStatus: EngineStatus;
   engineEval: EngineEval | null;
+  engineError: string | null;
+  engineIdentity: string | null;
   whiteName: string;
   blackName: string;
   lastEngineBestMove: string | null;
@@ -1015,6 +1076,7 @@ export interface UseChessGameReturn {
   retractMove: () => boolean;
   resetGame: (timeControlMinutes?: number) => void;
   setGameMode: (mode: GameMode) => void;
+  setEngine: (engineId: EngineId) => void;
   setStrength: (level: string) => void;
   setWhiteName: (name: string) => void;
   setBlackName: (name: string) => void;
@@ -1043,7 +1105,8 @@ export function useChessGame(): UseChessGameReturn {
   useEffect(() => {
     state.board = initBoard();
     setEnPassantTarget(null);
-    initStockfish();
+    configurePlayerNames();
+    initEngine();
   }, []);
 
   // Execute engine move when bestmove arrives
@@ -1132,6 +1195,15 @@ export function useChessGame(): UseChessGameReturn {
     renderTrigger.current();
   }, []);
 
+  const setEngine = useCallback((engineId: EngineId) => {
+    if (state.engineId === engineId) return;
+    state.engineId = engineId;
+    resetState();
+    configurePlayerNames();
+    initEngine();
+    renderTrigger.current();
+  }, []);
+
   const setStrength = useCallback((level: string) => {
     state.strengthLevel = level;
     configureStrength();
@@ -1164,9 +1236,12 @@ export function useChessGame(): UseChessGameReturn {
     castlingRights: state.castlingRights,
     gameMode: state.gameMode,
     strengthLevel: state.strengthLevel,
+    engineId: state.engineId,
     clock,
     engineStatus,
     engineEval,
+    engineError: state.engineError,
+    engineIdentity: state.engineIdentity,
     whiteName: state.whiteName,
     blackName: state.blackName,
     lastEngineBestMove,
@@ -1180,6 +1255,7 @@ export function useChessGame(): UseChessGameReturn {
     retractMove,
     resetGame,
     setGameMode,
+    setEngine,
     setStrength,
     setWhiteName,
     setBlackName,

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useChessGame } from '../hooks/useChessGame';
-import { STRENGTH_MAP } from '../engine';
+import { ENGINE_NAMES, engineConfig } from '../engine';
+import type { EngineId, GameMode } from '../engine';
 import { saveLocalStockfishGame, syncLocalStockfishGames } from '../lib/localHistory';
 import { exportPgn } from '../lib/pgnExport';
 import { useAuth, setInActiveGame } from '../context/AuthContext';
@@ -14,20 +15,19 @@ import CapturedPieces from './CapturedPieces';
 import Settings from './Settings';
 import StatusBar from './StatusBar';
 import Controls from './Controls';
-import type { GameMode } from '../engine';
 
 export default function LocalGame() {
   const location = useLocation();
   const { accessToken, refreshUser } = useAuth();
   const {
-    board, turn, gameMode, gameStatus, gameOver, strengthLevel,
-    clock, engineStatus, engineEval, whiteName, blackName,
+    board, turn, gameMode, gameStatus, gameOver, strengthLevel, engineId,
+    clock, engineStatus, engineEval, engineError, engineIdentity, whiteName, blackName,
     selectedSquare, legalMovesForSelected, lastMove,
     moveHistory, capturedByWhite, capturedByBlack,
     enPassantTarget, castlingRights,
     retractsRemaining, retractUsed, canRetract,
     promotionDialog, onPromotionSelect, dismissPromotionDialog,
-    selectSquare, retractMove, resetGame, setGameMode, setStrength,
+    selectSquare, retractMove, resetGame, setGameMode, setEngine, setStrength,
     formatTime, generatePGN,
   } = useChessGame();
 
@@ -38,6 +38,14 @@ export default function LocalGame() {
   const appliedRouteMode = useRef(false);
   const settingsRef = useRef<HTMLDivElement | null>(null);
   const boardOrientation = gameMode === 'hbe' ? 'black' : 'white';
+  // Keep the top clock with the top side of the board. In a Black-perspective
+  // game White is on top, so the clock order must flip with the board.
+  const topColor: 'w' | 'b' = boardOrientation === 'black' ? 'w' : 'b';
+  const bottomColor: 'w' | 'b' = topColor === 'w' ? 'b' : 'w';
+  const clockName = (color: 'w' | 'b') => (color === 'w' ? whiteName : blackName);
+  const clockTime = (color: 'w' | 'b') => (color === 'w' ? clock.whiteTime : clock.blackTime);
+  const clockIcon = (color: 'w' | 'b') => (color === 'w' ? '♔' : '♚');
+  const clockColor = (color: 'w' | 'b'): 'white' | 'black' => (color === 'w' ? 'white' : 'black');
 
   // While on the game screen, hold off any session logout so a token check
   // never interrupts play. Applies when the player leaves the game screen.
@@ -76,6 +84,12 @@ export default function LocalGame() {
     setStrength(level);
   }, [setStrength]);
 
+  const handleEngineChange = useCallback((engine: EngineId) => {
+    setEngine(engine);
+    gameStartedAt.current = Date.now();
+    recordedGameKey.current = null;
+  }, [setEngine]);
+
   const handleTimeControlChange = useCallback((minutes: number) => {
     setTimeControl(minutes);
     gameStartedAt.current = Date.now();
@@ -87,7 +101,7 @@ export default function LocalGame() {
     if (!gameOver || (gameMode !== 'hwe' && gameMode !== 'hbe')) return;
     if (retractUsed) return;
 
-    const gameKey = `${gameMode}-${strengthLevel}-${moveHistory.length}-${gameStatus}`;
+    const gameKey = `${engineId}-${gameMode}-${strengthLevel}-${moveHistory.length}-${gameStatus}`;
     if (recordedGameKey.current === gameKey) return;
     recordedGameKey.current = gameKey;
 
@@ -102,11 +116,12 @@ export default function LocalGame() {
       result = humanColor === 'b' ? 'win' : 'loss';
     }
 
-    const stockfishElo = STRENGTH_MAP[strengthLevel]?.elo ?? 800;
+    const engineElo = engineConfig(engineId, strengthLevel).elo;
     const gameDuration = Math.max(0, Math.round((Date.now() - gameStartedAt.current) / 1000));
 
     const gameResult = {
-      stockfishElo,
+      engine: engineId,
+      stockfishElo: engineElo,
       playerColor: humanColor,
       result,
       moveCount: moveHistory.length,
@@ -121,9 +136,9 @@ export default function LocalGame() {
         return undefined;
       })
       .catch((err: unknown) => {
-        console.error('Failed to sync Stockfish game; saved on device for later sync', err);
+        console.error('Failed to sync engine game; saved on device for later sync', err);
       });
-  }, [accessToken, gameMode, gameOver, gameStatus, moveHistory.length, refreshUser, retractUsed, strengthLevel, turn]);
+  }, [accessToken, engineId, gameMode, gameOver, gameStatus, moveHistory.length, refreshUser, retractUsed, strengthLevel, turn]);
 
   const handleSavePGN = useCallback(async () => {
     const pgn = generatePGN();
@@ -147,18 +162,18 @@ export default function LocalGame() {
   return (
     <div className="game-layout">
       <div className="sidebar-left">
-        <EvalBar eval={engineEval} engineStatus={engineStatus} />
+        <EvalBar eval={engineEval} engineStatus={engineStatus} engineName={ENGINE_NAMES[engineId]} engineIdentity={engineIdentity} errorMessage={engineError} />
         <CapturedPieces capturedByWhite={capturedByWhite} capturedByBlack={capturedByBlack} />
       </div>
 
       <div className="main-col">
-        <Clock color="black" name={blackName} timeFormatted={formatTime(clock.blackTime)} isActive={clock.running && turn === 'b'} icon="♚" />
+        <Clock color={clockColor(topColor)} name={clockName(topColor)} timeFormatted={formatTime(clockTime(topColor))} isActive={clock.running && turn === topColor} icon={clockIcon(topColor)} />
         <StatusBar gameStatus={gameStatus} turn={turn} />
         <Board state={{ board, turn, selectedSquare, legalMovesForSelected, lastMove, moveHistory, capturedByWhite, capturedByBlack, gameOver, gameStatus, enPassantTarget, castlingRights }} onSelectSquare={selectSquare} orientation={boardOrientation} />
         {promotionDialog && (
           <PromotionDialog from={promotionDialog.from} to={promotionDialog.to} onSelect={onPromotionSelect} onDismiss={dismissPromotionDialog} />
         )}
-        <Clock color="white" name={whiteName} timeFormatted={formatTime(clock.whiteTime)} isActive={clock.running && turn === 'w'} icon="♔" />
+        <Clock color={clockColor(bottomColor)} name={clockName(bottomColor)} timeFormatted={formatTime(clockTime(bottomColor))} isActive={clock.running && turn === bottomColor} icon={clockIcon(bottomColor)} />
         <Controls
           onNewGame={handleNewGame}
           onRetractMove={retractMove}
@@ -174,9 +189,12 @@ export default function LocalGame() {
       <div className="sidebar-right" ref={settingsRef}>
         <Settings
           gameMode={gameMode}
+          engineId={engineId}
+          engineIdentity={engineIdentity}
           strengthLevel={strengthLevel}
           timeControl={timeControl}
           onGameModeChange={handleGameModeChange}
+          onEngineChange={handleEngineChange}
           onStrengthChange={handleStrengthChange}
           onTimeControlChange={handleTimeControlChange}
         />
@@ -184,7 +202,7 @@ export default function LocalGame() {
           <h3>Move History</h3>
           {retractUsed && (
             <p style={{ margin: '0 0 8px', color: '#f9e2af', fontSize: '12px', lineHeight: 1.4 }}>
-              Retract used: this Stockfish game will not count for ELO.
+              Retract used: this {ENGINE_NAMES[engineId]} game will not count for ELO.
             </p>
           )}
           <MoveHistory moves={moveHistory} />

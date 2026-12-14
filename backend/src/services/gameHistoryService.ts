@@ -35,6 +35,7 @@ export interface ELOStats {
 }
 
 export interface RecordStockfishGameInput {
+  engine?: 'stockfish' | 'patricia';
   stockfishElo: number;
   playerColor: 'w' | 'b';
   result: 'win' | 'loss' | 'draw';
@@ -224,7 +225,7 @@ export async function recordStockfishGameResult(
   return recordGameResult(
     userId,
     gameResult.rows[0].id,
-    `Stockfish ${input.stockfishElo}`,
+    `${input.engine === 'patricia' ? 'Patricia 5.1' : 'Stockfish 19'} ${input.stockfishElo}`,
     input.stockfishElo,
     input.playerColor,
     input.result,

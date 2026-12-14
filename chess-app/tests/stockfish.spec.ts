@@ -20,7 +20,7 @@ test('low Stockfish levels include tapered random legal move chances', () => {
   }
 });
 
-test('Stockfish 18 worker returns moves while replaying the mate del pastor line', async ({ page }) => {
+test('Stockfish 19 worker returns moves while replaying the mate del pastor line', async ({ page }) => {
   await page.goto('/');
 
   const result = await page.evaluate(async () => {
@@ -30,7 +30,7 @@ test('Stockfish 18 worker returns moves while replaying the mate del pastor line
       errors: string[];
       messages: string[];
     }>((resolve) => {
-      const worker = new Worker('/stockfish.js', { type: 'classic' });
+      const worker = new Worker('/engines/stockfish/stockfish-19-lite-single.js', { type: 'classic' });
       const messages: string[] = [];
       const errors: string[] = [];
       const bestmoves: string[] = [];
@@ -109,4 +109,50 @@ test('Stockfish 18 worker returns moves while replaying the mate del pastor line
     expect(bestmove).toMatch(/^bestmove [a-h][1-8][a-h][1-8][qrbn]?/);
   }
   expect(result.bestmoves[3]).toBe('bestmove (none)');
+});
+
+test('Patricia 5.1 worker speaks UCI under cross-origin isolation', async ({ page }) => {
+  await page.goto('/');
+
+  const result = await page.evaluate(async () => {
+    return await new Promise<{ isolated: boolean; bestmove: string; errors: string[] }>((resolve) => {
+      const worker = new Worker('/engines/patricia/5.1-single/worker.js', { type: 'classic' });
+      const errors: string[] = [];
+      let bestmove = '';
+      let ready = false;
+
+      const done = () => {
+        clearTimeout(timeout);
+        worker.terminate();
+        resolve({ isolated: self.crossOriginIsolated, bestmove, errors });
+      };
+
+      const timeout = window.setTimeout(done, 15_000);
+      worker.onerror = (event) => { errors.push(event.message); done(); };
+      worker.onmessage = (event) => {
+        const message = String(event.data);
+        if (message === 'uciok') {
+          worker.postMessage('isready');
+          return;
+        }
+        if (message === 'readyok') {
+          ready = true;
+          worker.postMessage('setoption name Skill_Level value 5');
+          worker.postMessage('ucinewgame');
+          worker.postMessage('position startpos');
+          worker.postMessage('go depth 4');
+          return;
+        }
+        if (ready && message.startsWith('bestmove')) {
+          bestmove = message;
+          done();
+        }
+      };
+      worker.postMessage('uci');
+    });
+  });
+
+  expect(result.isolated).toBe(true);
+  expect(result.errors).toEqual([]);
+  expect(result.bestmove).toMatch(/^bestmove [a-h][1-8][a-h][1-8][qrbn]?/);
 });

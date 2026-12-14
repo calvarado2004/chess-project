@@ -64,6 +64,7 @@ export const Square: React.FC<SquareProps> = React.memo(({
   return (
     <div
       className={squareClass}
+      data-square={`${FILES[col]}${RANKS[row]}`}
       onClick={onClick}
     >
       {pieceSvg && (

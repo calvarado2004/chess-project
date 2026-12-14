@@ -62,6 +62,7 @@ router.get('/me/history', authenticate, async (req: AuthRequest, res) => {
 
 // POST /api/users/me/history/stockfish — Record a completed local Stockfish game
 router.post('/me/history/stockfish', authenticate, validate(z.object({
+  engine: z.enum(['stockfish', 'patricia']).optional().default('stockfish'),
   stockfishElo: z.number().int().min(500).max(2400),
   playerColor: z.enum(['w', 'b']),
   result: z.enum(['win', 'loss', 'draw']),

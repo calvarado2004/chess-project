@@ -17,6 +17,7 @@ import {
   isInCheck,
   parseUCIMove,
   PIECE_TYPE,
+  ANALYSIS_ENGINE_URL,
   type ChessMove,
   type Coord,
   type EngineEval,
@@ -85,7 +86,7 @@ export default function OnlineGame({ onBackToLobby }: OnlineGameProps) {
   // ===================== Stockfish =====================
   useEffect(() => {
     try {
-      const worker = new Worker('/stockfish.js', { type: 'classic' });
+      const worker = new Worker(ANALYSIS_ENGINE_URL, { type: 'classic' });
       worker.onmessage = (e) => {
         const msg = e.data;
         if (msg === 'uciok') {
@@ -488,7 +489,7 @@ export default function OnlineGame({ onBackToLobby }: OnlineGameProps) {
       )}
 
       <div className="sidebar-left">
-        <EvalBar eval={engineEval} engineStatus={engineStatus} />
+        <EvalBar eval={engineEval} engineStatus={engineStatus} engineName="Stockfish 19" />
         <CapturedPieces capturedByWhite={capturedByWhite} capturedByBlack={capturedByBlack} />
       </div>
 

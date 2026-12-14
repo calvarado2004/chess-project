@@ -4,12 +4,13 @@ export {
   PIECE_UNICODE, PIECE_SVG, PIECE_TYPE, PIECE_VALUE,
   isWhite, isBlack, colorOf, isFriendly, isEnemy,
   FILES, RANKS,
-  STRENGTH_MAP,
+  STRENGTH_MAP, PATRICIA_STRENGTH_MAP, ENGINE_STRENGTH_MAPS,
+  ENGINE_NAMES, ENGINE_URLS, ANALYSIS_ENGINE_URL, STOCKFISH_ELO_LEVELS, engineConfig,
 } from './types';
 export type {
   Coord, ChessMove, GameStatus, CastlingRights,
   EngineStatus, EngineEvalType, EngineEval,
-  EngineRequestType, EngineConfig, GameMode,
+  EngineRequestType, EngineConfig, EngineId, GameMode,
 } from './types';
 
 export {
