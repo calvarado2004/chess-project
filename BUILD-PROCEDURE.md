@@ -1,6 +1,6 @@
 # Chess App Native Release Build Guide
 
-This project builds the native apps from the Vite React frontend in `chess-app/` using Capacitor 8.
+This project builds the native apps from the Vite React frontend in `chess-app/` using Capacitor 9.
 
 The important rule is: after any frontend change in `src/`, `public/`, `index.html`, `vite.config.ts`, or `capacitor.config.ts`, rebuild the web app and run Capacitor sync before building iOS or Android. The native apps embed the generated web bundle.
 
@@ -14,8 +14,9 @@ The important rule is: after any frontend change in `src/`, `public/`, `index.ht
 | Android package | `io.levelg.chess` |
 | Android min/target/compile SDK | `24` / `36` / `36` |
 | iOS bundle id | `io.levelg.chess` |
-| iOS deployment target | `15.0` |
+| iOS deployment target | `16.0` |
 | iOS project | `chess-app/ios/App/App.xcodeproj` |
+| iOS lifecycle | SwiftUI App + `UIApplicationSceneManifest` (Capacitor 9) |
 | iOS dependency style | Swift Package Manager, no CocoaPods workspace |
 
 Do not use `ios/App/App.xcworkspace`; this project currently uses `App.xcodeproj` directly.
@@ -99,16 +100,27 @@ android {
 }
 ```
 
+With Capacitor 9 and no Cordova plugins, the generated `capacitor-cordova-android-plugins/build.gradle` can reference `cdvPluginPostBuildExtras` before it is defined. If Gradle fails with `Could not get unknown property 'cdvPluginPostBuildExtras'`, initialize it near the bottom of that file:
+
+```gradle
+if (!project.hasProperty('cdvPluginPostBuildExtras')) {
+    ext.cdvPluginPostBuildExtras = []
+}
+```
+
+The file is gitignored and owned by `cap sync android`.
+
 Install a locally signed APK on a device:
 
 ```bash
 adb uninstall io.levelg.chess
-adb install -r chess-app/android/app/build/outputs/apk/release/app-release.apk
-```
+adb install -r chess-app/android/app/build/outputs/apk/release/app-release.apk```
 
 If you only have `app-release-unsigned.apk`, sign it with `zipalign` and `apksigner`; do not use `jarsigner` for modern Android releases.
 
 ## iOS Release
+
+Capacitor 9 uses the SwiftUI scene lifecycle. The App target must contain `App.swift`, `CapacitorView.swift`, and `SceneDelegate.swift`; `AppDelegate.swift` is a `UIApplicationDelegateAdaptor`, and `Info.plist` declares `UIApplicationSceneManifest` with `UIApplicationSupportsMultipleScenes` false. `Main.storyboard` is not part of the Capacitor 9 layout. If iOS 27 crashes at launch with `UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`, the project is still on the old AppDelegate/window lifecycle — run Capacitor's SwiftUI migration or compare against the files above.
 
 The iOS target builds from `chess-app/ios/App/App.xcodeproj`, scheme `App`.
 
@@ -153,6 +165,45 @@ xcodebuild \
   archive
 ```
 
+Capacitor 9 requires iOS 16. Keep `IPHONEOS_DEPLOYMENT_TARGET = 16.0` in `project.pbxproj`: `npx cap sync ios` reads it and regenerates `CapApp-SPM/Package.swift` with the matching `.iOS(.v16)` platform.
+
+### Device install when Xcode's preferred certificate is not in the profile
+
+Automatic signing can fail with `Provisioning profile ... doesn't include signing certificate ...` when the keychain holds a newer certificate than the installed profile. Build unsigned, then sign with the certificate the profile actually contains:
+
+```bash
+cd chess-app
+xcodebuild \
+  -project ios/App/App.xcodeproj \
+  -scheme App \
+  -configuration Release \
+  -destination 'generic/platform=iOS' \
+  -derivedDataPath ios/DerivedData-device \
+  CODE_SIGNING_ALLOWED=NO \
+  CODE_SIGNING_REQUIRED=NO \
+  build
+
+APP=ios/DerivedData-device/Build/Products/Release-iphoneos/App.app
+PROFILE="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/<profile-uuid>.mobileprovision"
+
+security cms -D -i "$PROFILE" > /tmp/ios-profile.plist
+python3 - <<'PY'
+import plistlib
+p = plistlib.load(open('/tmp/ios-profile.plist', 'rb'))
+plistlib.dump(p['Entitlements'], open('/tmp/ios-entitlements.plist', 'wb'))
+PY
+
+cp "$PROFILE" "$APP/embedded.mobileprovision"
+codesign -f -s "<identity listed inside the profile>" \
+  --entitlements /tmp/ios-entitlements.plist \
+  --timestamp=none -v "$APP"
+
+xcrun devicectl device install app --device <device-udid> "$APP"
+xcrun devicectl device process launch --device <device-udid> io.levelg.chess
+```
+
+`security find-identity -v -p codesigning` lists the identities; compare the certificate fingerprint with `DeveloperCertificates` in the profile if there is more than one.
+
 Export an IPA from the archive:
 
 ```bash
@@ -181,6 +232,67 @@ Example `ios/export-options.plist` for App Store/TestFlight:
 
 For ad hoc device distribution, use `method` value `ad-hoc` and make sure the target device UDIDs are in the provisioning profile.
 
+## Course Content Changes
+
+Theory School changes are bundled into the web app and also seeded into PostgreSQL:
+
+```bash
+cd /Users/carlos/chess-project
+node scripts/validate-lessons.mjs chess-app/src/data/theory/lessons
+cd chess-app
+PATH=/opt/homebrew/bin:$PATH npx vitest run tests/unit/theoryContent.test.ts
+PATH=/opt/homebrew/bin:$PATH npm run build
+PATH=/opt/homebrew/bin:$PATH npx cap sync
+```
+
+Then deploy the frontend/backend and reseed:
+
+```bash
+oc exec -n chess-project deploy/backend -- node dist/db/seed-theory.js
+```
+
+Lesson schema, exercise semantics, progress encoding, and helper scripts are in `docs/THEORY-SCHOOL.md`.
+
+## OpenShift Deployment After A Change
+
+The live platform is in project `chess-project`. BuildConfigs `backend` and `chess` pull Git `main` with `contextDir` `backend` and `chess-app`.
+
+Git-triggered build:
+
+```bash
+oc start-build backend -n chess-project --follow
+oc start-build chess -n chess-project --follow
+```
+
+Uncommitted local tree (binary archive): the archive root must contain `backend/` or `chess-app/` because the BuildConfig still applies its `contextDir`.
+
+```bash
+cd /Users/carlos/chess-project
+zip -qr /tmp/chess-backend-context.zip backend -x "backend/node_modules/*" "backend/dist/*" "backend/.git/*"
+zip -qr /tmp/chess-app-context.zip chess-app -x "chess-app/node_modules/*" "chess-app/dist/*" "chess-app/ios/*" "chess-app/android/*" "chess-app/.git/*"
+oc start-build backend -n chess-project --from-archive=/tmp/chess-backend-context.zip --follow
+oc start-build chess -n chess-project --from-archive=/tmp/chess-app-context.zip --follow
+```
+
+A completed ImageStream build does not update the Deployment. Set the image, restart, and verify:
+
+```bash
+oc set image deployment/backend backend=image-registry.openshift-image-registry.svc:5000/chess-project/backend:latest -n chess-project
+oc set image deployment/chess chess=image-registry.openshift-image-registry.svc:5000/chess-project/chess:latest -n chess-project
+oc rollout restart deployment/backend deployment/chess -n chess-project
+oc rollout status deployment/backend -n chess-project --timeout=180s
+oc rollout status deployment/chess -n chess-project --timeout=180s
+oc exec -n chess-project deploy/backend -- node dist/db/seed-theory.js
+```
+
+Verify the Route, API lesson count, and backend health:
+
+```bash
+curl -fsS https://chess-chess-project.apps.ocp-think.levelg.io/ >/dev/null
+curl -fsS https://chess-chess-project.apps.ocp-think.levelg.io/api/theory/lessons | python3 -c 'import sys,json; print(len(json.load(sys.stdin)))'
+oc exec -n chess-project deploy/backend -- wget -qO- http://localhost:3000/health
+```
+
 ## Frontend Notes That Affect Native Builds
 
 - Native routing is already handled in `src/App.tsx`: native protocols use `HashRouter`, web uses `BrowserRouter`.
@@ -190,7 +302,7 @@ For ad hoc device distribution, use `method` value `ad-hoc` and make sure the ta
 
 ## Verified On This Worktree
 
-These commands were run successfully on May 26, 2026:
+These commands were run successfully on December 13, 2026:
 
 ```bash
 cd chess-app
@@ -209,8 +321,12 @@ The iOS unsigned archive check proves the project compiles and archives. A distr
 | Symptom | Fix |
 | --- | --- |
 | iOS says `App.xcworkspace does not exist` | Use `-project ios/App/App.xcodeproj`; there is no CocoaPods workspace in this project. |
+| iOS crashes with `UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption` | Run the Capacitor SwiftUI/scene migration: the target needs `App.swift`, `CapacitorView.swift`, `SceneDelegate.swift`, `UIApplicationSceneManifest`, and no `UIMainStoryboardFile`. |
+| iOS app launches then exits with no crash report | Confirm `App.swift` is in the App target and `Info.plist` has `UIApplicationSceneManifest`; rebuild after `npx cap sync ios`. |
 | iOS Swift package resolution fails | Re-run with network access or open the project in Xcode once so SwiftPM can fetch `capacitor-swift-pm`. |
 | iOS archive fails only during signing | Check `DEVELOPMENT_TEAM`, bundle id `io.levelg.chess`, provisioning profile, and certificate access in Keychain. |
+| Xcode automatic signing rejects the certificate | The profile may not include Xcode's preferred certificate; use the profile-bound manual signing flow above. |
+| Android Gradle fails with `Could not get unknown property 'cdvPluginPostBuildExtras'` | Re-add the `if (!project.hasProperty(...)) { ext.cdvPluginPostBuildExtras = [] }` guard after `cap sync android`. |
 | Android install fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | Uninstall the existing app first; it was signed with a different key. |
 | Android release APK cannot install | Sign the APK with `apksigner`, or configure `signingConfigs.release` and rebuild. |
 | Native app shows stale UI | Run `npm run build && npx cap sync` before native builds. |

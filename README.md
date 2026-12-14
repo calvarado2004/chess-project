@@ -41,7 +41,7 @@ A full-featured chess application with online multiplayer, Stockfish engine inte
 │  └───────────────┬──────────────┬────────┘                          │
 │                  │              │                                   │
 │  ┌───────────────▼────────┐  ┌──▼─────────────────┐                 │
-│  │ Redis 7                │  │ PostgreSQL 18      │                 │
+│  │ Redis 8                │  │ PostgreSQL 18      │                 │
 │  │ - lobby presence       │  │ - users, sessions  │                 │
 │  │ - pod routing/pubsub   │  │ - games, moves     │                 │
 │  │ - room coordination    │  │ - game_history     │                 │
@@ -65,6 +65,10 @@ A full-featured chess application with online multiplayer, Stockfish engine inte
 - **Stockfish worker**: `chess-app/public/stockfish.js` contains Stockfish 18.0.7 as a single browser worker file with the WASM payload embedded, so production deployments only need to serve `/stockfish.js`.
 - **Board UI**: `Board.tsx` and `Square.tsx` render selected squares, legal targets, last move, check/checkmate clues, flipped orientation, coordinates, and text-rendered chess symbols for mobile compatibility.
 - **Study mode**: `PGNLoader.tsx` and `engine/pgn.ts` parse PGN, replay moves through legal source-square resolution, and expose move-by-move navigation.
+- **Theory School**: `src/data/theory/lessons/*.json` holds 68 bundled lessons (1,320 positions); `src/data/index.ts` auto-discovers and sorts them. `Learn.tsx`, `LessonsList.tsx`, `TheoryLesson.tsx`, and `ExerciseBoard.tsx` render the dashboard, lesson board, scored exercises, hints, and solution arrows.
+- **Lesson board engine**: `src/lib/theoryBoard.ts` parses lesson FENs, resolves expected moves written in SAN or UCI, applies castling/en passant/promotion correctly, and computes resume/progress state. `BoardAnnotations.tsx` draws plan arrows and key-square highlights.
+- **Theory content guide**: see `docs/THEORY-SCHOOL.md` for the JSON schema, authoring workflow, validation scripts, progress semantics, and deployment/seed steps.
+- **Engine options**: see `docs/ENGINE-OPTIONS.md` for the Stockfish 19 upgrade paths and single-file/WASM alternatives.
 - **History/profile**: `GameHistory.tsx` shows the last 50 rated games and last-10 Stockfish performance; `Profile.tsx` shows the current Elo summary.
 
 ### Browser And Database Boundary
@@ -114,13 +118,13 @@ A full-featured chess application with online multiplayer, Stockfish engine inte
 | Layer | Technology |
 |-------|-----------|
 | **Frontend** | React 19, TypeScript, Vite 8, react-router-dom |
-| **Backend** | Node.js 20, Express, TypeScript, `ws` (WebSocket) |
+| **Backend** | Node.js 26, Express 5, TypeScript, `ws` (WebSocket) |
 | **Database** | PostgreSQL 18 |
-| **Realtime Coordination** | Redis 7 |
+| **Realtime Coordination** | Redis 8 |
 | **Chess Engine** | Stockfish.js 18.0.7 (client-side Web Worker, embedded WASM single file) |
 | **Containerization** | Docker, Docker Compose, Nginx (frontend proxy) |
 | **Auth** | JWT (access + refresh tokens), bcrypt |
-| **Mobile Shells** | Capacitor 8 Android WebView / iOS WKWebView with bundled offline app assets |
+| **Mobile Shells** | Capacitor 9 Android WebView / iOS WKWebView with bundled offline app assets |
 
 ## Game Modes
 
@@ -128,6 +132,7 @@ A full-featured chess application with online multiplayer, Stockfish engine inte
 - **vs Stockfish** — choose Human as White or Black vs Stockfish engine
 - **Local Human vs Human** — available from the game-mode dropdown on the local board
 - **Online Multiplayer** — Real-time Human vs Human with lobby, matchmaking, and move sync
+- **Theory School** — 68 interactive lessons and 1,320 positions with plan arrows, key-square highlights, hints, solutions, and scored exercises
 - **PGN Study** — Load and replay games from PGN files
 
 ## Mobile Apps
@@ -348,8 +353,13 @@ chess-project/
 │   ├── src/
 │   │   ├── components/        # React components
 │   │   │   ├── Board.tsx      # Chess board with square interaction
+│   │   │   ├── BoardAnnotations.tsx # Plan arrows and key-square highlights
 │   │   │   ├── Clock.tsx      # Chess clock display
+│   │   │   ├── ExerciseBoard.tsx # Scored Theory School exercises
 │   │   │   ├── GameHistory.tsx # Last 50 games and Stockfish performance
+│   │   │   ├── Learn.tsx      # Theory School dashboard
+│   │   │   ├── LessonsList.tsx # Searchable/filterable lesson catalogue
+│   │   │   ├── TheoryLesson.tsx # Lesson board, aids, hints, navigation
 │   │   │   ├── Lobby.tsx      # Online lobby with matchmaking and realtime chat (emoji picker, 10-min expiry)
 │   │   │   ├── LocalGame.tsx  # Local/Stockfish game view
 │   │   │   ├── OnlineGame.tsx # Online multiplayer game view
@@ -357,10 +367,13 @@ chess-project/
 │   │   │   ├── Profile.tsx    # User profile with ELO stats
 │   │   │   ├── Settings.tsx   # Game settings
 │   │   │   └── ...
-│   │   ├── context/           # React contexts (Auth, WebSocket)
+│   │   ├── context/           # React contexts (Auth, WebSocket, Theory)
+│   │   ├── data/
+│   │   │   ├── index.ts       # Lesson auto-discovery, sorting, counters
+│   │   │   └── theory/        # Lesson types and 68 JSON lessons
 │   │   ├── engine/            # Chess logic (types, logic, notation, PGN)
 │   │   ├── hooks/             # Custom hooks (useChessGame)
-│   │   ├── lib/               # API client, WebSocket client, auth utils
+│   │   ├── lib/               # API client, auth, PGN export, theoryBoard
 │   │   └── App.tsx            # Main app with routing
 │   ├── public/
 │   │   ├── avatars/           # Chess piece SVG avatars
@@ -379,6 +392,7 @@ chess-project/
 │   └── Dockerfile             # Multi-stage build (node → node)
 │
 ├── docker-compose.yml         # Orchestration (postgres, redis, backend, chess)
+├── docs/                      # Theory authoring, engine options, mobile screenshots
 └── k8s/                       # Kubernetes/OpenShift manifests and build configs
 ```
 
@@ -387,9 +401,9 @@ chess-project/
 | Service | Image | Port | Description |
 |---------|-------|------|-------------|
 | `chess` | nginx:alpine | 3001:80 | Frontend SPA + API/WS proxy (BACKEND_HOST env) |
-| `backend` | node:20-alpine | 3000 | REST API + WebSocket server |
+| `backend` | node:26-alpine | 3000 | REST API + WebSocket server |
 | `postgres` | postgres:18-alpine | 5432 | PostgreSQL database |
-| `redis` | redis:7-alpine | 6379 | Realtime lobby and WebSocket coordination |
+| `redis` | redis:8-alpine | 6379 | Realtime lobby and WebSocket coordination |
 
 ## OpenShift Deployment
 
@@ -469,6 +483,62 @@ docker push <registry>/<project>/chess-project-chess:latest
 oc apply -f k8s/03-backend.yml -f k8s/04-frontend.yml -n chess-project
 ```
 
+### Updating The Live Chess Platform
+
+The live platform is in project `chess-project`:
+
+- BuildConfigs `backend` and `chess` pull `https://github.com/calvarado2004/chess-project.git` (`main`) with `contextDir` `backend` and `chess-app`.
+- Deployments `backend` and `chess` run two replicas each; the Route is `https://chess-chess-project.apps.ocp-think.levelg.io`.
+- PostgreSQL is `statefulset/postgres`; Redis is `statefulset/redis` (currently Redis 8).
+
+If the change is committed and pushed to `origin/main`, trigger the Git builds:
+
+```bash
+oc start-build backend -n chess-project --follow
+oc start-build chess -n chess-project --follow
+```
+
+To deploy an uncommitted local tree, build a **binary archive whose root contains the context directory**. The BuildConfig still applies `contextDir`, so a zip made from inside `backend/` will fail with `provided context directory does not exist: backend`.
+
+```bash
+cd /Users/carlos/chess-project
+zip -qr /tmp/chess-backend-context.zip backend \
+  -x "backend/node_modules/*" "backend/dist/*" "backend/.git/*"
+zip -qr /tmp/chess-app-context.zip chess-app \
+  -x "chess-app/node_modules/*" "chess-app/dist/*" "chess-app/ios/*" \
+     "chess-app/android/*" "chess-app/.git/*"
+
+oc start-build backend -n chess-project --from-archive=/tmp/chess-backend-context.zip --follow
+oc start-build chess -n chess-project --from-archive=/tmp/chess-app-context.zip --follow
+```
+
+A completed ImageStream build does **not** update the Deployment automatically. Point each Deployment at the new tag, restart it, and wait:
+
+```bash
+oc set image deployment/backend backend=image-registry.openshift-image-registry.svc:5000/chess-project/backend:latest -n chess-project
+oc set image deployment/chess chess=image-registry.openshift-image-registry.svc:5000/chess-project/chess:latest -n chess-project
+oc rollout restart deployment/backend deployment/chess -n chess-project
+oc rollout status deployment/backend -n chess-project --timeout=180s
+oc rollout status deployment/chess -n chess-project --timeout=180s
+```
+
+Lesson content lives in PostgreSQL as well as the frontend bundle. After deploying a new backend image, reseed the lesson table:
+
+```bash
+oc exec -n chess-project deploy/backend -- node dist/db/seed-theory.js
+```
+
+Verify the live app and API:
+
+```bash
+curl -fsS https://chess-chess-project.apps.ocp-think.levelg.io/ >/dev/null
+curl -fsS https://chess-chess-project.apps.ocp-think.levelg.io/api/theory/lessons \
+  | python3 -c 'import sys,json; print(len(json.load(sys.stdin)))'
+oc exec -n chess-project deploy/backend -- wget -qO- http://localhost:3000/health
+```
+
+If a new frontend JS hash appears in `dist/index.html`, confirm the Route serves that hash before debugging cache issues.
+
 ### Manifest overview
 
 | File | Resources |
@@ -535,6 +605,21 @@ By default the test connects both clients through the frontend proxy at `ws://lo
 WS_URL_A=ws://localhost:3001/ws WS_URL_B=ws://localhost:3001/ws npm run test:integration
 ```
 
+## Frontend Unit And Coverage Tests
+
+Vitest covers the chess engine, auth, local history, PGN export, lesson-board logic, and catalogue integrity:
+
+```bash
+cd chess-app
+PATH=/opt/homebrew/bin:$PATH npm run test:unit:coverage
+```
+
+Current suite: **195 tests across 11 files**, with **95.8% statements / 91.8% branches / 96.0% functions / 98.3% lines**.
+
+The catalogue test (`tests/unit/theoryContent.test.ts`) re-validates every bundled lesson FEN, expected move, exercise line, and annotation square. The full lesson JSON schema and authoring workflow are in `docs/THEORY-SCHOOL.md`.
+
+Backend unit tests: **165 tests** via `cd backend && npm test`. Integration tests (`tests/*.integration.ts`) require a running database/Redis and are run separately with `npm run test:integration`.
+
 ## Frontend Browser And Engine Tests
 
 Browser tests cover offline route access, protected online route redirects, authenticated lobby rendering, the Online Multiplayer home card, deep-link/refresh behavior, chess rules, en passant, castling guards, legal castling from real game sequences, PGN parsing/replay assumptions, and the Stockfish 18 worker flow.
@@ -595,6 +680,15 @@ docker compose up redis
 - `POST /api/users/me/history/stockfish` — Record a completed local Stockfish game
 - `GET /api/users/:id` — Public profile
 
+### Theory School
+- `GET /api/theory/categories` — Lesson categories
+- `GET /api/theory/lessons` — Lesson summaries from `theory_lessons`
+- `GET /api/theory/lessons/:id` — Full lesson JSON
+- `POST /api/theory/progress` — Upsert progress for one lesson (authenticated)
+- `GET /api/theory/progress` — All progress rows for the current user (authenticated)
+
+The frontend bundles lesson content, so the lesson endpoints are metadata/API surfaces; progress rows join to `theory_lessons`, which must be seeded after a content deploy.
+
 ## WebSocket Protocol
 
 | Direction | Type | Description |
@@ -643,6 +737,8 @@ user_sessions      — id, user_id, token_hash, expires_at
 games              — id, white_player_id, black_player_id, status, fen, result, time_control, increment, created_at, finished_at
 moves              — id, game_id, move_number, uci_move, san, played_by, created_at
 game_history       — id, user_id, game_id, opponent, opponent_elo, player_color, result, player_elo_before/after, elo_change, performance_elo, move_count, game_duration_s
+theory_lessons     — id, title, category, difficulty, description, estimated_minutes, key_concepts, content (full JSON)
+theory_progress    — id, user_id, lesson_id, completed, last_position_index, exercise_score, completed_at, updated_at
 ```
 
 ## License

@@ -46,14 +46,13 @@
   ],
   "exercises": [
     {
-      "fen": "6k1/5ppp/8/p7/P7/8/5PPP/6K1 w - - 0 1",
+      "fen": "6k1/5ppp/8/1p6/P7/8/5PPP/6K1 w - - 0 1",
       "title": "Activate the King",
-      "description": "White to play. Begin marching the king toward the action while the outside passer ties Black down.",
+      "description": "White to play. The a-pawn is an outside passer. Push it or capture on b5 to create a distant passed pawn.",
       "targetColor": "w",
       "expectedMoves": [
-        "Kf1",
-        "Kf2",
-        "Kg2"
+        "a5",
+        "axb5"
       ],
       "hints": [
         "The king is the key piece in the endgame",

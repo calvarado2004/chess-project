@@ -18,12 +18,26 @@
       "content": "In closed positions with fixed pawn chains, a knight on a strong outpost can dominate a bishop hemmed in by its own pawns. Fix the pawns on the bishop's color to entomb it.",
       "positions": [
         {
-          "fen": "5k2/1p3pp1/p1p1p3/2PpP3/1P1P1P2/4N3/6PP/5K2 w - - 0 1",
-          "commentary": "A closed structure where the knight is superior. The black bishop would be a \"bad bishop\", blocked by its own fixed pawns.",
+          "fen": "2b2k2/1p3pp1/p1p1p3/2PpP3/1P1P1P2/4N3/6PP/5K2 w - - 0 1",
+          "commentary": "The black bishop on c8 is entombed behind its own c6, d5, and e6 pawns. The knight is the better minor piece because it can reach the central squares.",
           "expectedMove": "Nc2",
           "hints": [
-            "Reroute the knight to a strong square",
-            "Closed position favors the knight"
+            "The bishop has no open diagonals.",
+            "The knight can reroute through c2."
+          ],
+          "arrows": [
+            {
+              "from": "e3",
+              "to": "c2",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "c8",
+              "color": "red",
+              "label": "bad bishop"
+            }
           ]
         }
       ]

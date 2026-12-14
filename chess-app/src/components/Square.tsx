@@ -1,6 +1,6 @@
 import React from 'react';
-import { PIECE_SVG, PIECE_UNICODE, isWhite, isBlack, FILES, RANKS } from '../engine';
-import type { Coord, ChessMove } from '../engine';
+import { PIECE_SVG, isWhite, FILES, RANKS } from '../engine';
+import type { ChessMove } from '../engine';
 
 interface SquareProps {
   row: number;
@@ -13,6 +13,8 @@ interface SquareProps {
   onClick: () => void;
   displayRow?: number;
   displayCol?: number;
+  annotationColor?: 'blue' | 'green' | 'red' | 'yellow' | null;
+  annotationLabel?: string | null;
 }
 
 function isLegalTarget(move: ChessMove, row: number, col: number): boolean {
@@ -36,6 +38,8 @@ export const Square: React.FC<SquareProps> = React.memo(({
   onClick,
   displayRow = row,
   displayCol = col,
+  annotationColor = null,
+  annotationLabel = null,
 }) => {
   const isLight = (row + col) % 2 === 0;
 
@@ -44,6 +48,7 @@ export const Square: React.FC<SquareProps> = React.memo(({
     isSelected && 'selected',
     isLastMove && 'last-move',
     isInCheck && 'in-check',
+    annotationColor && `annotation-${annotationColor}`,
   ]
     .filter(Boolean)
     .join(' ');
@@ -92,6 +97,10 @@ export const Square: React.FC<SquareProps> = React.memo(({
       {displayRow === 7 && (
         <span className="coord-file">{FILES[col]}</span>
       )}
+
+      {annotationLabel && (
+        <span className="square-note">{annotationLabel}</span>
+      )}
     </div>
   );
 }, (prevProps, nextProps) => {
@@ -105,7 +114,9 @@ export const Square: React.FC<SquareProps> = React.memo(({
     prevProps.legalMoves === nextProps.legalMoves &&
     prevProps.onClick === nextProps.onClick &&
     prevProps.displayRow === nextProps.displayRow &&
-    prevProps.displayCol === nextProps.displayCol
+    prevProps.displayCol === nextProps.displayCol &&
+    prevProps.annotationColor === nextProps.annotationColor &&
+    prevProps.annotationLabel === nextProps.annotationLabel
   );
 });
 

@@ -129,6 +129,28 @@ describe('getWsUrl', () => {
     const url = getWsUrl();
     expect(url).toBe('ws://localhost:5173/ws');
   });
+
+  it('uses the remote server from a native shell', async () => {
+    Object.defineProperty(window, 'location', {
+      value: { protocol: 'capacitor:', hostname: '', port: '', host: '', pathname: '/', hash: '' },
+      writable: true,
+      configurable: true,
+    });
+    vi.resetModules();
+    const { getWsUrl } = await import('../../src/lib/auth');
+    expect(getWsUrl()).toBe('wss://chess-chess-project.apps.ocp-think.levelg.io/ws');
+  });
+
+  it('uses the remote server when localhost runs on a non-dev port', async () => {
+    Object.defineProperty(window, 'location', {
+      value: { protocol: 'http:', hostname: 'localhost', port: '3002', host: 'localhost:3002', pathname: '/', hash: '' },
+      writable: true,
+      configurable: true,
+    });
+    vi.resetModules();
+    const { getWsUrl } = await import('../../src/lib/auth');
+    expect(getWsUrl()).toBe('wss://chess-chess-project.apps.ocp-think.levelg.io/ws');
+  });
 });
 
 describe('getApiUrl', () => {
@@ -136,5 +158,72 @@ describe('getApiUrl', () => {
     const { getApiUrl } = await import('../../src/lib/auth');
     const url = getApiUrl('/users/me');
     expect(url).toBe('/api/users/me');
+  });
+
+  it('returns the absolute remote API URL in native mode', async () => {
+    Object.defineProperty(window, 'location', {
+      value: { protocol: 'capacitor:', hostname: '', port: '', host: '', pathname: '/', hash: '' },
+      writable: true,
+      configurable: true,
+    });
+    vi.resetModules();
+    const { getApiUrl } = await import('../../src/lib/auth');
+    expect(getApiUrl('/users/me')).toBe(
+      'https://chess-chess-project.apps.ocp-think.levelg.io/api/users/me',
+    );
+  });
+});
+
+describe('expireAuthSession', () => {
+  it('clears tokens, notifies listeners and redirects to the browser login page', async () => {
+    const replace = vi.fn();
+    Object.defineProperty(window, 'location', {
+      value: {
+        protocol: 'http:', hostname: 'localhost', port: '5173', host: 'localhost:5173',
+        pathname: '/lobby', hash: '', replace,
+      },
+      writable: true,
+      configurable: true,
+    });
+    vi.resetModules();
+    const { expireAuthSession, setTokens, getAccessToken, AUTH_SESSION_EXPIRED_EVENT } =
+      await import('../../src/lib/auth');
+    setTokens('access', 'refresh');
+    expireAuthSession();
+    expect(getAccessToken()).toBeNull();
+    expect(mockDispatchEvent).toHaveBeenCalledWith(expect.objectContaining({ type: AUTH_SESSION_EXPIRED_EVENT }));
+    expect(replace).toHaveBeenCalledWith('/login');
+  });
+
+  it('redirects to the hash login route in a native shell', async () => {
+    const replace = vi.fn();
+    Object.defineProperty(window, 'location', {
+      value: {
+        protocol: 'capacitor:', hostname: '', port: '', host: '',
+        pathname: '/', hash: '', replace,
+      },
+      writable: true,
+      configurable: true,
+    });
+    vi.resetModules();
+    const { expireAuthSession } = await import('../../src/lib/auth');
+    expireAuthSession();
+    expect(replace).toHaveBeenCalledWith('/#/login');
+  });
+
+  it('does not redirect when already on the login route', async () => {
+    const replace = vi.fn();
+    Object.defineProperty(window, 'location', {
+      value: {
+        protocol: 'http:', hostname: 'localhost', port: '5173', host: 'localhost:5173',
+        pathname: '/login', hash: '', replace,
+      },
+      writable: true,
+      configurable: true,
+    });
+    vi.resetModules();
+    const { expireAuthSession } = await import('../../src/lib/auth');
+    expireAuthSession();
+    expect(replace).not.toHaveBeenCalled();
   });
 });

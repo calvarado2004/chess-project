@@ -1,445 +1,450 @@
-import { useState, useCallback, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Board from './Board';
 import { useTheory } from '../context/TheoryContext';
-import {
-  cloneState,
-  getLegalMoves,
-  getAllLegalMoves,
-  isInCheck,
-  applyMoveToBoard,
-  GameContext,
-} from '../engine';
-import type { Coord, ChessMove, GameStatus } from '../engine';
+import { getLegalMoves, EMPTY } from '../engine';
+import type { ChessMove, Coord, GameContext, GameStatus } from '../engine';
 import type { TheoryExercise } from '../data/theory/types';
-
-const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
-const RANKS = ['8', '7', '6', '5', '4', '3', '2', '1'];
-
-function moveToUCI(move: ChessMove): string {
-  return FILES[move.from.col] + RANKS[move.from.row] + FILES[move.to.col] + RANKS[move.to.row] + (move.promotion || '');
-}
-
-function parseFENGameContext(fen: string): GameContext {
-  const board: number[][] = [];
-  const parts = fen.split(' ');
-  const pieceRow = parts[0];
-  const turn = parts[1] || 'w';
-  const castling = parts[2] || '-';
-  const ep = parts[3] || '-';
-  const halfmove = parts[4] || '0';
-  const fullmove = parts[5] || '1';
-
-  const rows = pieceRow.split('/');
-  for (const row of rows) {
-    const boardRow: number[] = [];
-    for (const ch of row) {
-      if (/\d/.test(ch)) {
-        for (let i = 0; i < parseInt(ch, 10); i++) boardRow.push(0);
-      } else {
-        const isWhitePiece = ch === ch.toUpperCase();
-        const piece = ch.toLowerCase();
-        let value = 0;
-        switch (piece) {
-          case 'p': value = isWhitePiece ? 1 : 7; break;
-          case 'n': value = isWhitePiece ? 2 : 8; break;
-          case 'b': value = isWhitePiece ? 3 : 9; break;
-          case 'r': value = isWhitePiece ? 4 : 10; break;
-          case 'q': value = isWhitePiece ? 5 : 11; break;
-          case 'k': value = isWhitePiece ? 6 : 12; break;
-        }
-        boardRow.push(value);
-      }
-    }
-    board.push(boardRow);
-  }
-
-  return {
-    board,
-    turn: turn === 'b' ? 'b' : 'w',
-    selectedSquare: null,
-    legalMovesForSelected: [],
-    lastMove: null,
-    moveHistory: [],
-    capturedByWhite: [],
-    capturedByBlack: [],
-    gameOver: false,
-    gameStatus: 'normal',
-    enPassantTarget: ep === '-' ? null : {
-      row: 8 - parseInt(ep[1], 10),
-      col: ep.charCodeAt(0) - 97,
-    },
-    castlingRights: {
-      wK: castling.includes('K'),
-      wQ: castling.includes('Q'),
-      bK: castling.includes('k'),
-      bQ: castling.includes('q'),
-    },
-    halfmoveClock: parseInt(halfmove, 10) || 0,
-    fullmoveNumber: parseInt(fullmove, 10) || 1,
-  };
-}
-
-function deriveGameStatus(ctx: GameContext): GameStatus {
-  const inCheck = isInCheck(ctx.board, ctx.turn);
-  const legal = getAllLegalMoves(ctx, ctx.turn);
-  if (legal.length === 0) {
-    return inCheck ? 'checkmate' : 'stalemate';
-  }
-  return inCheck ? 'check' : 'normal';
-}
+import {
+  applyLessonMove,
+  arrowsForMove,
+  expectedMoveSan,
+  moveToUci,
+  movesEqual,
+  parseFEN,
+  resolveExpectedMove,
+  resolveExpectedMoves,
+} from '../lib/theoryBoard';
+import type { BoardArrow, BoardHighlight, BoardOrientation } from '../lib/theoryBoard';
 
 interface ExerciseBoardProps {
   exercise: TheoryExercise;
   lessonId: string;
+  exerciseNumber?: number;
+  exerciseTotal?: number;
   onBack: () => void;
   onNextExercise: () => void;
   onComplete: () => void;
 }
 
+type StepResult = 'correct' | 'wrong';
+
 export default function ExerciseBoard({
   exercise,
   lessonId,
+  exerciseNumber = 1,
+  exerciseTotal = 1,
   onBack,
   onNextExercise,
   onComplete,
 }: ExerciseBoardProps) {
-  const { updateProgress, completeLesson } = useTheory();
-
-  const [gameState, setGameState] = useState<GameContext>(() => {
-    const ctx = parseFENGameContext(exercise.fen);
-    ctx.gameStatus = deriveGameStatus(ctx);
-    return ctx;
-  });
-
+  const { progress, updateProgress, completeLesson } = useTheory();
+  const [gameState, setGameState] = useState<GameContext | null>(null);
+  const [parseError, setParseError] = useState<string | null>(null);
   const [selectedSquare, setSelectedSquare] = useState<Coord | null>(null);
   const [legalMovesForSelected, setLegalMovesForSelected] = useState<ChessMove[]>([]);
-  const [moveIndex, setMoveIndex] = useState(0);
-  const [correctMoves, setCorrectMoves] = useState(0);
-  const [feedback, setFeedback] = useState<{ type: 'correct' | 'incorrect' | null; message: string }>({
-    type: null,
-    message: '',
+  const [step, setStep] = useState(0);
+  const [results, setResults] = useState<StepResult[]>([]);
+  const [feedback, setFeedback] = useState<{ type: 'correct' | 'incorrect' | 'info'; text: string }>({
+    type: 'info',
+    text: 'Find the best move for the side to play.',
   });
   const [hintsShown, setHintsShown] = useState(0);
-  const [isComplete, setIsComplete] = useState(false);
-  const [lastMoveMade, setLastMoveMade] = useState<ChessMove | null>(null);
+  const [showSolution, setShowSolution] = useState(false);
+  const [showAids, setShowAids] = useState(true);
+  const [orientation, setOrientation] = useState<BoardOrientation>(exercise.orientation || 'white');
+  const [busy, setBusy] = useState(false);
+  const [stepMistake, setStepMistake] = useState(false);
+  const replyTimer = useRef<number | null>(null);
 
-  const expectedMoves = exercise.expectedMoves;
-  const maxMoves = exercise.maxMoves || expectedMoves.length;
+  const totalSteps = useMemo(() => {
+    if (exercise.maxMoves === 1 && exercise.expectedMoves.length > 1) return 1;
+    return exercise.maxMoves || exercise.expectedMoves.length;
+  }, [exercise.maxMoves, exercise.expectedMoves.length]);
 
-  const handleSelectSquare = useCallback((row: number, col: number) => {
-    if (isComplete) return;
+  const isComplete = step >= totalSteps;
+  const alternatives = totalSteps === 1 && exercise.expectedMoves.length > 1;
+  const currentCandidates = alternatives
+    ? exercise.expectedMoves
+    : exercise.expectedMoves.slice(step, step + 1);
 
-    // No square selected yet
-    if (!selectedSquare) {
-      const piece = gameState.board[row][col];
-      if (piece === 0) return;
-      const pieceColor = piece >= 1 && piece <= 6 ? 'w' : 'b';
-      if (pieceColor !== exercise.targetColor) {
+  useEffect(() => {
+    try {
+      // A new exercise arrives with its own FEN, so its board starts fresh.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setGameState(parseFEN(exercise.fen));
+      setParseError(null);
+    } catch (err) {
+      setGameState(null);
+      setParseError(err instanceof Error ? err.message : 'Invalid exercise position');
+    }
+    setSelectedSquare(null);
+    setLegalMovesForSelected([]);
+    setStep(0);
+    setResults([]);
+    setFeedback({ type: 'info', text: 'Find the best move for the side to play.' });
+    setHintsShown(0);
+    setShowSolution(false);
+    setBusy(false);
+    setStepMistake(false);
+    setOrientation(exercise.orientation || 'white');
+    return () => {
+      if (replyTimer.current !== null) window.clearTimeout(replyTimer.current);
+    };
+  }, [exercise]);
+
+  const currentExpectedMove = useMemo(() => {
+    if (!gameState || isComplete) return null;
+    return resolveExpectedMove(gameState, currentCandidates[0], exercise.targetColor);
+  }, [gameState, isComplete, currentCandidates, exercise.targetColor]);
+
+  const currentExpectedSan = useMemo(() => {
+    if (!gameState || isComplete) return null;
+    return expectedMoveSan(gameState, currentCandidates[0], exercise.targetColor);
+  }, [gameState, isComplete, currentCandidates, exercise.targetColor]);
+
+  const finishStep = useCallback(
+    (afterUser: GameContext, solvedStep: number, nextResults: StepResult[]) => {
+      const nextStep = solvedStep + 1;
+      setResults(nextResults);
+      setStep(nextStep);
+      setStepMistake(false);
+
+      if (nextStep >= totalSteps) {
+        setBusy(false);
+        const firstTry = nextResults.filter((r) => r === 'correct').length;
+        const score = Math.round((firstTry / totalSteps) * 100);
+        const existing = progress[lessonId]?.exerciseScore || 0;
+        updateProgress(lessonId, { exerciseScore: Math.max(existing, score) });
+        setFeedback({
+          type: 'correct',
+          text: score === 100 ? 'Perfect — solved first try!' : `Solved. Score: ${score}%.`,
+        });
+        return;
+      }
+
+      const replySan = exercise.replyMoves?.[solvedStep];
+      const replyMove = replySan
+        ? resolveExpectedMove(afterUser, replySan, afterUser.turn)
+        : null;
+      if (replyMove) {
+        setBusy(true);
+        replyTimer.current = window.setTimeout(() => {
+          setGameState(applyLessonMove(afterUser, replyMove));
+          setBusy(false);
+          setFeedback({ type: 'info', text: 'Opponent replied. Your move again.' });
+          replyTimer.current = null;
+        }, 450);
+      } else {
+        setBusy(false);
+      }
+    },
+    [exercise.replyMoves, lessonId, progress, totalSteps, updateProgress],
+  );
+
+  const commitMove = useCallback(
+    (move: ChessMove) => {
+      if (!gameState || isComplete || busy) return;
+      const candidates = resolveExpectedMoves(gameState, currentCandidates, exercise.targetColor);
+      const correct = candidates.some((candidate) => movesEqual(candidate, move));
+
+      if (!correct) {
+        setStepMistake(true);
+        setSelectedSquare(null);
+        setLegalMovesForSelected([]);
+        setShowSolution(true);
+        const san = candidates.length > 0 ? moveToUci(candidates[0]) : currentExpectedSan;
         setFeedback({
           type: 'incorrect',
-          message: `It's ${exercise.targetColor === 'w' ? 'White' : 'Black'}'s turn.`,
+          text: san
+            ? `Not this one. The key move starts on ${san.slice(0, 2)}.`
+            : 'Not this one. Use the solution arrow.',
+        });
+        return;
+      }
+
+      const nextResults = [...results, stepMistake ? 'wrong' : 'correct'] as StepResult[];
+      const after = applyLessonMove(gameState, move);
+      setGameState(after);
+      setSelectedSquare(null);
+      setLegalMovesForSelected([]);
+      setShowSolution(false);
+      setFeedback({
+        type: 'correct',
+        text: currentExpectedSan ? `${currentExpectedSan} — correct.` : 'Correct!',
+      });
+      finishStep(after, step, nextResults);
+    },
+    [
+      gameState, isComplete, busy, currentCandidates, exercise.targetColor,
+      results, stepMistake, currentExpectedSan, finishStep, step,
+    ],
+  );
+
+  const handleSelectSquare = (row: number, col: number) => {
+    if (!gameState || isComplete || busy) return;
+
+    if (!selectedSquare) {
+      const piece = gameState.board[row][col];
+      if (piece === EMPTY) return;
+      const color = piece >= 1 && piece <= 6 ? 'w' : 'b';
+      if (color !== exercise.targetColor) {
+        setFeedback({
+          type: 'incorrect',
+          text: `Find the move for ${exercise.targetColor === 'w' ? 'White' : 'Black'}.`,
         });
         return;
       }
       setSelectedSquare({ row, col });
-      const legal = getLegalMoves(gameState, row, col);
-      setLegalMovesForSelected(legal);
-      setFeedback({ type: null, message: '' });
+      setLegalMovesForSelected(getLegalMoves(gameState, row, col));
       return;
     }
 
-    // Deselect same square
     if (selectedSquare.row === row && selectedSquare.col === col) {
       setSelectedSquare(null);
       setLegalMovesForSelected([]);
       return;
     }
 
-    // Check if legal move target
     const move = legalMovesForSelected.find((m) => m.to.row === row && m.to.col === col);
-
     if (move) {
-      const uciMove = moveToUCI(move);
-      const expected = expectedMoves[moveIndex];
-      const isCorrect = uciMove === expected || uciMove.substring(0, 4) === expected.substring(0, 4);
-
-      if (isCorrect) {
-        setFeedback({ type: 'correct', message: 'Correct!' });
-        setCorrectMoves((c) => c + 1);
-      } else {
-        setFeedback({ type: 'incorrect', message: `Not quite. Expected: ${expected}` });
-      }
-
-      // Execute the move
-      const newContext = cloneState(gameState);
-      applyMoveToBoard(newContext.board, move);
-      newContext.turn = newContext.turn === 'w' ? 'b' : 'w';
-      newContext.selectedSquare = null;
-      newContext.legalMovesForSelected = [];
-      newContext.lastMove = move;
-      newContext.gameStatus = deriveGameStatus(newContext);
-
-      setGameState(newContext);
-      setSelectedSquare(null);
-      setLegalMovesForSelected([]);
-      setLastMoveMade(move);
-
-      const newMoveIndex = moveIndex + 1;
-      setMoveIndex(newMoveIndex);
-
-      if (newMoveIndex >= maxMoves) {
-        setIsComplete(true);
-        const finalCorrect = correctMoves + (isCorrect ? 1 : 0);
-        const score = Math.round((finalCorrect / maxMoves) * 100);
-        updateProgress(lessonId, { exerciseScore: score });
-      }
+      commitMove(move);
       return;
     }
 
-    // Select different piece
     const piece = gameState.board[row][col];
-    if (piece === 0) {
+    if (piece === EMPTY) {
       setSelectedSquare(null);
       setLegalMovesForSelected([]);
       return;
     }
-    const pieceColor = piece >= 1 && piece <= 6 ? 'w' : 'b';
-    if (pieceColor !== exercise.targetColor) {
+    const color = piece >= 1 && piece <= 6 ? 'w' : 'b';
+    if (color !== exercise.targetColor) {
       setFeedback({
         type: 'incorrect',
-        message: `It's ${exercise.targetColor === 'w' ? 'White' : 'Black'}'s turn.`,
+        text: `Find the move for ${exercise.targetColor === 'w' ? 'White' : 'Black'}.`,
       });
       return;
     }
     setSelectedSquare({ row, col });
-    const legal = getLegalMoves(gameState, row, col);
-    setLegalMovesForSelected(legal);
-    setFeedback({ type: null, message: '' });
-  }, [
-    gameState, selectedSquare, legalMovesForSelected, exercise.targetColor,
-    moveIndex, expectedMoves, maxMoves, correctMoves, isComplete, lessonId, updateProgress,
-  ]);
+    setLegalMovesForSelected(getLegalMoves(gameState, row, col));
+  };
 
-  const handleShowHint = useCallback(() => {
+  const handleShowHint = () => {
     if (exercise.hints && hintsShown < exercise.hints.length) {
       setHintsShown((h) => h + 1);
     }
-  }, [exercise.hints, hintsShown]);
+  };
 
-  const handleRetry = useCallback(() => {
-    const ctx = parseFENGameContext(exercise.fen);
-    ctx.gameStatus = deriveGameStatus(ctx);
-    setGameState(ctx);
+  const handlePlaySolution = () => {
+    if (!gameState || !currentExpectedMove || isComplete || busy) return;
+    setShowSolution(true);
+    setStepMistake(true);
+    const nextResults = [...results, 'wrong'] as StepResult[];
+    const after = applyLessonMove(gameState, currentExpectedMove);
+    setGameState(after);
     setSelectedSquare(null);
     setLegalMovesForSelected([]);
-    setMoveIndex(0);
-    setCorrectMoves(0);
-    setFeedback({ type: null, message: '' });
+    setShowSolution(false);
+    setFeedback({ type: 'info', text: 'Solution played.' });
+    finishStep(after, step, nextResults);
+  };
+
+  const handleRetry = () => {
+    if (replyTimer.current !== null) window.clearTimeout(replyTimer.current);
+    try {
+      setGameState(parseFEN(exercise.fen));
+      setParseError(null);
+    } catch (err) {
+      setGameState(null);
+      setParseError(err instanceof Error ? err.message : 'Invalid exercise position');
+    }
+    setSelectedSquare(null);
+    setLegalMovesForSelected([]);
+    setStep(0);
+    setResults([]);
     setHintsShown(0);
-    setIsComplete(false);
-    setLastMoveMade(null);
-  }, [exercise]);
+    setShowSolution(false);
+    setBusy(false);
+    setStepMistake(false);
+    setFeedback({ type: 'info', text: 'Find the best move for the side to play.' });
+  };
 
-  const boardStateForRender = useMemo(() => ({
-    board: gameState.board,
-    turn: gameState.turn,
-    selectedSquare,
-    legalMovesForSelected,
-    lastMove: lastMoveMade,
-    moveHistory: gameState.moveHistory,
-    capturedByWhite: gameState.capturedByWhite,
-    capturedByBlack: gameState.capturedByBlack,
-    gameOver: gameState.gameOver,
-    gameStatus: gameState.gameStatus,
-    enPassantTarget: gameState.enPassantTarget,
-    castlingRights: gameState.castlingRights,
-  }), [gameState, selectedSquare, legalMovesForSelected, lastMoveMade]);
-
-  const score = moveIndex > 0
-    ? Math.round((correctMoves / Math.min(moveIndex, maxMoves)) * 100)
+  const score = totalSteps > 0
+    ? Math.round((results.filter((r) => r === 'correct').length / totalSteps) * 100)
     : 0;
 
-  const currentHint = exercise.hints && hintsShown > 0 && hintsShown <= exercise.hints.length
-    ? exercise.hints[hintsShown - 1]
-    : null;
+  const solutionArrows: BoardArrow[] = [];
+  if (currentExpectedMove && (showSolution || hintsShown > 0) && !isComplete) {
+    solutionArrows.push(
+      arrowsForMove(currentExpectedMove, showSolution ? 'green' : 'yellow', showSolution ? 'solution' : 'hint'),
+    );
+  }
+  const arrows: BoardArrow[] = [
+    ...((showAids && exercise.arrows) || []),
+    ...solutionArrows,
+  ];
+  const highlights: BoardHighlight[] = (showAids && exercise.highlights) || [];
+
+  const boardState = {
+    board: gameState?.board || [],
+    turn: gameState?.turn || exercise.targetColor,
+    selectedSquare,
+    legalMovesForSelected,
+    lastMove: gameState?.lastMove || null,
+    moveHistory: gameState?.moveHistory || [],
+    capturedByWhite: gameState?.capturedByWhite || [],
+    capturedByBlack: gameState?.capturedByBlack || [],
+    gameOver: gameState?.gameOver || false,
+    gameStatus: (gameState?.gameStatus || 'normal') as GameStatus,
+    enPassantTarget: gameState?.enPassantTarget || null,
+    castlingRights: gameState?.castlingRights || { wK: false, wQ: false, bK: false, bQ: false },
+  };
 
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '16px' }}>
-      {/* Header */}
-      <div style={{
-        display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
-        marginBottom: '16px', flexWrap: 'wrap', gap: '12px',
-      }}>
-        <div>
-          <button
-            onClick={onBack}
-            style={{
-              background: 'none', border: 'none', color: '#a6adc8',
-              cursor: 'pointer', fontSize: '14px', padding: 0, marginBottom: '8px',
-            }}
-          >
-            &larr; Back to Lesson
-          </button>
-          <h2 style={{ color: '#cdd6f4', fontSize: '20px', fontWeight: 700, margin: 0 }}>
-            {exercise.title}
-          </h2>
-          <p style={{ color: '#a6adc8', fontSize: '14px', margin: '4px 0 0' }}>
-            {exercise.description}
-          </p>
-        </div>
-        <div style={{
-          padding: '8px 16px', background: '#1e1e2e', borderRadius: '8px',
-          textAlign: 'center',
-        }}>
-          <div style={{ fontSize: '12px', color: '#a6adc8' }}>Score</div>
-          <div style={{
-            fontSize: '24px', fontWeight: 700,
-            color: isComplete
-              ? (score >= 70 ? '#a6e3a1' : '#f9e2af')
-              : '#89b4fa',
-          }}>
-            {isComplete ? `${score}%` : `${correctMoves}/${Math.min(moveIndex, maxMoves)}`}
+    <div className="exercise-board">
+      <div className="exercise-header">
+        <button type="button" className="back-link as-button" onClick={onBack}>
+          ← Back to lesson
+        </button>
+        <div className="exercise-heading-row">
+          <div>
+            <span className="exercise-kicker">
+              Exercise {exerciseNumber} of {exerciseTotal}
+            </span>
+            <h2>{exercise.title}</h2>
+            <p>{exercise.description}</p>
+          </div>
+          <div className="exercise-score">
+            <span>Score</span>
+            <strong className={isComplete ? (score >= 70 ? 'good' : 'warn') : ''}>
+              {isComplete ? `${score}%` : `${step} / ${totalSteps}`}
+            </strong>
           </div>
         </div>
       </div>
 
-      {/* Move progress bar */}
-      <div style={{
-        display: 'flex', gap: '4px', marginBottom: '16px',
-      }}>
-        {Array.from({ length: maxMoves }, (_, i) => (
+      <div className="exercise-steps">
+        {Array.from({ length: totalSteps }, (_, i) => (
           <div
             key={i}
-            style={{
-              flex: 1, height: '4px', borderRadius: '2px',
-              background: i < correctMoves
-                ? '#a6e3a1'
-                : i < moveIndex
-                  ? '#f38ba8'
-                  : '#45475a',
-              transition: 'background 0.3s',
-            }}
-          />
+            className={`exercise-step ${results[i] === 'correct' ? 'done' : ''} ${results[i] === 'wrong' ? 'wrong' : ''} ${i === step && !isComplete ? 'current' : ''}`}
+          >
+            <span className="exercise-step-number">{i + 1}</span>
+            <span className="exercise-step-move">
+              {exercise.expectedMoves[i] || ''}
+            </span>
+          </div>
         ))}
       </div>
 
-      {/* Board */}
-      <div style={{
-        background: '#1e1e2e', borderRadius: '8px', padding: '16px',
-        marginBottom: '16px',
-      }}>
-        <div style={{
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          marginBottom: '12px',
-        }}>
-          <span style={{
-            padding: '4px 12px', background: '#45475a', borderRadius: '4px',
-            color: '#a6adc8', fontSize: '13px',
-          }}>
-            Move {moveIndex + 1} of {maxMoves}
-            {` (${exercise.targetColor === 'w' ? 'White' : 'Black'} to play)`}
-          </span>
-          <button
-            onClick={handleShowHint}
-            disabled={!exercise.hints || hintsShown >= exercise.hints.length}
-            style={{
-              padding: '4px 12px',
-              background: !exercise.hints || hintsShown >= exercise.hints.length
-                ? '#313244'
-                : '#f9e2af',
-              color: !exercise.hints || hintsShown >= exercise.hints.length
-                ? '#6c7086'
-                : '#1e1e2e',
-              border: 'none', borderRadius: '4px',
-              cursor: !exercise.hints || hintsShown >= exercise.hints.length
-                ? 'not-allowed'
-                : 'pointer',
-              fontSize: '13px', fontWeight: 600,
-            }}
-          >
-            Hint ({hintsShown}/{exercise.hints?.length || 0})
-          </button>
-        </div>
+      <div className="board-toolbar">
+        <button
+          type="button"
+          className="board-tool-btn"
+          onClick={() => setOrientation((o) => (o === 'white' ? 'black' : 'white'))}
+        >
+          ⇄ Flip
+        </button>
+        <button
+          type="button"
+          className={`board-tool-btn ${showAids ? 'active' : ''}`}
+          onClick={() => setShowAids((v) => !v)}
+        >
+          {showAids ? '◉' : '○'} Aids
+        </button>
+        <button
+          type="button"
+          className={`board-tool-btn ${showSolution ? 'active' : ''}`}
+          onClick={() => setShowSolution((v) => !v)}
+          disabled={isComplete}
+        >
+          ➜ Solution
+        </button>
+        <button
+          type="button"
+          className="board-tool-btn"
+          onClick={handlePlaySolution}
+          disabled={isComplete || busy || !currentExpectedMove}
+        >
+          ⤵ Play it
+        </button>
+        <button type="button" className="board-tool-btn" onClick={handleRetry}>
+          ↺ Retry
+        </button>
+      </div>
 
-        <Board
-          state={boardStateForRender}
-          onSelectSquare={handleSelectSquare}
-        />
-
-        {/* Feedback */}
-        {feedback.type && (
-          <div style={{
-            marginTop: '12px', padding: '10px 14px', borderRadius: '6px',
-            background: feedback.type === 'correct' ? '#a6e3a122' : '#f38ba822',
-            border: `1px solid ${feedback.type === 'correct' ? '#a6e3a1' : '#f38ba8'}`,
-            color: feedback.type === 'correct' ? '#a6e3a1' : '#f38ba8',
-            fontSize: '14px', fontWeight: 500,
-          }}>
-            {feedback.message}
-          </div>
-        )}
-
-        {/* Hint display */}
-        {currentHint && (
-          <div style={{
-            marginTop: '8px', padding: '10px 14px', borderRadius: '6px',
-            background: '#f9e2af22', border: '1px solid #f9e2af',
-            color: '#f9e2af', fontSize: '13px', lineHeight: 1.5,
-          }}>
-            <strong>Hint {hintsShown}:</strong> {currentHint}
-          </div>
+      <div className="lesson-board-frame">
+        {gameState ? (
+          <Board
+            state={boardState}
+            onSelectSquare={handleSelectSquare}
+            orientation={orientation}
+            arrows={arrows}
+            highlights={highlights}
+          />
+        ) : (
+          <div className="board-error">{parseError || 'Position unavailable'}</div>
         )}
       </div>
 
-      {/* Completion */}
+      <div className="exercise-status-row">
+        <span className={`exercise-turn ${gameState?.turn === 'w' ? 'white' : 'black'}`}>
+          <i /> {gameState?.turn === 'w' ? 'White' : 'Black'} to move
+        </span>
+        {gameState?.gameStatus === 'check' && <span className="exercise-check">Check!</span>}
+        <button
+          type="button"
+          className="hint-btn"
+          onClick={handleShowHint}
+          disabled={!exercise.hints || hintsShown >= exercise.hints.length || isComplete}
+        >
+          Hint ({hintsShown}/{exercise.hints?.length || 0})
+        </button>
+      </div>
+
+      <div className={`exercise-feedback ${feedback.type}`}>{feedback.text}</div>
+
+      {hintsShown > 0 && exercise.hints && (
+        <div className="hint-list">
+          {exercise.hints.slice(0, hintsShown).map((hint, i) => (
+            <div key={i} className="hint-item">
+              <strong>Hint {i + 1}:</strong> {hint}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {showSolution && currentExpectedSan && !isComplete && (
+        <div className="solution-banner revealed">
+          <strong>Solution:</strong> {currentExpectedSan}
+        </div>
+      )}
+
       {isComplete && (
-        <div style={{
-          background: '#1e1e2e', borderRadius: '8px', padding: '24px',
-          textAlign: 'center', marginBottom: '16px',
-        }}>
-          <h3 style={{
-            color: score >= 70 ? '#a6e3a1' : '#f9e2af',
-            fontSize: '22px', fontWeight: 700, margin: '0 0 8px',
-          }}>
-            {score >= 70 ? 'Excellent!' : score >= 40 ? 'Good effort!' : 'Keep practicing!'}
+        <div className="exercise-complete">
+          <h3 className={score >= 70 ? 'good' : 'warn'}>
+            {score === 100 ? 'Perfect!' : score >= 70 ? 'Well done!' : score >= 40 ? 'Good effort!' : 'Keep practicing!'}
           </h3>
-          <p style={{ color: '#a6adc8', fontSize: '15px', margin: '0 0 20px' }}>
-            You got {correctMoves} out of {maxMoves} moves correct ({score}%).
+          <p>
+            You solved {results.filter((r) => r === 'correct').length} of {totalSteps} moves
+            first try ({score}%).
           </p>
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button
-              onClick={handleRetry}
-              style={{
-                padding: '10px 24px', background: '#89b4fa', color: '#1e1e2e',
-                border: 'none', borderRadius: '6px', cursor: 'pointer',
-                fontWeight: 600, fontSize: '14px',
-              }}
-            >
+          <div className="exercise-complete-actions">
+            <button type="button" className="primary-btn" onClick={handleRetry}>
               Retry
             </button>
-            <button
-              onClick={onNextExercise}
-              style={{
-                padding: '10px 24px', background: '#45475a', color: '#cdd6f4',
-                border: 'none', borderRadius: '6px', cursor: 'pointer',
-                fontWeight: 600, fontSize: '14px',
-              }}
-            >
-              Next Exercise
+            <button type="button" className="secondary-btn" onClick={onNextExercise}>
+              {exerciseNumber < exerciseTotal ? 'Next exercise →' : 'Back to lesson →'}
             </button>
             <button
+              type="button"
+              className="complete-lesson-btn"
               onClick={() => {
                 completeLesson(lessonId);
                 onComplete();
               }}
-              style={{
-                padding: '10px 24px', background: '#a6e3a1', color: '#1e1e2e',
-                border: 'none', borderRadius: '6px', cursor: 'pointer',
-                fontWeight: 600, fontSize: '14px',
-              }}
             >
-              Complete Lesson
+              ✓ Complete lesson
             </button>
           </div>
         </div>

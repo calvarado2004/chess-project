@@ -1,0 +1,469 @@
+{
+  "id": "alekhine-defense",
+  "title": "The Alekhine Defense",
+  "category": "openings",
+  "difficulty": "intermediate",
+  "description": "A provocative defense where Black invites White's pawns forward and then attacks the overextended centre. Sharp and theoretically demanding.",
+  "estimatedMinutes": 28,
+  "keyConcepts": [
+    "Provocation",
+    "Overextension",
+    "The ...dxe5 break",
+    "Four Pawns Attack",
+    "Knight rerouting"
+  ],
+  "sections": [
+    {
+      "title": "Four Pawns Attack",
+      "content": "White grabs maximum space with four pawns. Black must strike at the centre immediately before White consolidates.",
+      "positions": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "commentary": "1.e4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "e4",
+          "hints": [
+            "Play e4"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "commentary": "1...Nf6 — The Alekhine: the knight invites White's pawns forward.",
+          "expectedMove": "Nf6",
+          "hints": [
+            "Play Nf6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+          "commentary": "2.e5 — White accepts the challenge and gains space with e5.",
+          "expectedMove": "e5",
+          "hints": [
+            "Play e5"
+          ],
+          "highlights": [
+            {
+              "square": "e5",
+              "color": "yellow",
+              "label": "space"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+          "commentary": "2...Nd5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nd5",
+          "hints": [
+            "Play Nd5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+          "commentary": "3.d4 — The Four Pawns Attack: c4 and f4 build a huge centre.",
+          "expectedMove": "d4",
+          "hints": [
+            "Play d4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/8/3nP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "commentary": "3...d6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "d6",
+          "hints": [
+            "Play d6"
+          ],
+          "highlights": [
+            {
+              "square": "d6",
+              "color": "red",
+              "label": "target"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+          "commentary": "4.c4 — Black strikes at the base with ...dxe5.",
+          "expectedMove": "c4",
+          "hints": [
+            "Play c4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/3p4/3nP3/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+          "commentary": "4...Nb6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nb6",
+          "hints": [
+            "Play Nb6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+          "commentary": "5.f4 — White recaptures and keeps the extra space.",
+          "expectedMove": "f4",
+          "hints": [
+            "Play f4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - 0 5",
+          "commentary": "5...dxe5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "dxe5",
+          "hints": [
+            "Play dxe5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/1n6/4p3/2PP1P2/8/PP4PP/RNBQKBNR w KQkq - 0 6",
+          "commentary": "6.fxe5 — Black develops with tempo, hitting e5.",
+          "expectedMove": "fxe5",
+          "hints": [
+            "Play fxe5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/1n6/4P3/2PP4/8/PP4PP/RNBQKBNR b KQkq - 0 6",
+          "commentary": "6...Nc6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nc6",
+          "hints": [
+            "Play Nc6"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - 1 7",
+          "commentary": "7.Be3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Be3",
+          "hints": [
+            "Play Be3"
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/4B3/PP4PP/RN1QKBNR b KQkq - 2 7",
+          "commentary": "7...Bf5 — The bishop develops outside the pawn chain.",
+          "expectedMove": "Bf5",
+          "hints": [
+            "Play Bf5"
+          ],
+          "highlights": [
+            {
+              "square": "f5",
+              "color": "blue",
+              "label": "bishop"
+            }
+          ]
+        },
+        {
+          "fen": "r2qkb1r/ppp1pppp/1nn5/4Pb2/2PP4/4B3/PP4PP/RN1QKBNR w KQkq - 3 8",
+          "commentary": "8.Nc3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nc3",
+          "hints": [
+            "Play Nc3"
+          ]
+        },
+        {
+          "fen": "r2qkb1r/ppp1pppp/1nn5/4Pb2/2PP4/2N1B3/PP4PP/R2QKBNR b KQkq - 4 8",
+          "commentary": "8...e6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "e6",
+          "hints": [
+            "Play e6"
+          ]
+        },
+        {
+          "fen": "r2qkb1r/ppp2ppp/1nn1p3/4Pb2/2PP4/2N1B3/PP4PP/R2QKBNR w KQkq - 0 9",
+          "commentary": "A Four Pawns Attack tabiya: White has space but must defend the centre; Black has active pieces and targets c4 and e5."
+        }
+      ]
+    },
+    {
+      "title": "Modern Variation",
+      "content": "White develops normally instead of pushing all the pawns. Black fianchettoes and pressures e5.",
+      "positions": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "commentary": "1.e4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "e4",
+          "hints": [
+            "Play e4"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "commentary": "1...Nf6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nf6",
+          "hints": [
+            "Play Nf6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+          "commentary": "2.e5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "e5",
+          "hints": [
+            "Play e5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+          "commentary": "2...Nd5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nd5",
+          "hints": [
+            "Play Nd5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+          "commentary": "3.d4 — White develops the knight and supports the centre.",
+          "expectedMove": "d4",
+          "hints": [
+            "Play d4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/8/3nP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "commentary": "3...d6 — The fianchetto prepares pressure on e5 and d4.",
+          "expectedMove": "d6",
+          "hints": [
+            "Play d6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+          "commentary": "4.Nf3 — The bishop aims at f7 and supports the centre.",
+          "expectedMove": "Nf3",
+          "hints": [
+            "Play Nf3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/5N2/PPP2PPP/RNBQKB1R b KQkq - 1 4",
+          "commentary": "4...g6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "g6",
+          "hints": [
+            "Play g6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/3p2p1/3nP3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+          "commentary": "5.Bc4 — The knight jumps to g5, threatening f7.",
+          "expectedMove": "Bc4",
+          "hints": [
+            "Play Bc4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/3p2p1/3nP3/2BP4/5N2/PPP2PPP/RNBQK2R b KQkq - 1 5",
+          "commentary": "5...Nb6 — Black defends f7 and prepares to challenge the knight.",
+          "expectedMove": "Nb6",
+          "hints": [
+            "Play Nb6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/1n1p2p1/4P3/2BP4/5N2/PPP2PPP/RNBQK2R w KQkq - 2 6",
+          "commentary": "6.Bb3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Bb3",
+          "hints": [
+            "Play Bb3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/1n1p2p1/4P3/3P4/1B3N2/PPP2PPP/RNBQK2R b KQkq - 3 6",
+          "commentary": "6...Bg7. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Bg7",
+          "hints": [
+            "Play Bg7"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/1n1p2p1/4P3/3P4/1B3N2/PPP2PPP/RNBQK2R w KQkq - 4 7",
+          "commentary": "7.Ng5 — The queen joins the attack on f7.",
+          "expectedMove": "Ng5",
+          "hints": [
+            "Play Ng5"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/1n1p2p1/4P1N1/3P4/1B6/PPP2PPP/RNBQK2R b KQkq - 5 7",
+          "commentary": "7...e6 — Black answers with ...Qe7, defending and preparing ...Nc6.",
+          "expectedMove": "e6",
+          "hints": [
+            "Play e6"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp2pbp/1n1pp1p1/4P1N1/3P4/1B6/PPP2PPP/RNBQK2R w KQkq - 0 8",
+          "commentary": "8.Qf3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Qf3",
+          "hints": [
+            "Play Qf3"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp2pbp/1n1pp1p1/4P1N1/3P4/1B3Q2/PPP2PPP/RNB1K2R b KQkq - 1 8",
+          "commentary": "8...Qe7. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Qe7",
+          "hints": [
+            "Play Qe7"
+          ]
+        },
+        {
+          "fen": "rnb1k2r/ppp1qpbp/1n1pp1p1/4P1N1/3P4/1B3Q2/PPP2PPP/RNB1K2R w KQkq - 2 9",
+          "commentary": "A Modern Alekhine: White has attacking chances against f7; Black must finish development and neutralise the pressure."
+        }
+      ]
+    },
+    {
+      "title": "Exchange Variation",
+      "content": "White trades on d6, fixing Black's pawn structure, and develops quickly. Black has a solid but slightly passive game.",
+      "positions": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "commentary": "1.e4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "e4",
+          "hints": [
+            "Play e4"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "commentary": "1...Nf6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nf6",
+          "hints": [
+            "Play Nf6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+          "commentary": "2.e5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "e5",
+          "hints": [
+            "Play e5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+          "commentary": "2...Nd5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nd5",
+          "hints": [
+            "Play Nd5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+          "commentary": "3.d4 — White builds the centre before deciding how to develop.",
+          "expectedMove": "d4",
+          "hints": [
+            "Play d4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/8/3nP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "commentary": "3...d6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "d6",
+          "hints": [
+            "Play d6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+          "commentary": "4.c4 — The Exchange Variation: White removes the d6 pawn to open lines.",
+          "expectedMove": "c4",
+          "hints": [
+            "Play c4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/3p4/3nP3/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 4",
+          "commentary": "4...Nb6 — Black recaptures with the c-pawn, keeping the structure flexible.",
+          "expectedMove": "Nb6",
+          "hints": [
+            "Play Nb6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+          "commentary": "5.exd6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "exd6",
+          "hints": [
+            "Play exd6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pppp/1n1P4/8/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 5",
+          "commentary": "5...cxd6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "cxd6",
+          "hints": [
+            "Play cxd6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pp2pppp/1n1p4/8/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 0 6",
+          "commentary": "6.Nc3 — White develops with a threat against d6.",
+          "expectedMove": "Nc3",
+          "hints": [
+            "Play Nc3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pp2pppp/1n1p4/8/2PP4/2N5/PP3PPP/R1BQKBNR b KQkq - 1 6",
+          "commentary": "6...g6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "g6",
+          "hints": [
+            "Play g6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pp2pp1p/1n1p2p1/8/2PP4/2N5/PP3PPP/R1BQKBNR w KQkq - 0 7",
+          "commentary": "7.Be3 — Black fianchettoes and prepares to castle.",
+          "expectedMove": "Be3",
+          "hints": [
+            "Play Be3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pp2pp1p/1n1p2p1/8/2PP4/2N1B3/PP3PPP/R2QKBNR b KQkq - 1 7",
+          "commentary": "7...Bg7. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Bg7",
+          "hints": [
+            "Play Bg7"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/pp2ppbp/1n1p2p1/8/2PP4/2N1B3/PP3PPP/R2QKBNR w KQkq - 2 8",
+          "commentary": "8.Rc1 — The rook takes the open c-file.",
+          "expectedMove": "Rc1",
+          "hints": [
+            "Play Rc1"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/pp2ppbp/1n1p2p1/8/2PP4/2N1B3/PP3PPP/2RQKBNR b Kkq - 3 8",
+          "commentary": "8...O-O — Black castles into safety; the game is roughly balanced.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Play O-O"
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/pp2ppbp/1n1p2p1/8/2PP4/2N1B3/PP3PPP/2RQKBNR w K - 4 9",
+          "commentary": "An Exchange Alekhine: White has the c-file and more space; Black has a solid structure and good piece play."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - 1 5",
+      "title": "Build the Four Pawns Centre",
+      "description": "White to play. Support e5 and create the Four Pawns Attack before Black can undermine the centre.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "f4"
+      ],
+      "hints": [
+        "The e5 pawn needs support.",
+        "f4 also prepares a kingside attack."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    }
+  ]
+}

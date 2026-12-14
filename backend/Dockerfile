@@ -1,9 +1,9 @@
 # Build stage
-FROM node:20-alpine AS build
+FROM node:26-alpine AS build
 
 WORKDIR /app
 
-RUN npm install -g npm@11.15.0
+RUN npm install -g npm@12.2.3
 
 # Copy package files and install dependencies
 COPY package.json package-lock.json* ./
@@ -15,11 +15,11 @@ COPY src/ ./src/
 RUN npm run build
 
 # Production stage
-FROM node:20-alpine AS production
+FROM node:26-alpine AS production
 
 WORKDIR /app
 
-RUN npm install -g npm@11.15.0
+RUN npm install -g npm@12.2.3
 
 # Copy package files and install production dependencies only
 COPY package.json package-lock.json* ./

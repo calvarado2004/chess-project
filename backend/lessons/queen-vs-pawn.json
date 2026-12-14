@@ -1,0 +1,151 @@
+{
+  "id": "queen-vs-pawn",
+  "title": "Queen vs Pawn",
+  "category": "endings",
+  "difficulty": "intermediate",
+  "description": "A single queen can stop a pawn on the seventh rank, but only with precise checks and king support. Learn the technique and avoid the stalemate traps.",
+  "estimatedMinutes": 16,
+  "keyConcepts": [
+    "Checks from behind",
+    "Pawn on the seventh",
+    "Stalemate",
+    "King support",
+    "Promotion square"
+  ],
+  "sections": [
+    {
+      "title": "Stop the Pawn",
+      "content": "The queen halts a running pawn by checking from the side or from behind. Do not block the pawn with the queen; keep checking until your king arrives.",
+      "positions": [
+        {
+          "fen": "8/8/8/8/8/5P2/5Q1p/K6k w - - 0 1",
+          "expectedMove": "Qf1+",
+          "commentary": "The black pawn is one move from promotion. The queen checks along the first rank, stopping the pawn without stalemate.",
+          "hints": [
+            "Check the king from the side.",
+            "Do not capture the pawn if it allows promotion."
+          ],
+          "arrows": [
+            {
+              "from": "f2",
+              "to": "f1",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "h2",
+              "color": "red",
+              "label": "promotes"
+            }
+          ]
+        },
+        {
+          "fen": "7k/8/5K2/8/8/8/8/4Q3 w - - 0 1",
+          "expectedMove": "Qe8+",
+          "commentary": "The king is trapped on the edge. The queen checks from behind while the white king covers the escape squares.",
+          "hints": [
+            "Check from behind.",
+            "Keep the king on the edge."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "e8",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Avoid Stalemate",
+      "content": "With a queen, the most common mistake is stalemate. Always leave the opponent a legal move until every escape square is controlled.",
+      "positions": [
+        {
+          "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+          "expectedMove": "Qg7#",
+          "commentary": "The king protects g7, so the queen mates instead of stalemating. This is the safest way to finish.",
+          "hints": [
+            "The king covers g7.",
+            "Mate, not stalemate."
+          ],
+          "arrows": [
+            {
+              "from": "g1",
+              "to": "g7",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "fen": "7k/4Q3/5K2/8/8/8/8/8 w - - 0 1",
+          "expectedMove": "Qg7#",
+          "commentary": "Again the king covers the mating square. The queen delivers mate without giving the king a free move.",
+          "hints": [
+            "Find the protected mating square.",
+            "The king is the key piece."
+          ],
+          "arrows": [
+            {
+              "from": "e7",
+              "to": "g7",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "King Support",
+      "content": "The queen cannot win without the king. March the king toward the pawn, use the queen to gain time, and only then capture or mate.",
+      "positions": [
+        {
+          "fen": "8/8/8/8/8/5P2/5Q1p/K6k w - - 0 1",
+          "commentary": "The white king is far away, but the queen can hold the pawn indefinitely. Bring the king before attempting to win it.",
+          "highlights": [
+            {
+              "square": "a1",
+              "color": "blue",
+              "label": "king"
+            },
+            {
+              "square": "h2",
+              "color": "red"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "8/8/8/8/8/5P2/5Q1p/K6k w - - 0 1",
+      "title": "Stop the Runner",
+      "description": "White to play. The h2 pawn is about to promote. Find the checking move that stops it.",
+      "expectedMoves": [
+        "Qf1+"
+      ],
+      "hints": [
+        "Check from the side.",
+        "Keep the king on the edge."
+      ],
+      "maxMoves": 1,
+      "targetColor": "w"
+    },
+    {
+      "fen": "7k/4Q3/5K2/8/8/8/8/8 w - - 0 1",
+      "title": "Finish Without Stalemate",
+      "description": "White to play. Deliver mate without giving the black king a legal move.",
+      "expectedMoves": [
+        "Qg7#"
+      ],
+      "hints": [
+        "The king protects g7.",
+        "Mate on the protected square."
+      ],
+      "maxMoves": 1,
+      "targetColor": "w"
+    }
+  ]
+}

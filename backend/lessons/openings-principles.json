@@ -131,14 +131,18 @@
       "expectedMoves": [
         "Nf3",
         "Bc4",
-        "0-0"
+        "O-O"
       ],
       "hints": [
         "First, develop the knight to f3. It controls the center and prepares for castling.",
         "Next, develop the bishop to c4. It eyes the weak f7 square.",
         "Finally, castle kingside to tuck your king behind the pawn shield."
       ],
-      "maxMoves": 3
+      "maxMoves": 3,
+      "replyMoves": [
+        "e5",
+        "Nc6"
+      ]
     }
   ]
 }

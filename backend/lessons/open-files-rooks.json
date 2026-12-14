@@ -19,8 +19,8 @@
       "positions": [
         {
           "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
-          "commentary": "The d-file is open. Whoever controls it dominates. White should contest or seize the file and look to penetrate to the seventh or eighth rank.",
-          "expectedMove": "Rd1",
+          "commentary": "The d-file is open. White should trade on d8 to remove the only defender of the file and expose the black king.",
+          "expectedMove": "Rxd8+",
           "hints": [
             "Contest the only open file",
             "Rooks belong on open files"
@@ -48,10 +48,10 @@
     {
       "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
       "title": "Claim the File",
-      "description": "White to play. Contest the open d-file with your rook.",
+      "description": "White to play. Contest the open d-file by trading the rook on d8.",
       "targetColor": "w",
       "expectedMoves": [
-        "Rd1"
+        "Rxd8+"
       ],
       "hints": [
         "Put the rook on the open file",

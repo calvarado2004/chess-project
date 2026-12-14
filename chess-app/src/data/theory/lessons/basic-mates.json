@@ -1,0 +1,117 @@
+{
+  "id": "basic-mates",
+  "title": "Basic Mates",
+  "category": "endings",
+  "difficulty": "beginner",
+  "description": "Learn the mating patterns every player must know: queen and king, rook and king, and the two-bishop technique. These finish more games than any opening.",
+  "estimatedMinutes": 18,
+  "keyConcepts": [
+    "Queen mate",
+    "Rook mate",
+    "Two bishops",
+    "King support",
+    "Stalemate avoidance"
+  ],
+  "sections": [
+    {
+      "title": "Queen and King",
+      "content": "The queen alone cannot mate; the king must cover the escape squares. Put the queen next to the king only when your king protects it.",
+      "positions": [
+        {
+          "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+          "expectedMove": "Qg7#",
+          "commentary": "The white king controls g7, so the queen can mate on that square without being captured.",
+          "hints": [
+            "The king covers g7.",
+            "Mate with the queen."
+          ],
+          "arrows": [
+            {
+              "from": "g1",
+              "to": "g7",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "fen": "7k/8/5K2/8/8/8/8/4Q3 w - - 0 1",
+          "expectedMove": "Qe8+",
+          "commentary": "A different technique: the queen checks from the eighth rank while the king covers the escape squares.",
+          "hints": [
+            "Check from behind.",
+            "The king still covers the kingside escape squares."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "e8",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Rook and King",
+      "content": "The rook mates by cutting off the king, supported by its own king. The back-rank pattern is the most common version.",
+      "positions": [
+        {
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+          "expectedMove": "Re8#",
+          "commentary": "The rook checks along the eighth rank while the pawns take away every flight square.",
+          "hints": [
+            "The back rank is the target.",
+            "The rook belongs on e8."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "e8",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Two Bishops",
+      "content": "Two bishops can force mate without pawns, but only by driving the king to the edge. The technique takes practice; the key is coordination between the bishops and the king.",
+      "positions": [
+        {
+          "fen": "7k/8/5K2/8/8/8/8/2B1B3 w - - 0 1",
+          "commentary": "The bishops control the long diagonals while the king restricts the black king. This is the standard two-bishop mating setup."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+      "title": "Deliver the Queen Mate",
+      "description": "White to play. Use the king to cover the escape square, then mate with the queen.",
+      "expectedMoves": [
+        "Qg7#"
+      ],
+      "hints": [
+        "The king already covers g7.",
+        "Do not stalemate."
+      ],
+      "maxMoves": 1,
+      "targetColor": "w"
+    },
+    {
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+      "title": "Back-Rank Mate",
+      "description": "White to play. Finish the game with the classic back-rank pattern.",
+      "expectedMoves": [
+        "Re8#"
+      ],
+      "hints": [
+        "Look at the eighth rank.",
+        "The pawns block the king."
+      ],
+      "maxMoves": 1,
+      "targetColor": "w"
+    }
+  ]
+}

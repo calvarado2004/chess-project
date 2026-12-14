@@ -43,11 +43,13 @@ export function TheoryProvider({ children }: { children: ReactNode }) {
       const response = await api.get(getApiUrl('/theory/progress'));
       const apiProgress = response.data as TheoryProgress[];
       
-      // Merge: API progress takes precedence for completed lessons
+      // Merge: API progress takes precedence for completed lessons, but keep
+      // local-only fields such as lastViewedAt so "continue" still works.
       const merged: Record<string, TheoryProgress> = { ...localProgress };
       for (const p of apiProgress) {
-        if (p.completed || !localProgress[p.lessonId]) {
-          merged[p.lessonId] = p;
+        const local = localProgress[p.lessonId];
+        if (p.completed || !local) {
+          merged[p.lessonId] = { ...local, ...p };
         }
       }
       setProgress(merged);

@@ -1,10 +1,31 @@
 export type TheoryCategory = 'openings' | 'middlegame' | 'endings' | 'fundamentals';
 
+export type AidColor = 'blue' | 'green' | 'red' | 'yellow';
+
+export interface BoardArrow {
+  from: string;
+  to: string;
+  color?: AidColor;
+  label?: string;
+}
+
+export interface BoardHighlight {
+  square: string;
+  color?: AidColor;
+  label?: string;
+}
+
 export interface TheoryPosition {
   fen: string;
   commentary: string;
   expectedMove?: string;
   hints?: string[];
+  /** Conceptual arrows shown when board aids are enabled. */
+  arrows?: BoardArrow[];
+  /** Key squares highlighted when board aids are enabled. */
+  highlights?: BoardHighlight[];
+  /** Start the lesson board from this side's perspective. */
+  orientation?: 'white' | 'black';
 }
 
 export interface TheoryExercise {
@@ -12,9 +33,15 @@ export interface TheoryExercise {
   title: string;
   description: string;
   targetColor: 'w' | 'b';
+  /** Primary line. With maxMoves === 1 these may be alternative solutions. */
   expectedMoves: string[];
+  /** Opponent replies between expectedMoves for multi-move exercises. */
+  replyMoves?: string[];
   hints?: string[];
   maxMoves?: number;
+  arrows?: BoardArrow[];
+  highlights?: BoardHighlight[];
+  orientation?: 'white' | 'black';
 }
 
 export interface TheoryLesson {
@@ -41,4 +68,6 @@ export interface TheoryProgress {
   lastPositionIndex: number;
   exerciseScore: number;
   completedAt?: string;
+  /** Set whenever the learner opens a new position, used for "continue". */
+  lastViewedAt?: string;
 }

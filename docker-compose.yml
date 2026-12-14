@@ -16,7 +16,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redisdata:/data
@@ -29,6 +29,8 @@ services:
 
   backend:
     build: ./backend
+    ports:
+      - "3002:3000"
     environment:
       DATABASE_URL: postgresql://chess:chess@postgres:5432/chess
       REDIS_URL: redis://redis:6379

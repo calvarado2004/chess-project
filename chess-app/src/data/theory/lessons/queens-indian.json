@@ -1,0 +1,517 @@
+{
+  "id": "queens-indian",
+  "title": "The Queen's Indian Defense",
+  "category": "openings",
+  "difficulty": "intermediate",
+  "description": "A flexible, hypermodern answer to 1.d4. Black fianchettoes the queen's bishop, controls the centre from a distance, and contests White's space with ...c5 and ...d5.",
+  "estimatedMinutes": 28,
+  "keyConcepts": [
+    "Queen's bishop fianchetto",
+    "Control of e4",
+    "The ...c5 lever",
+    "Petrosian setup",
+    "Central restraint"
+  ],
+  "sections": [
+    {
+      "title": "Classical Variation",
+      "content": "White fianchettoes and castles; Black develops the bishop to b7 and challenges the long diagonal with ...Ne4 and ...c5.",
+      "positions": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "commentary": "1.d4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "d4",
+          "hints": [
+            "Play d4"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "commentary": "1...Nf6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nf6",
+          "hints": [
+            "Play Nf6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "commentary": "2.c4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "c4",
+          "hints": [
+            "Play c4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "commentary": "2...e6 — The Queen's Indian move: b6 prepares the fianchetto and contests e4.",
+          "expectedMove": "e6",
+          "hints": [
+            "Play e6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "commentary": "3.Nf3 — White fianchettoes to fight for the long diagonal.",
+          "expectedMove": "Nf3",
+          "hints": [
+            "Play Nf3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+          "commentary": "3...b6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "b6",
+          "hints": [
+            "Play b6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4",
+          "commentary": "4.g3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "g3",
+          "hints": [
+            "Play g3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4",
+          "commentary": "4...Bb7 — Black's bishop takes the long diagonal.",
+          "expectedMove": "Bb7",
+          "hints": [
+            "Play Bb7"
+          ],
+          "highlights": [
+            {
+              "square": "b7",
+              "color": "yellow",
+              "label": "bishop"
+            }
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pbpp1ppp/1p2pn2/8/2PP4/5NP1/PP2PP1P/RNBQKB1R w KQkq - 1 5",
+          "commentary": "5.Bg2. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Bg2",
+          "hints": [
+            "Play Bg2"
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pbpp1ppp/1p2pn2/8/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 2 5",
+          "commentary": "5...Be7. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Be7",
+          "hints": [
+            "Play Be7"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbppbppp/1p2pn2/8/2PP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 3 6",
+          "commentary": "6.O-O. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Play O-O"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbppbppp/1p2pn2/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b kq - 4 6",
+          "commentary": "6...O-O. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Play O-O"
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/pbppbppp/1p2pn2/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w - - 5 7",
+          "commentary": "7.Nc3 — The knight heads to e4, the key outpost in this structure.",
+          "expectedMove": "Nc3",
+          "hints": [
+            "Play Nc3"
+          ],
+          "highlights": [
+            {
+              "square": "e4",
+              "color": "red",
+              "label": "outpost"
+            }
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/pbppbppp/1p2pn2/8/2PP4/2N2NP1/PP2PPBP/R1BQ1RK1 b - - 6 7",
+          "commentary": "7...Ne4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Ne4",
+          "hints": [
+            "Play Ne4"
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/pbppbppp/1p2p3/8/2PPn3/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 7 8",
+          "commentary": "8.Qc2 — White challenges the strong knight immediately.",
+          "expectedMove": "Qc2",
+          "hints": [
+            "Play Qc2"
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/pbppbppp/1p2p3/8/2PPn3/2N2NP1/PPQ1PPBP/R1B2RK1 b - - 8 8",
+          "commentary": "8...Nxc3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nxc3",
+          "hints": [
+            "Play Nxc3"
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/pbppbppp/1p2p3/8/2PP4/2n2NP1/PPQ1PPBP/R1B2RK1 w - - 0 9",
+          "commentary": "9.Qxc3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Qxc3",
+          "hints": [
+            "Play Qxc3"
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/pbppbppp/1p2p3/8/2PP4/2Q2NP1/PP2PPBP/R1B2RK1 b - - 0 9",
+          "commentary": "9...c5 — Black strikes at the centre with the thematic ...c5 lever.",
+          "expectedMove": "c5",
+          "hints": [
+            "Play c5"
+          ],
+          "highlights": [
+            {
+              "square": "c5",
+              "color": "green",
+              "label": "lever"
+            }
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/pb1pbppp/1p2p3/2p5/2PP4/2Q2NP1/PP2PPBP/R1B2RK1 w - - 0 10",
+          "commentary": "A typical Queen's Indian tabiya: Black has traded the e4 knight and now pressures d4 with ...c5 and the b7 bishop."
+        }
+      ]
+    },
+    {
+      "title": "Petrosian Variation",
+      "content": "White plays a3 to stop ...Bb4 and keeps the bishop flexible. Black builds a solid d5/e6 centre and develops naturally.",
+      "positions": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "commentary": "1.d4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "d4",
+          "hints": [
+            "Play d4"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "commentary": "1...Nf6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nf6",
+          "hints": [
+            "Play Nf6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "commentary": "2.c4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "c4",
+          "hints": [
+            "Play c4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "commentary": "2...e6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "e6",
+          "hints": [
+            "Play e6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "commentary": "3.Nf3 — a3 is the Petrosian move, preventing ...Bb4 and preparing a future b4.",
+          "expectedMove": "Nf3",
+          "hints": [
+            "Play Nf3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+          "commentary": "3...b6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "b6",
+          "hints": [
+            "Play b6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4",
+          "commentary": "4.a3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "a3",
+          "hints": [
+            "Play a3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/P4N2/1P2PPPP/RNBQKB1R b KQkq - 0 4",
+          "commentary": "4...Bb7 — Black occupies the centre with d5.",
+          "expectedMove": "Bb7",
+          "hints": [
+            "Play Bb7"
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pbpp1ppp/1p2pn2/8/2PP4/P4N2/1P2PPPP/RNBQKB1R w KQkq - 1 5",
+          "commentary": "5.Nc3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nc3",
+          "hints": [
+            "Play Nc3"
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pbpp1ppp/1p2pn2/8/2PP4/P1N2N2/1P2PPPP/R1BQKB1R b KQkq - 2 5",
+          "commentary": "5...d5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "d5",
+          "hints": [
+            "Play d5"
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pbp2ppp/1p2pn2/3p4/2PP4/P1N2N2/1P2PPPP/R1BQKB1R w KQkq - 0 6",
+          "commentary": "6.cxd5 — White trades on d5 to fix Black's pawn structure.",
+          "expectedMove": "cxd5",
+          "hints": [
+            "Play cxd5"
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pbp2ppp/1p2pn2/3P4/3P4/P1N2N2/1P2PPPP/R1BQKB1R b KQkq - 0 6",
+          "commentary": "6...exd5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "exd5",
+          "hints": [
+            "Play exd5"
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pbp2ppp/1p3n2/3p4/3P4/P1N2N2/1P2PPPP/R1BQKB1R w KQkq - 0 7",
+          "commentary": "7.Bg5 — The pin on f6 is a key strategic resource.",
+          "expectedMove": "Bg5",
+          "hints": [
+            "Play Bg5"
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pbp2ppp/1p3n2/3p2B1/3P4/P1N2N2/1P2PPPP/R2QKB1R b KQkq - 1 7",
+          "commentary": "7...Be7. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Be7",
+          "hints": [
+            "Play Be7"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbp1bppp/1p3n2/3p2B1/3P4/P1N2N2/1P2PPPP/R2QKB1R w KQkq - 2 8",
+          "commentary": "8.Bxf6 — Trading on f6 gives Black the bishop pair but weakens the dark squares.",
+          "expectedMove": "Bxf6",
+          "hints": [
+            "Play Bxf6"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbp1bppp/1p3B2/3p4/3P4/P1N2N2/1P2PPPP/R2QKB1R b KQkq - 0 8",
+          "commentary": "8...Bxf6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Bxf6",
+          "hints": [
+            "Play Bxf6"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbp2ppp/1p3b2/3p4/3P4/P1N2N2/1P2PPPP/R2QKB1R w KQkq - 0 9",
+          "commentary": "9.e3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "e3",
+          "hints": [
+            "Play e3"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbp2ppp/1p3b2/3p4/3P4/P1N1PN2/1P3PPP/R2QKB1R b KQkq - 0 9",
+          "commentary": "9...O-O. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Play O-O"
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/pbp2ppp/1p3b2/3p4/3P4/P1N1PN2/1P3PPP/R2QKB1R w KQ - 1 10",
+          "commentary": "A sound Petrosian structure: Black has the bishop pair and a solid centre, while White targets the dark squares."
+        }
+      ]
+    },
+    {
+      "title": "Fianchetto Variation",
+      "content": "Both sides fianchetto. Black uses a check on b4 to develop the bishop and then completes a harmonious setup.",
+      "positions": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "commentary": "1.d4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "d4",
+          "hints": [
+            "Play d4"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "commentary": "1...Nf6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nf6",
+          "hints": [
+            "Play Nf6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "commentary": "2.c4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "c4",
+          "hints": [
+            "Play c4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "commentary": "2...e6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "e6",
+          "hints": [
+            "Play e6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "commentary": "3.Nf3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nf3",
+          "hints": [
+            "Play Nf3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+          "commentary": "3...b6 — The bishop check on b4 disrupts White's coordination.",
+          "expectedMove": "b6",
+          "hints": [
+            "Play b6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4",
+          "commentary": "4.g3 — White blocks on d2; the bishop is passive here.",
+          "expectedMove": "g3",
+          "hints": [
+            "Play g3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4",
+          "commentary": "4...Bb7. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Bb7",
+          "hints": [
+            "Play Bb7"
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pbpp1ppp/1p2pn2/8/2PP4/5NP1/PP2PP1P/RNBQKB1R w KQkq - 1 5",
+          "commentary": "5.Bg2 — Black re-routes the bishop to e7, keeping the long diagonal open.",
+          "expectedMove": "Bg2",
+          "hints": [
+            "Play Bg2"
+          ]
+        },
+        {
+          "fen": "rn1qkb1r/pbpp1ppp/1p2pn2/8/2PP4/5NP1/PP2PPBP/RNBQK2R b KQkq - 2 5",
+          "commentary": "5...Bb4+. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Bb4+",
+          "hints": [
+            "Play Bb4+"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbpp1ppp/1p2pn2/8/1bPP4/5NP1/PP2PPBP/RNBQK2R w KQkq - 3 6",
+          "commentary": "6.Bd2. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Bd2",
+          "hints": [
+            "Play Bd2"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbpp1ppp/1p2pn2/8/1bPP4/5NP1/PP1BPPBP/RN1QK2R b KQkq - 4 6",
+          "commentary": "6...Be7. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Be7",
+          "hints": [
+            "Play Be7"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbppbppp/1p2pn2/8/2PP4/5NP1/PP1BPPBP/RN1QK2R w KQkq - 5 7",
+          "commentary": "7.Nc3 — Black completes the central challenge with d5.",
+          "expectedMove": "Nc3",
+          "hints": [
+            "Play Nc3"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbppbppp/1p2pn2/8/2PP4/2N2NP1/PP1BPPBP/R2QK2R b KQkq - 6 7",
+          "commentary": "7...d5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "d5",
+          "hints": [
+            "Play d5"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbp1bppp/1p2pn2/3p4/2PP4/2N2NP1/PP1BPPBP/R2QK2R w KQkq - 0 8",
+          "commentary": "8.cxd5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "cxd5",
+          "hints": [
+            "Play cxd5"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbp1bppp/1p2pn2/3P4/3P4/2N2NP1/PP1BPPBP/R2QK2R b KQkq - 0 8",
+          "commentary": "8...exd5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "exd5",
+          "hints": [
+            "Play exd5"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbp1bppp/1p3n2/3p4/3P4/2N2NP1/PP1BPPBP/R2QK2R w KQkq - 0 9",
+          "commentary": "9.O-O — Both kings are safe; the middlegame revolves around the c- and e-files.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Play O-O"
+          ]
+        },
+        {
+          "fen": "rn1qk2r/pbp1bppp/1p3n2/3p4/3P4/2N2NP1/PP1BPPBP/R2Q1RK1 b kq - 1 9",
+          "commentary": "9...O-O. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Play O-O"
+          ]
+        },
+        {
+          "fen": "rn1q1rk1/pbp1bppp/1p3n2/3p4/3P4/2N2NP1/PP1BPPBP/R2Q1RK1 w - - 2 10",
+          "commentary": "A balanced fianchetto position. White has more space; Black has a healthy structure and the bishop pair potential."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4",
+      "title": "Fianchetto the Bishop",
+      "description": "White to play. Develop the king's bishop on the long diagonal to fight for e4.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "g3"
+      ],
+      "hints": [
+        "Prepare the fianchetto with g3.",
+        "The bishop will go to g2."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    }
+  ]
+}

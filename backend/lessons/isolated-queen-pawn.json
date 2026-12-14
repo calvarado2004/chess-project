@@ -1,0 +1,252 @@
+{
+  "id": "isolated-queen-pawn",
+  "title": "The Isolated Queen's Pawn",
+  "category": "middlegame",
+  "difficulty": "intermediate",
+  "description": "An isolated queen's pawn is a dynamic asset in the middlegame and a target in the endgame. Learn to use the activity, then time the central break.",
+  "estimatedMinutes": 24,
+  "keyConcepts": [
+    "IQP activity",
+    "Piece play",
+    "The d4-d5 break",
+    "Blockade",
+    "Endgame transition"
+  ],
+  "sections": [
+    {
+      "title": "The IQP as a Strength",
+      "content": "The isolated pawn on d4 gives White open lines and active squares. The pieces get natural posts, and the pawn supports a central break. Use the activity before the endgame arrives.",
+      "positions": [
+        {
+          "fen": "r1bqkb1r/pp3ppp/2n2n2/2pp4/3P4/2N2NP1/PP2PP1P/R1BQKB1R w KQkq - 1 7",
+          "commentary": "White fianchettoes the bishop to g2, aiming at the long diagonal and supporting the central break.",
+          "expectedMove": "Bg2",
+          "hints": [
+            "Develop the bishop.",
+            "The bishop belongs on g2."
+          ],
+          "arrows": [
+            {
+              "from": "f1",
+              "to": "g2",
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pp2bppp/2n2n2/2pp4/3P4/2N2NP1/PP2PPBP/R1BQK2R w KQkq - 3 8",
+          "commentary": "White castles, keeping the rook connected and the king safe before the central tension resolves.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Castle kingside.",
+            "Keep the pieces coordinated."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "g1",
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp2bppp/2n2n2/2pp4/3P4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 9",
+          "commentary": "White develops the bishop to g5, pinning the f6 knight and increasing pressure on d5.",
+          "expectedMove": "Bg5",
+          "hints": [
+            "Develop with tempo.",
+            "Play Bg5."
+          ],
+          "arrows": [
+            {
+              "from": "c1",
+              "to": "g5",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "d5",
+              "color": "yellow",
+              "label": "target"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Piece Activity",
+      "content": "Every piece should find a job. The rook belongs on the c-file, the bishop on the long diagonal, and the knight on e5 or a central outpost. Activity is the compensation for the isolated pawn.",
+      "positions": [
+        {
+          "fen": "r1bqkbnr/pp3ppp/2n5/2pp4/3P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 6",
+          "commentary": "White supports the centre with g3, preparing the fianchetto and keeping the d4 pawn protected.",
+          "expectedMove": "g3",
+          "hints": [
+            "Support the centre.",
+            "Prepare Bg2 with g3."
+          ],
+          "arrows": [
+            {
+              "from": "g2",
+              "to": "g3",
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp2bppp/2n2n2/2pp2B1/3P4/2N2NP1/PP2PPBP/R2Q1RK1 b - - 6 9",
+          "commentary": "Black develops the bishop to e6, challenging White's grip on d5 and preparing to blockade the pawn.",
+          "expectedMove": "Be6",
+          "hints": [
+            "Develop the bishop.",
+            "Challenge the long diagonal."
+          ],
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "e6",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "fen": "r2q1rk1/pp2bppp/2n1bn2/2pp2B1/3P4/2N2NP1/PP2PPBP/R2Q1RK1 w - - 7 10",
+          "commentary": "White seizes the c-file with Rc1, giving the rook a target and preparing to invade on c7.",
+          "expectedMove": "Rc1",
+          "hints": [
+            "Take the open file.",
+            "Play Rc1."
+          ],
+          "arrows": [
+            {
+              "from": "a1",
+              "to": "c1",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "c7",
+              "color": "yellow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Central Break",
+      "content": "The IQP's ultimate resource is the central break. When the pieces are ready, the pawn advances or a knight lands on e5 to open lines. The timing decides whether the pawn becomes a strength or a target.",
+      "positions": [
+        {
+          "fen": "2rq1rk1/pp2bppp/2n1bn2/2pp2B1/3P4/2N2NP1/PP2PPBP/2RQ1RK1 w - - 9 11",
+          "commentary": "The knight jumps to e5, the key central outpost. Black must decide whether to trade or allow the knight to dominate.",
+          "expectedMove": "Ne5",
+          "hints": [
+            "Occupy e5.",
+            "The knight attacks c6 and f7."
+          ],
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "e5",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "e5",
+              "color": "yellow",
+              "label": "outpost"
+            }
+          ]
+        },
+        {
+          "fen": "2rq1rk1/pp2bppp/2n1bn2/2ppN1B1/3P4/2N3P1/PP2PPBP/2RQ1RK1 b - - 10 11",
+          "commentary": "Black trades on e5, removing the strong knight but opening the d-file and giving White a central pawn mass.",
+          "expectedMove": "Nxe5",
+          "hints": [
+            "Trade the knight.",
+            "The c6 knight captures on e5."
+          ],
+          "arrows": [
+            {
+              "from": "c6",
+              "to": "e5",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "fen": "2rq1rk1/pp2bppp/4bn2/2ppn1B1/3P4/2N3P1/PP2PPBP/2RQ1RK1 w - - 0 12",
+          "commentary": "White recaptures with the d-pawn, opening the d-file and giving the rook a new route to the centre.",
+          "expectedMove": "dxe5",
+          "hints": [
+            "Recapture toward the centre.",
+            "The d-file opens."
+          ],
+          "arrows": [
+            {
+              "from": "d4",
+              "to": "e5",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "d5",
+              "color": "yellow"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "r1bq1rk1/pp2bppp/2n2n2/2pp4/3P4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 5 9",
+      "title": "Increase the Pressure",
+      "description": "White to play. Develop with tempo and pin the knight in front of the pawn.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Bg5"
+      ],
+      "hints": [
+        "The bishop belongs on g5.",
+        "Pin the f6 knight."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    },
+    {
+      "fen": "r2q1rk1/pp2bppp/2n1bn2/2pp2B1/3P4/2N2NP1/PP2PPBP/R2Q1RK1 w - - 7 10",
+      "title": "Seize the File",
+      "description": "White to play. Give the rook an open file and a target.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Rc1"
+      ],
+      "hints": [
+        "The rook goes to c1.",
+        "The c-file is the route."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    },
+    {
+      "fen": "2rq1rk1/pp2bppp/2n1bn2/2pp2B1/3P4/2N2NP1/PP2PPBP/2RQ1RK1 w - - 9 11",
+      "title": "Occupy the Outpost",
+      "description": "White to play. Put the knight on the central outpost before the pawns are traded.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Ne5"
+      ],
+      "hints": [
+        "The knight belongs on e5.",
+        "It attacks c6 and f7."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "id": "grunfeld-defense",
+  "title": "The Grünfeld Defense",
+  "category": "openings",
+  "difficulty": "advanced",
+  "description": "A sharp, hypermodern defense where Black allows White a big centre and then attacks it with ...d5, piece pressure, and the ...c5 lever.",
+  "estimatedMinutes": 30,
+  "keyConcepts": [
+    "Hypermodern centre",
+    "The ...d5 strike",
+    "Pawn-majority compensation",
+    "Exchange Variation",
+    "Piece pressure on d4"
+  ],
+  "sections": [
+    {
+      "title": "Exchange Variation",
+      "content": "The most direct test: White builds a broad pawn centre and Black attacks it with pieces and ...c5.",
+      "positions": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "commentary": "1.d4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "d4",
+          "hints": [
+            "Play d4"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "commentary": "1...Nf6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nf6",
+          "hints": [
+            "Play Nf6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "commentary": "2.c4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "c4",
+          "hints": [
+            "Play c4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "commentary": "2...g6 — Black allows White the centre and prepares to hit it immediately.",
+          "expectedMove": "g6",
+          "hints": [
+            "Play g6"
+          ],
+          "highlights": [
+            {
+              "square": "d5",
+              "color": "yellow",
+              "label": "strike"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "commentary": "3.Nc3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nc3",
+          "hints": [
+            "Play Nc3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "commentary": "3...d5 — The Grünfeld strike: ...d5 challenges the base of White's centre.",
+          "expectedMove": "d5",
+          "hints": [
+            "Play d5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+          "commentary": "4.cxd5 — White accepts the challenge and gains space.",
+          "expectedMove": "cxd5",
+          "hints": [
+            "Play cxd5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/5np1/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+          "commentary": "4...Nxd5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nxd5",
+          "hints": [
+            "Play Nxd5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/6p1/3n4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+          "commentary": "5.e4 — Black trades the knight to weaken White's pawn structure.",
+          "expectedMove": "e4",
+          "hints": [
+            "Play e4"
+          ],
+          "highlights": [
+            {
+              "square": "d4",
+              "color": "red",
+              "label": "target"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/6p1/3n4/3PP3/2N5/PP3PPP/R1BQKBNR b KQkq - 0 5",
+          "commentary": "5...Nxc3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nxc3",
+          "hints": [
+            "Play Nxc3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/6p1/8/3PP3/2n5/PP3PPP/R1BQKBNR w KQkq - 0 6",
+          "commentary": "6.bxc3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "bxc3",
+          "hints": [
+            "Play bxc3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/6p1/8/3PP3/2P5/P4PPP/R1BQKBNR b KQkq - 0 6",
+          "commentary": "6...Bg7 — The fianchettoed bishop will pressure d4 for the rest of the game.",
+          "expectedMove": "Bg7",
+          "hints": [
+            "Play Bg7"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/6p1/8/3PP3/2P5/P4PPP/R1BQKBNR w KQkq - 1 7",
+          "commentary": "7.Bc4 — White's bishop takes aim at f7 and supports the centre.",
+          "expectedMove": "Bc4",
+          "hints": [
+            "Play Bc4"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/6p1/8/2BPP3/2P5/P4PPP/R1BQK1NR b KQkq - 2 7",
+          "commentary": "7...c5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "c5",
+          "hints": [
+            "Play c5"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/pp2ppbp/6p1/2p5/2BPP3/2P5/P4PPP/R1BQK1NR w KQkq - 0 8",
+          "commentary": "8.Ne2 — Black strikes with ...c5, the key break against the big centre.",
+          "expectedMove": "Ne2",
+          "hints": [
+            "Play Ne2"
+          ],
+          "highlights": [
+            {
+              "square": "c5",
+              "color": "green",
+              "label": "lever"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/pp2ppbp/6p1/2p5/2BPP3/2P5/P3NPPP/R1BQK2R b KQkq - 1 8",
+          "commentary": "8...Nc6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nc6",
+          "hints": [
+            "Play Nc6"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pp2ppbp/2n3p1/2p5/2BPP3/2P5/P3NPPP/R1BQK2R w KQkq - 2 9",
+          "commentary": "9.Be3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Be3",
+          "hints": [
+            "Play Be3"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/pp2ppbp/2n3p1/2p5/2BPP3/2P1B3/P3NPPP/R2QK2R b KQkq - 3 9",
+          "commentary": "9...O-O. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Play O-O"
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp2ppbp/2n3p1/2p5/2BPP3/2P1B3/P3NPPP/R2QK2R w KQ - 4 10",
+          "commentary": "The classic Grünfeld Exchange: White has the centre and the bishop pair; Black has pressure against d4 and a healthy structure."
+        }
+      ]
+    },
+    {
+      "title": "Russian System",
+      "content": "White develops the queen to b3 to pressure d5 and avoid the main Exchange lines. Black gives up the centre and equalises with ...a6 and ...b5.",
+      "positions": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "commentary": "1.d4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "d4",
+          "hints": [
+            "Play d4"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "commentary": "1...Nf6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nf6",
+          "hints": [
+            "Play Nf6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "commentary": "2.c4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "c4",
+          "hints": [
+            "Play c4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "commentary": "2...g6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "g6",
+          "hints": [
+            "Play g6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "commentary": "3.Nc3 — Qb3 hits d5 and asks Black a direct question.",
+          "expectedMove": "Nc3",
+          "hints": [
+            "Play Nc3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR b KQkq - 1 3",
+          "commentary": "3...d5 — Black gives up the centre to gain time and development.",
+          "expectedMove": "d5",
+          "hints": [
+            "Play d5"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+          "commentary": "4.Nf3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nf3",
+          "hints": [
+            "Play Nf3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 1 4",
+          "commentary": "4...Bg7 — Castling first is safer than grabbing material.",
+          "expectedMove": "Bg7",
+          "hints": [
+            "Play Bg7"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/5np1/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 2 5",
+          "commentary": "5.Qb3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Qb3",
+          "hints": [
+            "Play Qb3"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/5np1/3p4/2PP4/1QN2N2/PP2PPPP/R1B1KB1R b KQkq - 3 5",
+          "commentary": "5...dxc4 — Black expands on the queenside with ...a6 and ...b5.",
+          "expectedMove": "dxc4",
+          "hints": [
+            "Play dxc4"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/5np1/8/2pP4/1QN2N2/PP2PPPP/R1B1KB1R w KQkq - 0 6",
+          "commentary": "6.Qxc4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Qxc4",
+          "hints": [
+            "Play Qxc4"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/5np1/8/2QP4/2N2N2/PP2PPPP/R1B1KB1R b KQkq - 0 6",
+          "commentary": "6...O-O — The queen retreats; Black has equalised comfortably.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Play O-O"
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/5np1/8/2QP4/2N2N2/PP2PPPP/R1B1KB1R w KQ - 1 7",
+          "commentary": "7.e4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "e4",
+          "hints": [
+            "Play e4"
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/ppp1ppbp/5np1/8/2QPP3/2N2N2/PP3PPP/R1B1KB1R b KQ - 0 7",
+          "commentary": "7...a6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "a6",
+          "hints": [
+            "Play a6"
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/1pp1ppbp/p4np1/8/2QPP3/2N2N2/PP3PPP/R1B1KB1R w KQ - 0 8",
+          "commentary": "8.Be2. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Be2",
+          "hints": [
+            "Play Be2"
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/1pp1ppbp/p4np1/8/2QPP3/2N2N2/PP2BPPP/R1B1K2R b KQ - 1 8",
+          "commentary": "8...b5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "b5",
+          "hints": [
+            "Play b5"
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/2p1ppbp/p4np1/1p6/2QPP3/2N2N2/PP2BPPP/R1B1K2R w KQ - 0 9",
+          "commentary": "A solid Russian System position: Black has completed development and will pressure the centre with ...c5 and ...b5."
+        }
+      ]
+    },
+    {
+      "title": "Fianchetto Variation",
+      "content": "White fianchettoes instead of building a broad centre. Black centralises the knight and develops quickly.",
+      "positions": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "commentary": "1.d4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "d4",
+          "hints": [
+            "Play d4"
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "commentary": "1...Nf6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nf6",
+          "hints": [
+            "Play Nf6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+          "commentary": "2.c4. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "c4",
+          "hints": [
+            "Play c4"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+          "commentary": "2...g6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "g6",
+          "hints": [
+            "Play g6"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "commentary": "3.Nf3 — White chooses the quiet fianchetto setup.",
+          "expectedMove": "Nf3",
+          "hints": [
+            "Play Nf3"
+          ]
+        },
+        {
+          "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+          "commentary": "3...Bg7. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Bg7",
+          "hints": [
+            "Play Bg7"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4",
+          "commentary": "4.g3. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "g3",
+          "hints": [
+            "Play g3"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppppppbp/5np1/8/2PP4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 4",
+          "commentary": "4...d5 — Black strikes in the centre with ...d5.",
+          "expectedMove": "d5",
+          "hints": [
+            "Play d5"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/5np1/3p4/2PP4/5NP1/PP2PP1P/RNBQKB1R w KQkq - 0 5",
+          "commentary": "5.cxd5. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "cxd5",
+          "hints": [
+            "Play cxd5"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/5np1/3P4/3P4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 5",
+          "commentary": "5...Nxd5 — The knight on d5 is active but can be challenged.",
+          "expectedMove": "Nxd5",
+          "hints": [
+            "Play Nxd5"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/6p1/3n4/3P4/5NP1/PP2PP1P/RNBQKB1R w KQkq - 0 6",
+          "commentary": "6.Bg2 — The knight retreats to b6, eyeing c4 and a4.",
+          "expectedMove": "Bg2",
+          "hints": [
+            "Play Bg2"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/6p1/3n4/3P4/5NP1/PP2PPBP/RNBQK2R b KQkq - 1 6",
+          "commentary": "6...Nb6. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "Nb6",
+          "hints": [
+            "Play Nb6"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/1n4p1/8/3P4/5NP1/PP2PPBP/RNBQK2R w KQkq - 2 7",
+          "commentary": "7.O-O. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Play O-O"
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/1n4p1/8/3P4/5NP1/PP2PPBP/RNBQ1RK1 b kq - 3 7",
+          "commentary": "7...Nc6 — Black develops the last minor piece and prepares ...e5.",
+          "expectedMove": "Nc6",
+          "hints": [
+            "Play Nc6"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp1ppbp/1nn3p1/8/3P4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 4 8",
+          "commentary": "8.Nc3 — Both sides castle; the position is strategically balanced.",
+          "expectedMove": "Nc3",
+          "hints": [
+            "Play Nc3"
+          ]
+        },
+        {
+          "fen": "r1bqk2r/ppp1ppbp/1nn3p1/8/3P4/2N2NP1/PP2PPBP/R1BQ1RK1 b kq - 5 8",
+          "commentary": "8...O-O. A main-line move; follow the theory and find it on the board.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Play O-O"
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/ppp1ppbp/1nn3p1/8/3P4/2N2NP1/PP2PPBP/R1BQ1RK1 w - - 6 9",
+          "commentary": "A quiet Grünfeld: Black has easy development and a clear plan of ...e5 or ...c5, while White plays on the queenside."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+      "title": "Challenge the Centre",
+      "description": "White to play. Black just offered the d5 pawn — accept the challenge and build the big centre.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "cxd5"
+      ],
+      "hints": [
+        "Take on d5.",
+        "The pawn on d5 will support e4."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    }
+  ]
+}

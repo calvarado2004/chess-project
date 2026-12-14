@@ -1,0 +1,191 @@
+{
+  "id": "chess-notation",
+  "title": "Reading and Writing Chess Notation",
+  "category": "fundamentals",
+  "difficulty": "beginner",
+  "description": "Learn to read algebraic notation so every lesson, book, and game record becomes usable. Files, ranks, pieces, captures, checks, and castling are all covered.",
+  "estimatedMinutes": 15,
+  "keyConcepts": [
+    "Files and ranks",
+    "Piece letters",
+    "Captures and checks",
+    "Castling notation",
+    "Reading a score"
+  ],
+  "sections": [
+    {
+      "title": "Files, Ranks and Squares",
+      "content": "Files are labelled a to h from White's left; ranks are numbered 1 to 8 from White's side. Every square has one name, such as e4 or g7.",
+      "positions": [
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "expectedMove": "e4",
+          "commentary": "White plays the pawn in front of the king two squares: e2-e4, written simply as e4.",
+          "hints": [
+            "Move the king's pawn two squares.",
+            "The destination square is e4."
+          ],
+          "arrows": [
+            {
+              "from": "e2",
+              "to": "e4",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "e4",
+              "color": "yellow",
+              "label": "e4"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "expectedMove": "Nf3",
+          "commentary": "The knight on g1 jumps to f3. Knight moves use the letter N, so this is written Nf3.",
+          "hints": [
+            "Develop the knight toward the centre.",
+            "The destination is f3."
+          ],
+          "arrows": [
+            {
+              "from": "g1",
+              "to": "f3",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pieces, Captures and Checks",
+      "content": "Each piece has a letter: K, Q, R, B, N (pawn moves have no letter). A capture adds x, and a check adds +. Mate adds #.",
+      "positions": [
+        {
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "commentary": "The bishop moves to c4, written Bc4. It eyes f7, the weakest square in Black's camp.",
+          "expectedMove": "Bc4",
+          "hints": [
+            "Develop the bishop to c4.",
+            "The move is written Bc4."
+          ],
+          "arrows": [
+            {
+              "from": "f1",
+              "to": "c4",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "f7",
+              "color": "red",
+              "label": "target"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 3",
+          "expectedMove": "Bxf7+",
+          "commentary": "The bishop captures on f7 with check. The move is written Bxf7+: B, capture x, destination f7, check +.",
+          "hints": [
+            "Capture on f7 with the bishop.",
+            "The king is on e8; the move gives check."
+          ],
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "f7",
+              "color": "red"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Castling and Special Moves",
+      "content": "Castling is written O-O (kingside) or O-O-O (queenside). Promotion adds =Q, =R, =B, or =N. En passant is usually written like a normal capture.",
+      "positions": [
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "commentary": "White castles kingside. The move is written O-O: the king goes two squares toward the rook, and the rook jumps over.",
+          "expectedMove": "O-O",
+          "hints": [
+            "Castle kingside.",
+            "The notation is O-O."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "g1",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "fen": "8/P7/8/8/8/8/8/4K2k w - - 0 1",
+          "expectedMove": "a8=Q+",
+          "commentary": "The pawn reaches the last rank and promotes to a queen: a8=Q+. The plus sign records the check.",
+          "hints": [
+            "Push the pawn to a8.",
+            "Promote to the strongest piece."
+          ],
+          "arrows": [
+            {
+              "from": "a7",
+              "to": "a8",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "title": "Write e4",
+      "description": "White to play. Make the move written e4.",
+      "expectedMoves": [
+        "e4"
+      ],
+      "hints": [
+        "The king's pawn moves two squares.",
+        "The destination is e4."
+      ],
+      "maxMoves": 1,
+      "targetColor": "w"
+    },
+    {
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "title": "Find Bc4",
+      "description": "White to play. Develop the bishop to the square named in Bc4.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Bc4"
+      ],
+      "hints": [
+        "The bishop starts on f1.",
+        "The destination is c4."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    },
+    {
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "title": "Read O-O",
+      "description": "White to play. Make the castling move written O-O.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "O-O"
+      ],
+      "hints": [
+        "Castle kingside.",
+        "The king goes to g1."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    }
+  ]
+}

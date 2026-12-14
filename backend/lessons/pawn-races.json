@@ -18,7 +18,7 @@
       "content": "In a pawn race, count exactly how many moves each pawn needs to promote. Whoever queens first — or queens with check or an immediate threat — wins the race. Calculate to the very last move.",
       "positions": [
         {
-          "fen": "8/6p1/8/8/8/1p6/P5K1/7k w - - 0 1",
+          "fen": "k7/6p1/8/8/8/1p6/P5K1/8 w - - 0 1",
           "commentary": "A pawn race. White must count precisely: push the a-pawn and calculate whether it queens in time, possibly with a check that wins the enemy pawn.",
           "expectedMove": "a4",
           "hints": [
@@ -46,7 +46,7 @@
   ],
   "exercises": [
     {
-      "fen": "8/6p1/8/8/8/1p6/P5K1/7k w - - 0 1",
+      "fen": "k7/6p1/8/8/8/1p6/P5K1/8 w - - 0 1",
       "title": "Win the Race",
       "description": "White to play. Start your passed pawn down the board — count carefully!",
       "targetColor": "w",

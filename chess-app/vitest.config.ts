@@ -11,7 +11,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
       include: ['src/engine/**/*.ts', 'src/lib/**/*.ts'],
-      exclude: ['src/engine/index.ts', 'src/lib/ws.ts', 'src/lib/api.ts'],
+      exclude: ['src/engine/index.ts', 'src/lib/ws.ts', 'src/lib/api.ts', 'src/lib/ws-types.ts'],
     },
   },
 });

@@ -1,0 +1,244 @@
+{
+  "id": "hanging-pawns",
+  "title": "Hanging Pawns",
+  "category": "middlegame",
+  "difficulty": "advanced",
+  "description": "A hanging pawn pair on c5 and d5 is both a strength and a target. Learn when to keep it, when to advance, and how to attack it with pieces.",
+  "estimatedMinutes": 22,
+  "keyConcepts": [
+    "Hanging pawn centre",
+    "Blockade",
+    "The ...c4 advance",
+    "Piece pressure",
+    "Trading the blockaders"
+  ],
+  "sections": [
+    {
+      "title": "The Hanging Pawn Centre",
+      "content": "Hanging pawns are a pair on adjacent files with no pawns beside them. They control space and open lines for the pieces, but if they are held back they become targets on the half-open files.",
+      "positions": [
+        {
+          "fen": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2NBP3/PP3PPP/R1BQK1NR b KQ - 2 5",
+          "commentary": "Black plays ...d5, creating the hanging pawn pair. The pawns take space and challenge White's d4 pawn.",
+          "expectedMove": "d5",
+          "hints": [
+            "Play ...d5.",
+            "Build the central pair."
+          ],
+          "arrows": [
+            {
+              "from": "d7",
+              "to": "d5",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "c5",
+              "color": "yellow",
+              "label": "pair"
+            },
+            {
+              "square": "d5",
+              "color": "yellow"
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/ppp2ppp/4pn2/3p4/1bPP4/2NBPN2/PP3PPP/R1BQK2R b KQ - 1 6",
+          "commentary": "...c5 completes the pair. The pawns control d4 and b4, but White will try to blockade them and attack the base.",
+          "expectedMove": "c5",
+          "hints": [
+            "Play ...c5.",
+            "The pair is now complete."
+          ],
+          "arrows": [
+            {
+              "from": "c7",
+              "to": "c5",
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/pp3ppp/4pn2/2pp4/1bPP4/2NBPN2/PP3PPP/R1BQ1RK1 b - - 1 7",
+          "commentary": "Black develops the knight to c6, supporting the pawns and preparing to blockade d4.",
+          "expectedMove": "Nc6",
+          "hints": [
+            "Develop the knight.",
+            "Support the hanging pawns."
+          ],
+          "arrows": [
+            {
+              "from": "b8",
+              "to": "c6",
+              "color": "blue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Trading the Blockaders",
+      "content": "White wants to trade the pieces that defend the pawns. A bishop on b4 can be challenged with a3; if Black trades, White recaptures and the c-pawns become targets.",
+      "positions": [
+        {
+          "fen": "r1bq1rk1/pp3ppp/2n2n2/3p4/2pP4/P1PBPN2/5PPP/R1BQ1RK1 w - - 0 11",
+          "commentary": "White challenges the bishop with a3. The point is to force a trade that leaves Black's hanging pawns without a key defender.",
+          "expectedMove": "Ne5",
+          "hints": [
+            "Challenge the bishop.",
+            "Play a3."
+          ],
+          "arrows": [
+            {
+              "from": "a2",
+              "to": "a3",
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp3ppp/2n2n2/3pN3/2pP4/P1PBP3/5PPP/R1BQ1RK1 b - - 1 11",
+          "commentary": "Black trades on c3. This removes a defender of d4, but the bishop leaves the board.",
+          "expectedMove": "Bd7",
+          "hints": [
+            "Trade the bishop.",
+            "The knight on c3 is a key blockader."
+          ],
+          "arrows": [
+            {
+              "from": "b4",
+              "to": "c3",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp3ppp/2n2n2/3p4/2pP4/P1PBPN2/5PPP/R1BQ1RK1 w - - 0 11",
+          "commentary": "White recaptures with the b-pawn. The c-pawns are doubled, but White has gained the bishop pair and targets on the half-open files.",
+          "expectedMove": "Ne5",
+          "hints": [
+            "Recapture with the b-pawn.",
+            "Open the b-file."
+          ],
+          "arrows": [
+            {
+              "from": "b2",
+              "to": "c3",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Advance",
+      "content": "If the hanging pawns are allowed to advance, they can become a steamroller. The defender must decide whether to blockade or allow the advance and attack the resulting weaknesses.",
+      "positions": [
+        {
+          "fen": "r1bq1rk1/pp3ppp/2n2n2/3pN3/2pP4/P1PBP3/5PPP/R1BQ1RK1 b - - 1 11",
+          "commentary": "Black advances with ...c4, gaining space and fixing the pawn on c4 as a target if White can surround it.",
+          "expectedMove": "Bd7",
+          "hints": [
+            "Advance the c-pawn.",
+            "Gain queenside space."
+          ],
+          "arrows": [
+            {
+              "from": "c5",
+              "to": "c4",
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp3ppp/2n2n2/3p4/2pP4/P1PBPN2/5PPP/R1BQ1RK1 w - - 0 11",
+          "commentary": "White jumps to e5, attacking the c4 pawn's support and creating an outpost in the centre.",
+          "expectedMove": "Ne5",
+          "hints": [
+            "Occupy the central outpost.",
+            "Play Ne5."
+          ],
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "e5",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "c4",
+              "color": "red",
+              "label": "target"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/pp3ppp/2n2n2/3pN3/2pP4/P1PBP3/5PPP/R1BQ1RK1 b - - 1 11",
+          "commentary": "Black develops the bishop to d7, connecting the rooks and preparing to challenge the e5 knight.",
+          "expectedMove": "Bd7",
+          "hints": [
+            "Develop the bishop.",
+            "Prepare ...Nxe5."
+          ],
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "d7",
+              "color": "blue"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "rnbq1rk1/pppp1ppp/4pn2/8/1bPP4/2NBP3/PP3PPP/R1BQK1NR b KQ - 2 5",
+      "title": "Build the Pair",
+      "description": "Black to play. Establish the hanging pawn centre.",
+      "targetColor": "b",
+      "expectedMoves": [
+        "d5"
+      ],
+      "hints": [
+        "The first pawn is d5.",
+        "Take space in the centre."
+      ],
+      "maxMoves": 1,
+      "orientation": "black"
+    },
+    {
+      "fen": "r1bq1rk1/pp3ppp/2n2n2/2pp4/1b1P4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 9",
+      "title": "Challenge the Defender",
+      "description": "White to play. Force a trade that reduces the defence of the hanging pawns.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "a3"
+      ],
+      "hints": [
+        "Attack the bishop.",
+        "Play a3."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    },
+    {
+      "fen": "r1bq1rk1/pp3ppp/2n2n2/2pp4/3P4/P1PBPN2/5PPP/R1BQ1RK1 b - - 0 10",
+      "title": "Advance the Pawns",
+      "description": "Black to play. Gain space with the hanging pawns before White blockades them.",
+      "targetColor": "b",
+      "expectedMoves": [
+        "c4"
+      ],
+      "hints": [
+        "Push the c-pawn.",
+        "The pawn goes to c4."
+      ],
+      "maxMoves": 1,
+      "orientation": "black"
+    }
+  ]
+}

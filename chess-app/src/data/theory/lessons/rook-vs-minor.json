@@ -22,7 +22,7 @@
           "commentary": "Bare rook versus bishop is a theoretical draw if the weaker side reaches the safe corner. The defender shuffles the king and holds."
         },
         {
-          "fen": "6k1/8/8/8/8/8/5B2/6RK w - - 0 2",
+          "fen": "k7/8/8/8/8/8/5B2/6RK w - - 0 1",
           "commentary": "The defending king heads to the corner of the wrong color for the bishop, where the rook alone cannot force mate.",
           "expectedMove": "Rg2",
           "hints": [
@@ -56,7 +56,6 @@
       "targetColor": "w",
       "expectedMoves": [
         "Rg3",
-        "Ra1",
         "Rg5+"
       ],
       "hints": [

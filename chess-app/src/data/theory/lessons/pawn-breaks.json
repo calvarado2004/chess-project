@@ -19,8 +19,8 @@
       "positions": [
         {
           "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQ1RK1 b - c3 0 8",
-          "commentary": "Black can consider the ...dxc4 or ...c5 break to challenge White's center. Choosing the right lever defines the entire plan.",
-          "expectedMove": "c5",
+          "commentary": "Black can challenge White's center immediately with ...dxc4, opening the c-file and creating a target on c4.",
+          "expectedMove": "dxc4",
           "hints": [
             "Strike at the center",
             "Open lines for your pieces"
@@ -48,10 +48,10 @@
     {
       "fen": "r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQ1RK1 b - c3 0 8",
       "title": "Choose the Lever",
-      "description": "Black to play. Strike at White's center with the thematic queenside break.",
+      "description": "Black to play. Challenge White's center with the thematic ...dxc4 lever.",
       "targetColor": "b",
       "expectedMoves": [
-        "c5"
+        "dxc4"
       ],
       "hints": [
         "Challenge the d4 pawn",

@@ -1,7 +1,9 @@
 import React from 'react';
 import Square from './Square';
+import BoardAnnotations from './BoardAnnotations';
 import { EMPTY, W_KING, B_KING } from '../engine';
 import type { Coord, ChessMove, GameStatus } from '../engine';
+import type { BoardArrow, BoardHighlight, BoardOrientation } from '../lib/theoryBoard';
 
 interface BoardState {
   board: number[][];
@@ -21,7 +23,9 @@ interface BoardState {
 interface BoardProps {
   state: BoardState;
   onSelectSquare: (row: number, col: number) => void;
-  orientation?: 'white' | 'black';
+  orientation?: BoardOrientation;
+  arrows?: BoardArrow[];
+  highlights?: BoardHighlight[];
 }
 
 function findKing(board: number[][], color: 'w' | 'b') {
@@ -54,7 +58,32 @@ function moveListsEqual(a: ChessMove[], b: ChessMove[]): boolean {
   return true;
 }
 
-const BoardInner: React.FC<BoardProps> = ({ state, onSelectSquare, orientation = 'white' }) => {
+function annotationsEqual(
+  a: BoardArrow[] | BoardHighlight[] | undefined,
+  b: BoardArrow[] | BoardHighlight[] | undefined,
+): boolean {
+  if (a === b) return true;
+  if (!a || !b || a.length !== b.length) return false;
+  return a.every((item, i) => {
+    const other = b[i] as BoardArrow & BoardHighlight;
+    const current = item as BoardArrow & BoardHighlight;
+    return (
+      current.from === other.from &&
+      current.to === other.to &&
+      current.square === other.square &&
+      current.color === other.color &&
+      current.label === other.label
+    );
+  });
+}
+
+const BoardInner: React.FC<BoardProps> = ({
+  state,
+  onSelectSquare,
+  orientation = 'white',
+  arrows = [],
+  highlights = [],
+}) => {
   const kingInCheck =
     (state.gameStatus === 'check' || state.gameStatus === 'checkmate')
       ? findKing(state.board, state.turn)
@@ -77,6 +106,11 @@ const BoardInner: React.FC<BoardProps> = ({ state, onSelectSquare, orientation =
             );
             const isInCheck =
               kingInCheck?.row === row && kingInCheck?.col === col;
+            const annotation = highlights.find((h) => {
+              const file = h.square.charCodeAt(0) - 97;
+              const rank = 8 - Number(h.square[1]);
+              return rank === row && file === col;
+            });
 
             return (
               <Square
@@ -90,11 +124,14 @@ const BoardInner: React.FC<BoardProps> = ({ state, onSelectSquare, orientation =
                 legalMoves={state.legalMovesForSelected}
                 displayRow={displayRow}
                 displayCol={displayCol}
+                annotationColor={annotation?.color || (annotation ? 'yellow' : null)}
+                annotationLabel={annotation?.label || null}
                 onClick={() => onSelectSquare(row, col)}
               />
             );
           })
         )}
+        <BoardAnnotations arrows={arrows} highlights={highlights} orientation={orientation} />
       </div>
     </div>
   );
@@ -112,6 +149,8 @@ const Board = React.memo(BoardInner, (prevProps, nextProps) => {
   if (!coordsEqual(prev.enPassantTarget, next.enPassantTarget)) return false;
   if (prev.castlingRights !== next.castlingRights) return false;
   if (prevProps.orientation !== nextProps.orientation) return false;
+  if (!annotationsEqual(prevProps.arrows, nextProps.arrows)) return false;
+  if (!annotationsEqual(prevProps.highlights, nextProps.highlights)) return false;
   return true;
 });
 

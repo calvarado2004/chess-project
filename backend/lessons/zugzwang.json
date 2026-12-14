@@ -18,9 +18,9 @@
       "content": "In most positions, having the move is good. In zugzwang it is a curse: every legal move makes things worse, yet passing is illegal. Endgames are where zugzwang most often decides the result.",
       "positions": [
         {
-          "fen": "8/8/8/8/8/1k6/p7/K7 w - - 0 1",
-          "commentary": "White is in zugzwang. Any king move either allows the pawn to promote or loses immediately. The compulsion to move is fatal.",
-          "expectedMove": "Ka1",
+          "fen": "8/4k3/8/4K3/8/8/8/8 w - - 0 1",
+          "commentary": "White is in zugzwang: any king move yields the opposition, and the compulsion to move is fatal.",
+          "expectedMove": "Kd5",
           "hints": [
             "Recognize there are no good moves",
             "Every move loses ground"
@@ -33,9 +33,9 @@
       "content": "Strong players engineer zugzwang by removing the opponent's useful moves until only damaging ones remain. A well-timed waiting move can hand the opponent a lost position.",
       "positions": [
         {
-          "fen": "8/p7/P7/8/8/8/1k6/K7 w - - 0 1",
+          "fen": "8/p7/P7/8/8/8/2k5/K7 w - - 0 1",
           "commentary": "With pawns locked, the position becomes a pure king battle where running out of moves — zugzwang — determines who must give way.",
-          "expectedMove": "Kb1",
+          "expectedMove": "Ka2",
           "hints": [
             "Make a waiting move",
             "Hand the opponent the burden of moving"

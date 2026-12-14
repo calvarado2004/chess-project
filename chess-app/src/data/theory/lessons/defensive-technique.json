@@ -1,0 +1,212 @@
+{
+  "id": "defensive-technique",
+  "title": "Defensive Technique",
+  "category": "middlegame",
+  "difficulty": "intermediate",
+  "description": "Defence is not passive. Learn to meet threats, counterattack when the position allows it, and simplify into fortresses when material is against you.",
+  "estimatedMinutes": 20,
+  "keyConcepts": [
+    "Meeting threats",
+    "Counterattack",
+    "Fortress",
+    "Simplification",
+    "Active defence"
+  ],
+  "sections": [
+    {
+      "title": "Meet the Threat",
+      "content": "Before choosing a plan, identify the opponent's immediate threat. A single defensive move can neutralize an attack and give you time to organize your own play.",
+      "positions": [
+        {
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 b - - 0 1",
+          "commentary": "White threatens Re8 mate on the back rank. Black steps off the rank with ...Kf8, giving the king a flight square.",
+          "expectedMove": "Kf8",
+          "hints": [
+            "The back rank is the danger.",
+            "Step off the eighth rank."
+          ],
+          "arrows": [
+            {
+              "from": "g8",
+              "to": "f8",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "e8",
+              "color": "red",
+              "label": "threat"
+            }
+          ]
+        },
+        {
+          "fen": "8/8/8/3k4/3n4/8/4K3/8 w - - 0 1",
+          "commentary": "The black knight on d4 forks the king on e2. White steps to d2, a square the knight does not attack.",
+          "expectedMove": "Kd2",
+          "hints": [
+            "The knight attacks e2.",
+            "Move to a safe square."
+          ],
+          "arrows": [
+            {
+              "from": "e2",
+              "to": "d2",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "d4",
+              "color": "red",
+              "label": "fork"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Counterattack",
+      "content": "The best defence is often a counterattack. If the opponent's pieces are committed, a central strike or a developing move with tempo can turn the tables.",
+      "positions": [
+        {
+          "fen": "r1bq1rk1/ppp2ppp/2n5/3np3/1b6/2NP1NP1/PPP1PPBP/R1BQ1RK1 w - - 0 1",
+          "commentary": "Instead of retreating, White strikes at the centralized knight with e4, gaining space and opening the centre while Black's pieces are misplaced.",
+          "expectedMove": "e4",
+          "hints": [
+            "Challenge the knight.",
+            "Strike with e4."
+          ],
+          "arrows": [
+            {
+              "from": "e2",
+              "to": "e4",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "d5",
+              "color": "red",
+              "label": "knight"
+            }
+          ]
+        },
+        {
+          "fen": "r2qkb1r/ppp2ppp/2n5/3np1B1/2B5/5N2/PPP2PPP/RN1QK2R w KQkq - 0 1",
+          "commentary": "White develops with tempo, attacking the d5 knight and completing development. Active defence beats passive retreat.",
+          "expectedMove": "Nc3",
+          "hints": [
+            "Develop the knight.",
+            "Attack d5."
+          ],
+          "arrows": [
+            {
+              "from": "b1",
+              "to": "c3",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "d5",
+              "color": "red"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fortress and Simplification",
+      "content": "When material is against you, look for a fortress or a favourable simplification. A blocked structure or opposite-colored bishops can make the extra material useless.",
+      "positions": [
+        {
+          "fen": "8/8/3k4/2p5/2P5/3B4/6b1/4K3 w - - 0 1",
+          "commentary": "The blocked c-pawns and opposite-colored bishops make this a fortress. White can shuffle the king; Black cannot break through.",
+          "expectedMove": "Kf2",
+          "hints": [
+            "Do not advance the pawn.",
+            "The blockade is the drawing resource."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "f2",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "c5",
+              "color": "yellow",
+              "label": "blocked"
+            }
+          ]
+        },
+        {
+          "fen": "4k3/8/8/4P3/4K3/8/r7/4R3 b - - 0 1",
+          "commentary": "The Philidor drawing method: Black keeps the rook active and checks from behind once the pawn advances.",
+          "expectedMove": "Ra1",
+          "hints": [
+            "Keep the rook active.",
+            "Check from behind."
+          ],
+          "arrows": [
+            {
+              "from": "a2",
+              "to": "a1",
+              "color": "blue"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 b - - 0 1",
+      "title": "Stop the Back-Rank Mate",
+      "description": "Black to play. White threatens Re8 mate. Find the defensive move.",
+      "targetColor": "b",
+      "expectedMoves": [
+        "Kf8"
+      ],
+      "hints": [
+        "The back rank is the problem.",
+        "Move the king off the rank."
+      ],
+      "maxMoves": 1,
+      "orientation": "black"
+    },
+    {
+      "fen": "8/8/8/3k4/3n4/8/4K3/8 w - - 0 1",
+      "title": "Escape the Fork",
+      "description": "White to play. The knight attacks the king. Step to a safe square.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Kd2"
+      ],
+      "hints": [
+        "Do not stay on the knight's lines.",
+        "d2 is safe."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    },
+    {
+      "fen": "4k3/8/8/4P3/4K3/8/r7/4R3 b - - 0 1",
+      "title": "Set Up the Philidor Draw",
+      "description": "Black to play. Keep the rook active and prepare checks from behind.",
+      "targetColor": "b",
+      "expectedMoves": [
+        "Ra1"
+      ],
+      "hints": [
+        "The rook belongs behind the pawn.",
+        "Play ...Ra1."
+      ],
+      "maxMoves": 1,
+      "orientation": "black"
+    }
+  ]
+}

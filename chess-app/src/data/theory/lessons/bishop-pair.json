@@ -18,12 +18,19 @@
       "content": "When the position opens, two bishops cover long diagonals across the whole board. Together they control both light and dark squares, something a bishop and knight cannot match.",
       "positions": [
         {
-          "fen": "6k1/5ppp/8/8/8/2B5/1B3PPP/6K1 w - - 0 1",
-          "commentary": "Two bishops on adjacent diagonals form a powerful battery, sweeping the board. In open positions this pair is a serious long-term advantage.",
-          "expectedMove": "Bd4",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+          "commentary": "Both sides have the bishop pair. White develops the c1 bishop to e3, keeping the pair coordinated and controlling d4.",
+          "expectedMove": "Be3",
           "hints": [
-            "Coordinate the bishops",
-            "Control the long diagonals"
+            "Develop the dark-squared bishop.",
+            "The bishop belongs on e3."
+          ],
+          "arrows": [
+            {
+              "from": "c1",
+              "to": "e3",
+              "color": "blue"
+            }
           ]
         }
       ]

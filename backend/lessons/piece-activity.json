@@ -113,17 +113,21 @@
   ],
   "exercises": [
     {
-      "fen": "r1bq1rk1/ppp2ppp/2np1n2/8/2B1P3/2NP1N2/PPP2PPP/R2Q1RK1 w - - 4 7",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/8/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 4 7",
       "title": "Improve Piece Placement",
-      "description": "White to play. Improve the placement of your pieces to increase their activity and coordination.",
+      "description": "White to play. Improve one piece without creating a weakness. Any of the three quiet improving moves is correct.",
       "targetColor": "w",
-      "expectedMoves": ["Be3", "Qd2", "Rfe1"],
+      "expectedMoves": [
+        "Be3",
+        "Qd2",
+        "Rfe1"
+      ],
       "hints": [
         "Develop the dark-squared bishop to e3, controlling important diagonals.",
         "Place the queen on d2, supporting the center and preparing to join an attack.",
         "Place the rook on e1, controlling the e-file and supporting the center."
       ],
-      "maxMoves": 3
+      "maxMoves": 1
     }
   ]
 }

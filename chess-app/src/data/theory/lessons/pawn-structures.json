@@ -21,17 +21,23 @@
         {
           "fen": "r1bq1rk1/ppp2ppp/2np1n2/8/1b1P4/2NB1N2/PPP2PPP/R2QK2R w KQ - 2 7",
           "commentary": "White has an isolated queen's pawn on d4. The c- and e-files are open for White's rooks, and the d4 pawn controls c5 and e5. However, the d4 pawn has no pawn defenders and can become a target in the endgame.",
-          "hints": ["The IQP gives White open files and piece activity but creates weak squares (c5, e5) that Black can exploit."]
+          "hints": [
+            "The IQP gives White open files and piece activity but creates weak squares (c5, e5) that Black can exploit."
+          ]
         },
         {
           "fen": "r1bq1rk1/ppp2ppp/2np1n2/8/3P4/2NB1N2/PPP2PPP/R2Q1RK1 b - - 3 7",
           "commentary": "Black's plan against the IQP: place a knight on e5 or c5 (the weak squares in front of the isolated pawn), and simplify the position. The knight on e5 is particularly strong — it cannot be easily driven away.",
-          "hints": ["The square e5 is a key outpost. A knight on e5 would be very strong and hard to dislodge."]
+          "hints": [
+            "The square e5 is a key outpost. A knight on e5 would be very strong and hard to dislodge."
+          ]
         },
         {
           "fen": "r1bq1rk1/ppp2ppp/2np1n2/8/3P4/2NB1N2/PPP1QPPP/R3K2R w KQ - 3 8",
           "commentary": "White's plan with the IQP: use the open files for rook play, develop actively, and launch an attack before the position simplifies. The queen on e2 supports the center and prepares to join an attack.",
-          "hints": ["With the IQP, time is on your side in the middlegame. Use the open files and active pieces to create threats."]
+          "hints": [
+            "With the IQP, time is on your side in the middlegame. Use the open files and active pieces to create threats."
+          ]
         }
       ]
     },
@@ -42,12 +48,16 @@
         {
           "fen": "r1bqk2r/ppp2ppp/2np1n2/8/1b1P4/2NBPN2/PPP3PP/R2QKB1R w KQkq - 4 8",
           "commentary": "After a typical exchange, White has doubled pawns on the c-file. However, White has gained the open d-file for the rook and the bishop pair. The doubled pawns are a long-term weakness, but the open file and piece activity provide compensation.",
-          "hints": ["Doubled pawns are a structural weakness, but the open d-file and active pieces can compensate in the middlegame."]
+          "hints": [
+            "Doubled pawns are a structural weakness, but the open d-file and active pieces can compensate in the middlegame."
+          ]
         },
         {
           "fen": "r1bqk2r/ppp2ppp/2np1n2/8/3P4/2NBPN2/PPP3PP/R2QKB1R b KQkq - 5 8",
           "commentary": "Black can target the doubled pawns by placing pieces on the c-file. However, White's piece activity and control of the center may make this difficult to achieve in practice.",
-          "hints": ["The c-file is semi-open for Black. Placing a rook on c8 puts pressure on the doubled pawns."]
+          "hints": [
+            "The c-file is semi-open for Black. Placing a rook on c8 puts pressure on the doubled pawns."
+          ]
         }
       ]
     },
@@ -58,17 +68,23 @@
         {
           "fen": "8/8/8/8/3P4/8/8/4K1k1 w - - 0 1",
           "commentary": "A simple passed pawn example. White's d-pawn is passed — there are no black pawns on the c, d, or e files to stop it. White's plan is to advance the pawn and support it with the king.",
-          "hints": ["A passed pawn should be advanced. The king should march to support it."]
+          "hints": [
+            "A passed pawn should be advanced. The king should march to support it."
+          ]
         },
         {
           "fen": "8/8/8/3p4/3P4/8/8/4K1k1 w - - 0 1",
           "commentary": "Both sides have passed pawns on the d-file. This is a race — whoever's king supports their pawn first will win. The position is drawn if both kings are equidistant from their pawns.",
-          "hints": ["In a pawn race, count the squares. The king that reaches its pawn first (or supports it first) wins."]
+          "hints": [
+            "In a pawn race, count the squares. The king that reaches its pawn first (or supports it first) wins."
+          ]
         },
         {
-          "fen": "r7/8/8/8/3P4/8/8/4R1K1 w - - 0 1",
+          "fen": "r6k/8/8/8/3P4/8/8/4R1K1 w - - 0 1",
           "commentary": "White has a passed d-pawn supported by the rook from behind. This is a classic winning setup — the rook behind the passed pawn is a powerful attacking and supporting piece.",
-          "hints": ["A rook behind a passed pawn is one of the most powerful configurations in chess. It supports the pawn's advance and cuts off the enemy king."]
+          "hints": [
+            "A rook behind a passed pawn is one of the most powerful configurations in chess. It supports the pawn's advance and cuts off the enemy king."
+          ]
         }
       ]
     },
@@ -79,17 +95,23 @@
         {
           "fen": "8/5pk1/5p2/8/8/5P2/5PK1/8 w - - 0 1",
           "commentary": "A simple pawn majority example. White has a 2-vs-1 majority on the kingside (f2, g2 vs f6). By advancing f3-f4, White can create a passed pawn. The key is to advance the majority and force exchanges.",
-          "hints": ["White's plan: advance f3-f4, then g2-g4, creating a passed pawn on the kingside."]
+          "hints": [
+            "White's plan: advance f3-f4, then g2-g4, creating a passed pawn on the kingside."
+          ]
         },
         {
           "fen": "8/5pk1/5p2/8/8/5P2/5PK1/8 b - - 0 1",
           "commentary": "Black must prevent White from creating a passed pawn. The best defense is to keep the pawns connected and use the king to block the advance. If Black can exchange one of White's majority pawns, the threat is reduced.",
-          "hints": ["Black's plan: keep the king active and try to exchange pawns to neutralize White's majority."]
+          "hints": [
+            "Black's plan: keep the king active and try to exchange pawns to neutralize White's majority."
+          ]
         },
         {
           "fen": "8/5pk1/5p2/8/8/5P2/6K1/8 w - - 0 1",
           "commentary": "With the king on g2, White is ready to advance the kingside majority. The plan: f3-f4, then g2-g4, creating a passed g-pawn. The king supports the advance from behind.",
-          "hints": ["The king should support the pawn majority from behind. Advance the pawns step by step, forcing Black to respond."]
+          "hints": [
+            "The king should support the pawn majority from behind. Advance the pawns step by step, forcing Black to respond."
+          ]
         }
       ]
     }
@@ -98,28 +120,46 @@
     {
       "fen": "8/8/8/8/3P4/8/8/4K1k1 w - - 0 1",
       "title": "Passed Pawn: King Support",
-      "description": "White to play. You have a passed d-pawn. Advance it with king support to promote. Find the winning sequence.",
+      "description": "White to play. Advance the passed d-pawn with king support. Black's king is too far to stop it.",
       "targetColor": "w",
-      "expectedMoves": ["d5", "d6", "d7", "d8=Q"],
+      "expectedMoves": [
+        "d5",
+        "d6",
+        "d7",
+        "d8=Q"
+      ],
       "hints": [
         "Advance the passed pawn step by step.",
         "The king should march to support the pawn's advance.",
         "A passed pawn must be pushed — keep advancing it."
       ],
-      "maxMoves": 4
+      "maxMoves": 4,
+      "replyMoves": [
+        "Kh2",
+        "Kg3",
+        "Kf4"
+      ]
     },
     {
-      "fen": "8/5pk1/5p2/8/8/5P2/5PK1/8 w - - 0 1",
+      "fen": "8/5pk1/5p2/8/8/5P2/5PP1/7K w - - 0 1",
       "title": "Pawn Majority: Create a Passed Pawn",
-      "description": "White to play. You have a pawn majority on the kingside. Advance your pawns to create a passed pawn.",
+      "description": "White to play. Use the pawn majority: advance f4 and g4 to create a passed pawn, then push f5.",
       "targetColor": "w",
-      "expectedMoves": ["f4", "g4", "fxg5"],
+      "expectedMoves": [
+        "f4",
+        "g4",
+        "f5"
+      ],
       "hints": [
         "Start by advancing f3-f4, challenging Black's f6 pawn.",
         "Then advance g2-g4, creating tension.",
         "After exchanges, your g-pawn will become passed."
       ],
-      "maxMoves": 3
+      "maxMoves": 3,
+      "replyMoves": [
+        "Kf8",
+        "Ke7"
+      ]
     }
   ]
 }

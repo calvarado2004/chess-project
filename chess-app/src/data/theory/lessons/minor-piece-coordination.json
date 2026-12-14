@@ -1,0 +1,191 @@
+{
+  "id": "minor-piece-coordination",
+  "title": "Minor-Piece Coordination",
+  "category": "middlegame",
+  "difficulty": "intermediate",
+  "description": "Learn to place knights and bishops so they support each other and control the key squares. Small improvements in piece harmony decide most quiet positions.",
+  "estimatedMinutes": 22,
+  "keyConcepts": [
+    "Knight outposts",
+    "Bishop pair",
+    "Piece harmony",
+    "Central control",
+    "Improving the worst piece"
+  ],
+  "sections": [
+    {
+      "title": "Knight Outposts",
+      "content": "A knight is strongest on a square in enemy territory that cannot be attacked by an enemy pawn. Support it with a pawn or bishop and it becomes a permanent thorn.",
+      "positions": [
+        {
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+          "commentary": "The b1 knight reroutes through d2 toward f1 or c4. This is the standard Italian knight maneuver.",
+          "expectedMove": "Nbd2",
+          "hints": [
+            "The knight can route through d2.",
+            "Nbd2 keeps the centre flexible."
+          ],
+          "arrows": [
+            {
+              "from": "b1",
+              "to": "d2",
+              "color": "blue",
+              "label": "route"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "d5",
+              "color": "yellow",
+              "label": "outpost"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7",
+          "commentary": "The knight on c3 can jump to d5, a protected outpost that cannot be challenged by a Black pawn.",
+          "expectedMove": "Nd5",
+          "hints": [
+            "Find the square no Black pawn can attack.",
+            "The knight is heading for d5."
+          ],
+          "arrows": [
+            {
+              "from": "c3",
+              "to": "d5",
+              "color": "green",
+              "label": "outpost"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "d5",
+              "color": "yellow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Bishop Pair",
+      "content": "Two bishops control both colours and shine in open positions. Keep the long diagonals open and avoid trading a bishop for a knight without a concrete reason.",
+      "positions": [
+        {
+          "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7",
+          "commentary": "White completes development by placing the light-squared bishop on the long diagonal toward f7.",
+          "expectedMove": "Bd3",
+          "hints": [
+            "The bishop belongs on d3.",
+            "It aims at the kingside."
+          ],
+          "arrows": [
+            {
+              "from": "f1",
+              "to": "d3",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "f7",
+              "color": "red",
+              "label": "target"
+            }
+          ]
+        },
+        {
+          "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5",
+          "commentary": "White develops the last minor piece before choosing between castling and a central advance.",
+          "expectedMove": "Nf3",
+          "hints": [
+            "Develop the knight toward the centre.",
+            "Nf3 supports e5 and prepares castling."
+          ],
+          "arrows": [
+            {
+              "from": "g1",
+              "to": "f3",
+              "color": "blue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Coordination in the Centre",
+      "content": "A well-coordinated army supports the centre with every piece. Before attacking, ask which piece is doing the least and improve it.",
+      "positions": [
+        {
+          "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+          "commentary": "White develops the dark-squared bishop and prepares to castle, keeping the pieces connected despite the open d-file tension.",
+          "expectedMove": "Be3",
+          "hints": [
+            "Build the centre before castling.",
+            "Be3 supports d4 and prepares Qd2."
+          ],
+          "arrows": [
+            {
+              "from": "c1",
+              "to": "e3",
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+          "commentary": "White places the rook on the central file, supporting the e4 pawn and preparing the d4 break.",
+          "expectedMove": "Re1",
+          "hints": [
+            "A rook belongs on a central file.",
+            "Re1 supports e4 and the future d4."
+          ],
+          "arrows": [
+            {
+              "from": "f1",
+              "to": "e1",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "e4",
+              "color": "yellow"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R w KQkq - 0 6",
+      "title": "Prepare the Outpost",
+      "description": "White to play. Route the b1 knight toward the centre.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Nbd2"
+      ],
+      "hints": [
+        "The b1 knight needs a path.",
+        "Nbd2 is the standard maneuver."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    },
+    {
+      "fen": "r1bq1rk1/pppnbppp/4pn2/3p2B1/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 3 7",
+      "title": "Develop the Bishop",
+      "description": "White to play. Complete development by placing the bishop on its strongest diagonal.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Bd3"
+      ],
+      "hints": [
+        "The bishop belongs on d3.",
+        "It eyes the kingside."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    }
+  ]
+}

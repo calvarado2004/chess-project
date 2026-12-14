@@ -18,7 +18,7 @@
       "content": "An isolated pawn has no friendly pawns on adjacent files, so it cannot be defended by a pawn. It grants active piece play but becomes a target in the endgame. Blockade it with a knight and trade pieces to exploit it.",
       "positions": [
         {
-          "fen": "3rr1k1/pp3ppp/2n2n2/3p4/3P4/2N2N2/PP3PPP/3RR1K1 w - - 0 1",
+          "fen": "3rr1k1/pp3ppp/2n2n2/3p4/4P3/2N2N2/PP3PPP/3RR1K1 w - - 0 1",
           "commentary": "Black has an isolated pawn on d5. White blockades it with a knight on d4 and aims to trade down to a winning endgame.",
           "expectedMove": "Nd4",
           "hints": [
@@ -61,7 +61,7 @@
   ],
   "exercises": [
     {
-      "fen": "3rr1k1/pp3ppp/2n2n2/3p4/3P4/2N2N2/PP3PPP/3RR1K1 w - - 0 1",
+      "fen": "3rr1k1/pp3ppp/2n2n2/3p4/4P3/2N2N2/PP3PPP/3RR1K1 w - - 0 1",
       "title": "Blockade the Isolani",
       "description": "White to play. Establish the ideal blockade in front of the isolated d-pawn.",
       "targetColor": "w",

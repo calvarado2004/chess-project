@@ -18,12 +18,26 @@
       "content": "Before every move, ask: what is my opponent threatening? Most lost games come from missing a simple threat. Look for checks, captures, and attacks against your pieces before deciding on your plan.",
       "positions": [
         {
-          "fen": "rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq d6 0 3",
-          "commentary": "Before grabbing material, always ask what the opponent threatens in reply. A two-second safety check prevents most blunders.",
-          "expectedMove": "Nxe5",
+          "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "commentary": "Nxe5? is the Blackburne Shilling trap: ...Qg5 wins the knight. Trade on d4 instead, remove the attacker, and keep the position sound.",
+          "expectedMove": "Nxd4",
           "hints": [
-            "Look before you leap",
-            "Check what the opponent threatens"
+            "Do not grab e5.",
+            "The knight on d4 is attacking f3; trade it."
+          ],
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "d4",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "g5",
+              "color": "red",
+              "label": "trap"
+            }
           ]
         }
       ]
@@ -46,17 +60,30 @@
   ],
   "exercises": [
     {
-      "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
-      "title": "Punish the Weakening",
-      "description": "A reminder of why loose pawn moves are dangerous. White must now deal with the threat to the king — the lesson is in the danger created.",
-      "targetColor": "w",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+      "title": "Punish the Weakened Kingside",
+      "description": "White has played f3 and g4, badly weakening the king. Black to move: deliver the punishment.",
+      "targetColor": "b",
       "expectedMoves": [
-        "Ke2",
-        "Nf3"
+        "Qh4#"
       ],
       "hints": [
-        "The king is exposed",
-        "Weak pawn moves invite attacks"
+        "The queen has a long diagonal to h4.",
+        "Do not defend — attack the exposed king."
+      ],
+      "maxMoves": 1
+    },
+    {
+      "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "title": "Avoid the Shilling Trap",
+      "description": "White to play. Nxe5? loses to ...Qg5. Find the safe move.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Nxd4"
+      ],
+      "hints": [
+        "The black knight is attacking f3.",
+        "Trade on d4."
       ],
       "maxMoves": 1
     }

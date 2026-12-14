@@ -1,0 +1,199 @@
+{
+  "id": "same-colored-bishops",
+  "title": "Same-Colored Bishops",
+  "category": "endings",
+  "difficulty": "intermediate",
+  "description": "Same-colored bishops do not automatically draw. Learn how the active bishop, the good bishop, and king penetration decide these endings.",
+  "estimatedMinutes": 18,
+  "keyConcepts": [
+    "Active bishop",
+    "Good vs bad bishop",
+    "King penetration",
+    "Second weakness",
+    "Blocked pawns"
+  ],
+  "sections": [
+    {
+      "title": "The Active Bishop",
+      "content": "With bishops on the same color, the side whose bishop has more squares is effectively a piece up. Activity matters more than material when the pawns are fixed.",
+      "positions": [
+        {
+          "fen": "8/8/3k4/2p5/2P5/3B4/6b1/4K3 w - - 0 1",
+          "commentary": "Both bishops are on light squares. White's bishop is active and the pawns are blocked; the king can improve without loosening the blockade.",
+          "expectedMove": "Kf2",
+          "hints": [
+            "Improve the king.",
+            "Do not push the pawn."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "f2",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "c5",
+              "color": "yellow",
+              "label": "blocked"
+            }
+          ]
+        },
+        {
+          "fen": "8/8/3k4/2p5/2P5/3B4/5b2/4K3 w - - 0 1",
+          "commentary": "The black bishop checks on f2. White steps aside; the fortress is still intact because the pawns cannot be attacked by the bishop.",
+          "expectedMove": "Kf1",
+          "hints": [
+            "Step off the check.",
+            "The blockade holds."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "f1",
+              "color": "blue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Good Bishop vs Bad Bishop",
+      "content": "A bishop is bad when its own pawns block its diagonals. In same-colored bishop endings, the side with the bad bishop is effectively playing a piece down.",
+      "positions": [
+        {
+          "fen": "2b5/8/3kp3/2pp4/2P5/3B4/8/4K3 w - - 0 1",
+          "commentary": "Black's bishop on c8 is entombed behind the e6 and d5 pawns. White's bishop on d3 is free, and the king can head for the queenside.",
+          "expectedMove": "Kf2",
+          "hints": [
+            "The black bishop is passive.",
+            "Improve the king."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "f2",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "c8",
+              "color": "red",
+              "label": "bad bishop"
+            }
+          ]
+        },
+        {
+          "fen": "2b5/8/3kp3/2pp4/2P5/3B4/5K2/8 w - - 0 1",
+          "commentary": "White centralizes the king while Black has no useful bishop move. The passive bishop is a permanent liability.",
+          "expectedMove": "Ke2",
+          "hints": [
+            "Bring the king closer.",
+            "Black has only waiting moves."
+          ],
+          "arrows": [
+            {
+              "from": "f2",
+              "to": "e2",
+              "color": "blue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Creating a Second Weakness",
+      "content": "When one weakness is not enough, the stronger side creates a second one on the other wing. The defender's bishop cannot cover both, and the king eventually breaks through.",
+      "positions": [
+        {
+          "fen": "2b5/8/3kp3/2pp4/2P5/3B4/8/3K4 w - - 0 1",
+          "commentary": "The white king heads for the queenside to attack the c5/d5 chain from a different angle. Black's bishop cannot defend both wings.",
+          "expectedMove": "Kc2",
+          "hints": [
+            "Send the king to the queenside.",
+            "Create a second weakness."
+          ],
+          "arrows": [
+            {
+              "from": "d1",
+              "to": "c2",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "c5",
+              "color": "red",
+              "label": "target"
+            }
+          ]
+        },
+        {
+          "fen": "2b5/8/3kp3/2pp4/2P5/3B4/6K1/8 w - - 0 1",
+          "commentary": "A waiting move keeps the position stable while Black runs out of ideas. The bishop must stay on the long diagonal, so the king is free to maneuver.",
+          "expectedMove": "Kf2",
+          "hints": [
+            "Wait and improve.",
+            "The king can shuttle."
+          ],
+          "arrows": [
+            {
+              "from": "g2",
+              "to": "f2",
+              "color": "blue"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "8/8/3k4/2p5/2P5/3B4/6b1/4K3 w - - 0 1",
+      "title": "Keep the Blockade",
+      "description": "White to play. The position is a draw; improve the king without breaking the blockade.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Kf2"
+      ],
+      "hints": [
+        "Do not push the pawn.",
+        "The king can improve."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    },
+    {
+      "fen": "2b5/8/3kp3/2pp4/2P5/3B4/5K2/8 w - - 0 1",
+      "title": "Centralize the King",
+      "description": "White to play. Black's bishop is passive; bring the king to a better square.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Ke2"
+      ],
+      "hints": [
+        "The king belongs in the centre.",
+        "Play Ke2."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    },
+    {
+      "fen": "2b5/8/3kp3/2pp4/2P5/3B4/8/3K4 w - - 0 1",
+      "title": "Create the Second Weakness",
+      "description": "White to play. Send the king toward the queenside pawn chain.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "Kc2"
+      ],
+      "hints": [
+        "The c5 pawn is the target.",
+        "The king goes to c2."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    }
+  ]
+}

@@ -65,9 +65,9 @@
           ]
         },
         {
-          "fen": "8/8/8/8/4P3/8/4K3/4k3 w - - 0 1",
-          "commentary": "White has the opposition. The king on e2 faces the king on e1. White can advance the king and pawn together. The key squares are still c6, d6, and e6.",
-          "expectedMove": "Kf2",
+          "fen": "4k3/8/8/8/4P3/8/4K3/8 w - - 0 1",
+          "commentary": "White's king is slightly closer to the key squares. Step toward them while keeping the pawn protected.",
+          "expectedMove": "Kf3",
           "hints": [
             "White has the opposition — the king on e2 faces the king on e1.",
             "White can advance the king while maintaining opposition.",
@@ -135,7 +135,9 @@
       "title": "Opposition: Black to Move",
       "description": "Black to move. White has the opposition. Find the best move for Black.",
       "targetColor": "b",
-      "expectedMoves": ["Kd7"],
+      "expectedMoves": [
+        "Kd7"
+      ],
       "hints": [
         "White has the opposition — Black must move first.",
         "Black must move the king aside, giving up the opposition.",
@@ -146,22 +148,27 @@
     {
       "fen": "8/8/8/4K3/4P3/8/8/4k3 w - - 0 1",
       "title": "Key Squares: Advance the King",
-      "description": "White to play. The key squares for the e4 pawn are c6, d6, and e6. Advance your king toward the key squares.",
+      "description": "White to play. The key squares for the e4 pawn are c6, d6, and e6. Step the king toward one of them.",
       "targetColor": "w",
-      "expectedMoves": ["Kd5", "Kd6"],
+      "expectedMoves": [
+        "Kd5",
+        "Kd6",
+        "Ke6"
+      ],
       "hints": [
         "The key squares for a pawn on e4 are c6, d6, and e6.",
-        "Advance the king toward d6, a key square.",
-        "Use opposition to force Black's king aside."
+        "Any king move toward those squares is correct."
       ],
-      "maxMoves": 2
+      "maxMoves": 1
     },
     {
       "fen": "4k3/8/8/8/8/8/4K3/8 w - - 0 1",
       "title": "Distant Opposition",
       "description": "White to play. Use distant opposition to advance your king.",
       "targetColor": "w",
-      "expectedMoves": ["Kf3"],
+      "expectedMoves": [
+        "Kf3"
+      ],
       "hints": [
         "The kings are on the same file with distant opposition.",
         "White must move first, giving up the opposition.",
@@ -174,7 +181,9 @@
       "title": "Triangulation",
       "description": "White to play. Use triangulation to lose a tempo and force Black to move first.",
       "targetColor": "w",
-      "expectedMoves": ["Kf5"],
+      "expectedMoves": [
+        "Kf5"
+      ],
       "hints": [
         "White needs to triangulate — make three moves to return to a similar position.",
         "1.Kf5 starts the triangle.",

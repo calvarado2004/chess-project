@@ -1,0 +1,175 @@
+{
+  "id": "candidate-moves",
+  "title": "Candidate Moves and Calculation",
+  "category": "middlegame",
+  "difficulty": "intermediate",
+  "description": "Build a reliable thinking process: list two or three candidate moves, calculate forcing moves first, and verify the quiet position at the end of each line.",
+  "estimatedMinutes": 20,
+  "keyConcepts": [
+    "Candidate moves",
+    "Forcing moves first",
+    "Calculation",
+    "Blunder check",
+    "Quiet positions"
+  ],
+  "sections": [
+    {
+      "title": "Forcing Moves First",
+      "content": "Checks, captures, and threats are easiest to calculate because they limit the opponent's replies. Start with them, but do not stop after the opponent's forced response.",
+      "positions": [
+        {
+          "fen": "r1bqkb1r/pp3ppp/2p2n2/nB1Pp1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 7",
+          "commentary": "Two candidate moves stand out: capture on c6 and develop the bishop. Calculate the forcing capture first.",
+          "expectedMove": "dxc6",
+          "hints": [
+            "Take the pawn on c6.",
+            "The d5 pawn can capture toward the centre."
+          ],
+          "arrows": [
+            {
+              "from": "d5",
+              "to": "c6",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "commentary": "White has two captures: ...exd5 and Nxf7. One is forcing, the other loses a piece. Calculate before choosing.",
+          "expectedMove": "exd5",
+          "hints": [
+            "Capture the d5 pawn.",
+            "Do not grab f7 without checking the refutation."
+          ],
+          "arrows": [
+            {
+              "from": "e4",
+              "to": "d5",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Checks, Captures, Threats",
+      "content": "A forcing move gives the opponent few choices. Identify every check and capture, then see which one leads to a position you understand.",
+      "positions": [
+        {
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+          "expectedMove": "Re8#",
+          "commentary": "The back rank is fatally weak. The rook check covers every escape square.",
+          "hints": [
+            "Look at the eighth rank.",
+            "The pawns trap their own king."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "e8",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "g8",
+              "color": "red",
+              "label": "trapped"
+            }
+          ]
+        },
+        {
+          "fen": "6k1/5ppp/8/8/4B3/8/5PPP/4R1K1 w - - 0 1",
+          "expectedMove": "Bxh7+",
+          "commentary": "The bishop sacrifice is the forcing move: it opens the h-file and drags the king into the attack.",
+          "hints": [
+            "Sacrifice on h7 with check.",
+            "The h-file becomes a highway for the rook."
+          ],
+          "arrows": [
+            {
+              "from": "e4",
+              "to": "h7",
+              "color": "red"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "h7",
+              "color": "yellow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Find the Quiet Move",
+      "content": "Not every candidate is a check. A quiet developing move can be the strongest if it stops the opponent's plan or prepares a decisive threat.",
+      "positions": [
+        {
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 1 5",
+          "commentary": "White chooses between d4 and d3. The quiet d3 move keeps the centre flexible and avoids opening lines too early.",
+          "expectedMove": "d3",
+          "hints": [
+            "Keep the centre flexible.",
+            "d3 supports e4 and prepares castling."
+          ],
+          "arrows": [
+            {
+              "from": "d2",
+              "to": "d3",
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR w KQ - 1 6",
+          "commentary": "White has several natural moves. Developing the last knight is the cleanest way to prepare castling.",
+          "expectedMove": "Nf3",
+          "hints": [
+            "Complete the development.",
+            "Nf3 supports the centre."
+          ],
+          "arrows": [
+            {
+              "from": "g1",
+              "to": "f3",
+              "color": "blue"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+      "title": "Find the Forcing Move",
+      "description": "White to play. Calculate the most forcing candidate first.",
+      "expectedMoves": [
+        "Re8#"
+      ],
+      "hints": [
+        "Every check is a candidate.",
+        "The back rank is weak because the pawns block the king."
+      ],
+      "maxMoves": 1,
+      "targetColor": "w"
+    },
+    {
+      "fen": "r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+      "title": "Choose the Safe Capture",
+      "description": "White to play. Two captures are available; one loses material. Pick the safe one.",
+      "targetColor": "w",
+      "expectedMoves": [
+        "exd5"
+      ],
+      "hints": [
+        "Take on d5, not on f7.",
+        "Check the opponent's replies."
+      ],
+      "maxMoves": 1,
+      "orientation": "white"
+    }
+  ]
+}

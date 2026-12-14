@@ -46,7 +46,8 @@ React + TypeScript frontend for Qwen's 3.6 Chess. It provides local chess, Stock
 
 ### Board Components
 
-- `src/components/Board.tsx` renders the 8x8 grid, supports white/black orientation, highlights last move, selected squares, legal targets, and the checked king.
+- `src/components/Board.tsx` renders the 8x8 grid, supports white/black orientation, highlights last move, selected squares, legal targets, and the checked king. Optional `arrows` and `highlights` props feed `BoardAnnotations.tsx`.
+- `src/components/BoardAnnotations.tsx` renders SVG plan arrows and key-square rings; it is shared by lessons and exercises.
 - `src/components/Square.tsx` renders individual squares with text chess symbols, coordinate labels, legal dots/rings, and mobile-safe piece styling.
 - `src/components/Clock.tsx`, `CapturedPieces.tsx`, `MoveHistory.tsx`, `StatusBar.tsx`, `EvalBar.tsx`, `Settings.tsx`, and `Controls.tsx` compose the game surfaces around the board.
 
@@ -60,6 +61,19 @@ React + TypeScript frontend for Qwen's 3.6 Chess. It provides local chess, Stock
 
 - `src/components/PGNLoader.tsx` accepts pasted or uploaded PGN, parses headers and moves, replays positions, and provides first/previous/next/last navigation.
 - It uses the same board renderer as live games, so orientation, coordinates, last-move highlighting, and piece styling remain consistent.
+
+### Theory School
+
+- `src/data/theory/lessons/*.json` contains the bundled course catalogue: 68 lessons, 1,320 positions, 101 exercises.
+- `src/data/index.ts` auto-discovers lesson JSON, sorts by category/difficulty/title, and exposes position/exercise counters.
+- `src/components/Learn.tsx` is the dashboard with overall/category progress and a Continue card. `LessonsList.tsx` adds search, difficulty filters, and per-lesson progress.
+- `src/components/TheoryLesson.tsx` renders the lesson board, section navigation, hints, solution arrows, flip/aids/reset controls, keyboard navigation, and resume.
+- `src/components/ExerciseBoard.tsx` runs scored exercises with alternatives, auto opponent replies, hints, play-solution, retry, and completion.
+- `src/components/BoardAnnotations.tsx` draws plan arrows and key-square highlights over `Board`.
+- `src/lib/theoryBoard.ts` parses lesson FENs, resolves SAN/UCI expected moves, applies castling/en passant/promotion correctly, and computes progress.
+- `src/context/TheoryContext.tsx` merges localStorage progress with `/api/theory/progress`.
+
+Lesson JSON schema, authoring steps, validation scripts, exercise semantics, and common pitfalls are documented in `../docs/THEORY-SCHOOL.md`. Engine upgrade paths are in `../docs/ENGINE-OPTIONS.md`.
 
 ## Responsive Layout
 
@@ -114,6 +128,18 @@ npm run cap:open:ios
 ```
 
 Run `cap:sync` after frontend or Capacitor config changes before opening Android Studio or Xcode.
+
+**iOS scene lifecycle (Capacitor 9).** The app target must include `App.swift`, `CapacitorView.swift`, and `SceneDelegate.swift`, with `AppDelegate` acting as a `UIApplicationDelegateAdaptor` and `Info.plist` declaring `UIApplicationSceneManifest`. Without this, iOS 27 crashes at launch with `UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`. The current project already has this layout; do not delete `App.swift` or restore `Main.storyboard`.
+
+**Android Cordova compatibility.** With Capacitor 9 and no Cordova plugins, `npx cap sync android` can regenerate `android/capacitor-cordova-android-plugins/build.gradle` with a reference to `cdvPluginPostBuildExtras` before it is defined. If Gradle fails with `Could not get unknown property 'cdvPluginPostBuildExtras'`, add:
+
+```gradle
+if (!project.hasProperty('cdvPluginPostBuildExtras')) {
+    ext.cdvPluginPostBuildExtras = []
+}
+```
+
+before the `for (def func : cdvPluginPostBuildExtras)` loop.
 
 ### Native Release Deployment
 
@@ -263,6 +289,8 @@ xcrun devicectl device install app \
 
 The device must be registered for development and included in the selected Apple Development provisioning profile. If the unsigned Release build succeeds but the signed build or install fails, check the Apple team, bundle id `io.levelg.chess`, provisioning profile, certificate access in Keychain, and the device trust prompt.
 
+If automatic signing fails because Xcode's preferred certificate is not in the installed profile, build with `CODE_SIGNING_ALLOWED=NO`, embed the profile, and sign with the certificate the profile contains. The exact commands are in `../BUILD-PROCEDURE.md` under “Device install when Xcode's preferred certificate is not in the profile”.
+
 Archive for TestFlight or App Store distribution:
 
 ```bash
@@ -300,16 +328,26 @@ npm run test:unit           # Run all unit + integration tests
 npm run test:unit:coverage  # Run with coverage report
 ```
 
-**Test suite** (122 tests across 7 files):
+For lesson/content edits, run the catalogue integrity test alone:
+
+```bash
+PATH=/opt/homebrew/bin:$PATH npx vitest run tests/unit/theoryContent.test.ts
+```
+
+**Test suite** (195 tests across 11 files):
 
 | Test File | Tests | Coverage Area |
 |---|---|---|
 | `tests/unit/types.test.ts` | 27 | Piece IDs, color helpers, `PIECE_TYPE`, `STRENGTH_MAP`, `RANKS`/`FILES` |
 | `tests/unit/logic.test.ts` | 38 | Board initialization, move generation, attacks, check/mate/stalemate, castling, en passant, promotion, state cloning |
 | `tests/unit/notation.test.ts` | 12 | FEN parsing/generation, PGN move extraction, UCI conversion |
-| `tests/unit/pgn.test.ts` | 16 | PGN header parsing, comment/NAG stripping, SAN replay, castling replay, en passant |
-| `tests/unit/auth.test.ts` | 10 | JWT token storage, user serialization, auth status, native app detection, WebSocket/API URLs |
-| `tests/unit/localHistory.test.ts` | 9 | Local history persistence, CRUD operations, capacity limits |
+| `tests/unit/pgn.test.ts` | 19 | PGN headers, comments/NAGs, SAN replay, castling, promotion, en passant |
+| `tests/unit/auth.test.ts` | 16 | Token storage, auth status, native detection, remote/local URLs, session expiry |
+| `tests/unit/localHistory.test.ts` | 11 | Local history persistence, CRUD operations, capacity limits |
+| `tests/unit/pgnExport.test.ts` | 7 | Share sheet, browser download, native open, clipboard and textarea fallbacks |
+| `tests/unit/theory.test.ts` | 10 | Lesson catalogue, category ordering and position counters |
+| `tests/unit/theoryBoard.test.ts` | 34 | FEN/SAN/UCI resolution, castling, en passant, promotion, progress math, board arrows |
+| `tests/unit/theoryContent.test.ts` | 11 | Every bundled lesson: legal FENs and answers, exercise lines, annotation squares |
 | `tests/integration/gameflow.test.ts` | 10 | Full game flows (Italian Game, Scholar's Mate, Fool's Mate), FEN round-trips, en passant, promotion, castling |
 
 **Coverage summary**:
@@ -317,12 +355,14 @@ npm run test:unit:coverage  # Run with coverage report
 | Module | Statements | Branches | Functions | Lines |
 |---|---|---|---|---|
 | `engine/types.ts` | 100% | 100% | 100% | 100% |
-| `engine/logic.ts` | 95.6% | 92.4% | 94.1% | 98.3% |
+| `engine/logic.ts` | 97.4% | 96.3% | 94.1% | 99.5% |
 | `engine/notation.ts` | 100% | 93.3% | 100% | 100% |
-| `engine/pgn.ts` | 85.0% | 75.0% | 100% | 92.0% |
-| `lib/auth.ts` | 80.6% | 50.0% | 92.3% | 80.6% |
-| `lib/localHistory.ts` | 55.6% | 60.0% | 85.7% | 56.5% |
-| **Total** | **90.7%** | **85.4%** | **95.0%** | **93.4%** |
+| `engine/pgn.ts` | 91.9% | 89.2% | 100% | 97.8% |
+| `lib/auth.ts` | 100% | 95.0% | 100% | 100% |
+| `lib/localHistory.ts` | 100% | 100% | 100% | 100% |
+| `lib/pgnExport.ts` | 95.7% | 100% | 71.4% | 100% |
+| `lib/theoryBoard.ts` | 94.2% | 86.7% | 97.1% | 96.3% |
+| **Total** | **95.8%** | **91.8%** | **96.0%** | **98.3%** |
 
 Focused test files:
 

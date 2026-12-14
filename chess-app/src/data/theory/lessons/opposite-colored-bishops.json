@@ -1,0 +1,161 @@
+{
+  "id": "opposite-colored-bishops",
+  "title": "Opposite-Colored Bishops",
+  "category": "endings",
+  "difficulty": "intermediate",
+  "description": "When the bishops never meet, the weaker side often draws even a pawn down. Learn to build the fortress and to recognise when two passers beat the blockade.",
+  "estimatedMinutes": 18,
+  "keyConcepts": [
+    "Fortress",
+    "Blockade",
+    "Wrong-colored bishop",
+    "Connected passers",
+    "Drawing technique"
+  ],
+  "sections": [
+    {
+      "title": "The Fortress",
+      "content": "With opposite-colored bishops, the defending bishop can hold an entire wing by itself. If the pawns are blocked on the right color, the stronger king cannot enter.",
+      "positions": [
+        {
+          "fen": "8/8/3k4/2p5/2P5/3B4/6b1/4K3 w - - 0 1",
+          "expectedMove": "Kf2",
+          "commentary": "The pawns on c4 and c5 are locked. The bishops never meet, and neither king can break through.",
+          "hints": [
+            "Bring the king toward the blockade.",
+            "Do not advance the pawn; the blockade is the drawing mechanism."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "f2",
+              "color": "blue"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "c5",
+              "color": "yellow",
+              "label": "blocked"
+            },
+            {
+              "square": "c4",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "fen": "8/8/3k4/2p5/2P5/3B4/5b2/4K3 w - - 0 1",
+          "expectedMove": "Kf1",
+          "commentary": "The bishop checks the king, but stepping aside does not change the evaluation: the fortress holds.",
+          "hints": [
+            "Step off the check.",
+            "The pawn structure is the real defensive resource."
+          ],
+          "arrows": [
+            {
+              "from": "e1",
+              "to": "f1",
+              "color": "blue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Two Connected Passers",
+      "content": "The evaluation changes when the stronger side has two connected passed pawns. Opposite-colored bishops cannot blockade two pawns on different colours.",
+      "positions": [
+        {
+          "fen": "k7/8/8/8/3PP3/3B4/6b1/4K3 w - - 0 1",
+          "expectedMove": "d5",
+          "commentary": "The connected pawns advance, supported by the bishop. Black's king is too far away to stop them.",
+          "hints": [
+            "Push the passed pawn.",
+            "The bishop defends the advance."
+          ],
+          "arrows": [
+            {
+              "from": "d4",
+              "to": "d5",
+              "color": "green"
+            }
+          ],
+          "highlights": [
+            {
+              "square": "d5",
+              "color": "yellow"
+            },
+            {
+              "square": "e4",
+              "color": "green"
+            }
+          ]
+        },
+        {
+          "fen": "k7/1b6/8/8/3PP3/3B4/8/4K3 w - - 0 1",
+          "expectedMove": "e5",
+          "commentary": "The second passer advances. The bishop on b7 is too far away to stop both pawns.",
+          "hints": [
+            "Advance the other passer.",
+            "The pawns cannot both be stopped."
+          ],
+          "arrows": [
+            {
+              "from": "e4",
+              "to": "e5",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Practical Technique",
+      "content": "Keep the pawns on opposite colors, activate the king, and avoid fixed structures where your bishop is the wrong piece for the blockade. In a draw, the defending king stays in front of the passers.",
+      "positions": [
+        {
+          "fen": "8/8/3k4/2p5/2P5/3B4/6b1/4K3 w - - 0 1",
+          "commentary": "A model drawing setup: the blockade is solid, the bishop is active, and the black king is ready to oppose the white king.",
+          "highlights": [
+            {
+              "square": "c5",
+              "color": "yellow",
+              "label": "blockade"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "fen": "8/8/3k4/2p5/2P5/3B4/6b1/4K3 w - - 0 1",
+      "title": "Hold the Fortress",
+      "description": "White to play. The position is a draw; choose a move that keeps the blockade intact.",
+      "expectedMoves": [
+        "Kf2"
+      ],
+      "hints": [
+        "Do not advance the pawn.",
+        "The king can shuffle without breaking the fortress."
+      ],
+      "maxMoves": 1,
+      "targetColor": "w"
+    },
+    {
+      "fen": "k7/8/8/8/3PP3/3B4/6b1/4K3 w - - 0 1",
+      "title": "Push the Passers",
+      "description": "White to play. The connected passers decide the game. Find the correct advance.",
+      "expectedMoves": [
+        "d5"
+      ],
+      "hints": [
+        "The e4 pawn supports the d5 advance.",
+        "Push the pawn that is protected."
+      ],
+      "maxMoves": 1,
+      "targetColor": "w"
+    }
+  ]
+}

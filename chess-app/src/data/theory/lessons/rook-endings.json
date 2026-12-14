@@ -58,7 +58,7 @@
       "content": "A fundamental principle in rook endings: place your rook behind your passed pawn (or your opponent's passed pawn). A rook behind a passed pawn controls the promotion square and supports the pawn's advance.\n\n**Why it works:**\n\n- A rook behind a pawn controls all squares ahead of it\n- The rook supports the pawn from behind, allowing the king to be more active\n- A rook in front of a pawn blocks its own pawn and is passive\n\n**Active vs passive rooks:**\n\n- Active rook: behind a passed pawn, cutting off the enemy king, or attacking weak pawns\n- Passive rook: blocked by its own pawns, trapped on the back rank, or defending passive positions\n\n**Practical advice:**\n\n- Always try to place your rook behind passed pawns\n- If both sides have passed pawns, place your rook behind yours\n- An active rook is often worth more than a pawn",
       "positions": [
         {
-          "fen": "8/4P3/8/8/8/8/4k3/4R3 w - - 0 1",
+          "fen": "8/4P3/8/8/8/3k4/8/4R1K1 w - - 0 1",
           "commentary": "White's rook is behind the passed pawn on e1, supporting its advance. The king is actively placed in front of the pawn. This is a winning position because the rook supports promotion from behind.",
           "hints": [
             "The rook behind the pawn is the ideal placement.",
@@ -71,7 +71,12 @@
     {
       "title": "Practical Rook Ending Tips",
       "content": "Here are the most important practical principles for rook endings:\n\n1. **Active king**: The king should be as active as possible, ideally near the center or supporting passed pawns.\n\n2. **Active rook**: Place your rook behind passed pawns, on open files, or cutting off the enemy king.\n\n3. **Create passed pawns**: In rook endings, passed pawns are crucial. Work to create them.\n\n4. **The 6th rank**: A rook on the 6th rank (relative to the enemy) is very powerful, restricting the enemy king.\n\n5. **Avoid back rank traps**: Be careful of back rank mates when your king is trapped behind pawns.\n\n6. **Count accurately**: In rook endings, precise calculation is essential. One wrong move can turn a win into a draw.\n\n7. **Lucena and Philidor**: Know these two positions cold. They appear in countless practical endings.",
-      "positions": []
+      "positions": [
+        {
+          "fen": "8/8/4k3/8/4P3/4K3/8/4R3 w - - 0 1",
+          "commentary": "A practical model: the rook supports the passed pawn from behind while the king is active."
+        }
+      ]
     }
   ],
   "exercises": [
@@ -80,7 +85,9 @@
       "title": "Lucena Position - Build the Bridge",
       "description": "White to play and win. Find the winning move that prepares the bridge technique.",
       "targetColor": "w",
-      "expectedMoves": ["Rg1"],
+      "expectedMoves": [
+        "Rg1"
+      ],
       "hints": [
         "The rook needs to move to a file where it can build a bridge.",
         "The g-file is ideal - it's away from the e-file where checks will come.",
@@ -93,7 +100,9 @@
       "title": "Promote the Pawn",
       "description": "White to play. The king and rook are perfectly placed. Promote the pawn!",
       "targetColor": "w",
-      "expectedMoves": ["e8=Q"],
+      "expectedMoves": [
+        "e8=Q"
+      ],
       "hints": [
         "The pawn is on the 7th rank with the king in front.",
         "Promote to queen to win easily.",

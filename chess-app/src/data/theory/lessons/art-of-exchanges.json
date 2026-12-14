@@ -19,11 +19,11 @@
       "positions": [
         {
           "fen": "r2q1rk1/pp3ppp/2n1pn2/3p4/3P2b1/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 1",
-          "commentary": "White trades the light-squared bishop for the knight that guards the kingside, weakening the squares around the black king.",
+          "commentary": "Challenge the pin with h3. If Black trades on f3, recapture with the queen and keep the kingside coordinated; the point is to remove the pin without weakening the king.",
           "expectedMove": "h3",
           "hints": [
-            "Question the pinning bishop",
-            "Remove a kingside defender"
+            "Attack the pinned bishop.",
+            "h3 asks the bishop a question."
           ]
         }
       ]

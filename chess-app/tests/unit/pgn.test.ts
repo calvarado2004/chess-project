@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { parsePGN, replayMovesFromPGN } from '../../src/engine/pgn';
-import { W_KING, W_ROOK, W_PAWN, B_PAWN, EMPTY } from '../../src/engine/types';
+import { W_KING, W_QUEEN, W_ROOK, W_PAWN, B_PAWN, EMPTY } from '../../src/engine/types';
 
 describe('parsePGN', () => {
   it('should parse basic PGN with headers and moves', () => {
@@ -103,6 +103,29 @@ describe('replayMovesFromPGN', () => {
     // Set up a position where promotion happens
     const replay = replayMovesFromPGN(['a4', 'a5']);
     expect(replay.moveHistory).toEqual(['a4', 'a5']);
+  });
+
+  it('promotes a pawn in a replayed line', () => {
+    const replay = replayMovesFromPGN([
+      'h4', 'g5', 'hxg5', 'h6', 'gxh6', 'a6', 'h7', 'b6', 'hxg8=Q',
+    ]);
+    expect(replay.moveHistory).toContain('hxg8=Q');
+    expect(replay.board[0][6]).toBe(W_QUEEN);
+  });
+
+  it('clears castling rights when a rook leaves its corner', () => {
+    const white = replayMovesFromPGN(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'Rg1']);
+    expect(white.castlingRights.wK).toBe(false);
+    const black = replayMovesFromPGN([
+      'e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5', 'Rg1', 'h6', 'Rh1', 'Rh7',
+    ]);
+    expect(black.castlingRights.bK).toBe(false);
+  });
+
+  it('ignores escape lines and annotation symbols', () => {
+    const parsed = parsePGN('% escape\n1. e4 ♞ e5 2. Nf3 *');
+    expect(parsed.moves).toEqual(['e4', 'e5', 'Nf3']);
+    expect(parsed.result).toBe('*');
   });
 
   it('should update en passant target', () => {
